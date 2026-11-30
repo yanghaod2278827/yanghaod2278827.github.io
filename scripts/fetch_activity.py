@@ -27,7 +27,7 @@ if getattr(sys.stdout, 'encoding', None) not in (None, 'utf-8'):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'activity.json')
-BASE = os.environ.get('RSSHUB_BASE', 'http://127.0.0.1:1200').rstrip('/')
+BASE = os.environ.get('RSSHUB_BASE', 'http://127.0.0.1:12000').rstrip('/')
 
 # 想加源就往这里加：key 用于前端分类与图标
 SOURCES = [
