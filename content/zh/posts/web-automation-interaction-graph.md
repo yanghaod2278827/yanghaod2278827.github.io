@@ -16,7 +16,7 @@ summary: 让 agent 操作网页，问题常被说成「模型不够聪明」。�
 
 不管用 RPA 还是大模型 agent，让程序操作网页，翻车基本是这三种：**找不到**（元素明明在屏幕上，脚本查不到）、**点不准**（点了一个同名但看不见的副本）、**存不住**（提示保存成功，刷新后内容没了）。
 
-直觉会怪模型不够聪明。arXiv 2603.20366 的 WebNavigator 给了另一种拆法：**先把「找页面」和「在页面上做事」分开算账。**
+直觉会怪模型不够聪明。WebNavigator[1] 给了另一种拆法：**先把「找页面」和「在页面上做事」分开算账。**
 
 ## 论文给的框架
 
@@ -54,4 +54,6 @@ summary: 让 agent 操作网页，问题常被说成「模型不够聪明」。�
 
 两处它管不到：依赖 canvas 渲染的页面没有可解析的结构，这套方法无效；它能解决「点哪里」，解决不了「填什么」——字段的语义（比如「方向」到底是培养方案名还是研究课题）仍然是人的活。
 
-（论文：arXiv 2603.20366《WebNavigator: Global Web Navigation via Interaction Graph Retrieval》。）
+## 参考文献
+
+[1] ZHANG X W, HAN Y T, QI J N, et al. WebNavigator: global web navigation via interaction graph retrieval[EB/OL]. arXiv:2603.20366v2[cs.IR]. (2026-10-03)[2026-11-30]. https://arxiv.org/abs/2603.20366.

@@ -16,7 +16,7 @@ summary: When an agent drives a browser, the problem is usually blamed on the mo
 
 Whether it is a classic RPA script or an LLM agent, automating a web page tends to fail in one of three ways: **it cannot find** an element that is clearly on screen, **it clicks the wrong copy** of a same-named control, or **the save silently does not stick** — success toast, empty record.
 
-The intuitive explanation is "the model is not smart enough". The WebNavigator paper (arXiv 2603.20366) offers a different split: **separate finding the page from acting on it.**
+The intuitive explanation is "the model is not smart enough". The WebNavigator paper [1] offers a different split: **separate finding the page from acting on it.**
 
 ## What the paper does
 
@@ -54,4 +54,6 @@ Independent of any particular site:
 
 Two limits: pages rendered on canvas expose no parseable structure; and the graph tells you *where* to act, never *what* to enter — semantics remain human work.
 
-(Paper: arXiv 2603.20366, *WebNavigator: Global Web Navigation via Interaction Graph Retrieval*.)
+## Reference
+
+[1] Zhang, X., Han, Y., Qi, J., Liu, X., Meng, K., Xie, M., Wu, Z., & Dai, X. (2026). *WebNavigator: Global web navigation via interaction graph retrieval* (arXiv:2603.20366v2) [cs.IR]. https://doi.org/10.48550/arXiv.2603.20366
