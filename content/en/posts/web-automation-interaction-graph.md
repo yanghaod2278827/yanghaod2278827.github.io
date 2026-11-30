@@ -1,0 +1,57 @@
+---
+title: Why AI web agents fail on the last mile
+slug: web-automation-interaction-graph
+date: 2026-11-30
+tags: ["AI Agents", "Web Automation", "Browser"]
+categories: ["Tools"]
+cover:
+  image: /images/covers/en/web-automation-interaction-graph.png
+  hidden: true
+  alt: ""
+  caption: ""
+summary: When an agent drives a browser, the problem is usually blamed on the model. A recent paper splits it in two — finding the right page accounts for 12% of failures, executing on it for 59%. The first half can become a retrieval problem; the second half is still about state and verification.
+---
+
+## Three symptoms
+
+Whether it is a classic RPA script or an LLM agent, automating a web page tends to fail in one of three ways: **it cannot find** an element that is clearly on screen, **it clicks the wrong copy** of a same-named control, or **the save silently does not stick** — success toast, empty record.
+
+The intuitive explanation is "the model is not smart enough". The WebNavigator paper (arXiv 2603.20366) offers a different split: **separate finding the page from acting on it.**
+
+## What the paper does
+
+The authors name the underlying condition *topological blindness*: the agent sees only the current screen and has no idea of the site's global structure, so it explores by trial and error.
+
+Their fix is to crawl the site once and build an **interaction graph** — nodes are page states (screenshot + DOM + accessibility tree), edges are "performing action *a* in state A leads to state B". The graph is built entirely by rules, at **zero token cost**, and only explores *newly emerged* interactive elements from the DOM diff between a page and its parent. At inference time, navigation becomes three steps: retrieve candidate pages, let a multimodal model pick one, then compute the shortest path and teleport there. The agent only sees six actions; cross-site switching is folded into a single `navigate(domain, query)`.
+
+The numbers are blunt: 72.9% success on multi-site tasks, and of the failures, **retrieval accounts for 12.4% while execution accounts for 58.7%** — the agent reached the right page and still filled it in wrong.
+
+## My failures, mapped
+
+Every pitfall I hit automating a large enterprise form fits a section of that paper.
+
+**The hidden duplicate.** One form had two "Save" buttons: a visible one, and a template copy inside `display:none`. Selector-based clicking hit the hidden copy, producing "saved successfully", duplicate records, and unchanged content. The paper only acts on elements new in the parent-child DOM diff — the hidden copy is inherited from the parent and never becomes a candidate.
+
+**Three save scopes.** The form saved at item level, section level, and page level. Save in the wrong order and the UI reports success while nothing is written. In graph terms, every edge needs a **scope** and a **precondition**.
+
+**Reading an empty field.** A long-text editor returned zero characters — not empty, just not yet filled asynchronously. The paper itself lists this limitation: observations may be captured before a page has fully loaded. It is a readiness problem, not an intelligence problem.
+
+**Drifting indices.** Adding one row invalidated every positional selector. The paper grounds elements by their XPath, and hashes structure so any DOM change is simply a new node.
+
+## General rules
+
+Independent of any particular site:
+
+1. **Define readiness with DOM facts, not sleeps** — an element exists and has non-zero size, or the DOM diff shows a new interactive element.
+2. **Separate recall from selection.** Retrieve candidates widely (print visibility, coordinates, container), then choose. In the paper, recall@30 exceeds 95% while top-1 accuracy is only 23–64%; picking the first hit is the common mistake.
+3. **Every write action carries scope, preconditions, and read-back.** Reload the page or read the API after saving; a save without verification is not a save.
+4. **Block irreversible actions** — delete, submit, pay — during exploration, and require human confirmation at execution. This is the paper's block list and human-in-the-loop, in practice.
+5. **Build the map once, reuse it.** Graph construction takes 2–317 minutes per site but is deterministic and reusable. Worth it for recurring workflows, not for one-off tasks.
+
+## Rule of thumb
+
+**Define state first; never trust a save you have not read back.** The hard part of web automation is not navigation but execution, and execution is about readiness predicates and verification — not a bigger model.
+
+Two limits: pages rendered on canvas expose no parseable structure; and the graph tells you *where* to act, never *what* to enter — semantics remain human work.
+
+(Paper: arXiv 2603.20366, *WebNavigator: Global Web Navigation via Interaction Graph Retrieval*.)
