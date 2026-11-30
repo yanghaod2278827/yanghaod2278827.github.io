@@ -1,0 +1,10 @@
+{{/* 文章底部浏览统计：数据来自 data/analytics.json（fetch_analytics.py 生成） */}}
+{{- $d := hugo.Data.analytics -}}
+{{- if and $d $d.configured -}}
+{{- $key := strings.TrimSuffix "/" .RelPermalink -}}
+{{- $views := 0 -}}
+{{- with $d.pages }}{{ $views = index . $key | default 0 }}{{ end -}}
+<div class="post-views">
+  <span>{{ i18n "statsViews" (dict "Count" $views) }}</span>
+</div>
+{{- end -}}

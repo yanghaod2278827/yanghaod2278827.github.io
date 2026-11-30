@@ -204,3 +204,5 @@ other = "数据更新于"
 
 [statsTop]
 other = "热门页面"
+[statsViews]
+other = "{{ .Count }} 次浏览"

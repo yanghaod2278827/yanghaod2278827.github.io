@@ -204,3 +204,5 @@ other = "Updated"
 
 [statsTop]
 other = "Top pages"
+[statsViews]
+other = "{{ .Count }} views"

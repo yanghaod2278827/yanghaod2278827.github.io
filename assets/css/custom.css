@@ -209,3 +209,6 @@
 .browse-count { color: var(--secondary); font-variant-numeric: tabular-nums; }
 .browse-track { grid-column: 1 / -1; height: 4px; background: var(--entry); border-radius: 2px; overflow: hidden; }
 .browse-fill { display: block; height: 100%; background: var(--primary); opacity: .5; }
+
+/* 文章底部浏览统计（layouts/partials/extend_post_content.html） */
+.post-views { margin: 1.6rem 0 .2rem; color: var(--secondary); font-size: .82rem; }
