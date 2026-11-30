@@ -1,10 +1,10 @@
 {{/*
-  首页时间线：按日期倒序列出 posts + notebook 的最近 10 条。
+  首页时间线：按日期倒序列出 posts + notebook 的最近 3 条。
   数据来自 Hugo 内容本身（不读 data/*.json），列表规则与首页文章列表一致。
 */}}
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
-{{- $pages = first 10 (sort $pages "Date" "desc") -}}
+{{- $pages = first 3 (sort $pages "Date" "desc") -}}
 {{- with $pages }}
 <div class="home-timeline">
   <h2>{{ i18n "recentUpdates" }}</h2>
