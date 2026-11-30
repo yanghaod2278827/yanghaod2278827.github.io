@@ -26,6 +26,10 @@ summary: 让 agent 操作网页，问题常被说成「模型不够聪明」。�
 
 数字很直白：多站任务成功率 72.9%；**失败里检索只占 12.4%，执行错误占 58.7%**——把页面找对了，填还是填错。
 
+## 相关工作
+
+这条线大致分三支。**评测**：WebArena 用五个可复现站点立了标准，WorkArena 把它推进企业软件[4]；而 Online-Mind2Web 在 136 个真实站点上发现，离线分数会显著高估实力，称之为"进步幻觉"[3]。**导航**：一派人做在线搜索（MCTS、反思），另一派人把网站结构固化成知识——WebWalker 用多层子页遍历，WebNavigator 直接建交互图[2]。**执行**：过程级评测（三层规划分析、WebStep 的语义状态跟踪）给出了同一个结论——低层执行才是主要瓶颈[5][6]。也就是说，WebNavigator 属于"结构"路线，而它自报的执行失败占比，与独立的过程评测能对得上。
+
 ## 翻车现场
 
 我在一套企业表单系统上踩过的坑，恰好能对上这篇论文的每一节：
@@ -56,4 +60,9 @@ summary: 让 agent 操作网页，问题常被说成「模型不够聪明」。�
 
 ## 参考文献
 
-[1] ZHANG X W, HAN Y T, QI J N, et al. WebNavigator: global web navigation via interaction graph retrieval[EB/OL]. arXiv:2603.20366v2[cs.IR]. (2026-10-03)[2026-11-30]. https://arxiv.org/abs/2603.20366.
+- [1] ZHANG X W, HAN Y T, QI J N, et al. WebNavigator: global web navigation via interaction graph retrieval[EB/OL]. arXiv:2603.20366v2[cs.IR]. (2026-10-03)[2026-11-30]. https://arxiv.org/abs/2603.20366.
+- [2] WU J, YIN W, JIANG Y, et al. WebWalker: benchmarking LLMs in web traversal[EB/OL]. ACL 2025, 2025. https://arxiv.org/abs/2501.07572.
+- [3] XUE T, QI W, SHI T, et al. An illusion of progress? Assessing the current state of web agents[EB/OL]. COLM 2025, 2025. https://arxiv.org/abs/2504.01382.
+- [4] DROUIN A, GASSE M, CACCIA M, et al. WorkArena: how capable are web agents at solving common knowledge work tasks?[EB/OL]. ICML 2024, 2024. https://arxiv.org/abs/2403.07718.
+- [5] AGHZAL M, STEIN G J, YAO Z. Why do LLM-based web agents fail? A hierarchical planning perspective[EB/OL]. ACL 2026, 2026. https://arxiv.org/abs/2603.14248.
+- [6] CHUNG J, BYUN J, VINEET V, et al. Where did it go wrong? Process-level evaluation of web agents with semantic state tracking[EB/OL]. COLM 2026, 2026. https://arxiv.org/abs/2606.15673.

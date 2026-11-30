@@ -26,6 +26,10 @@ Their fix is to crawl the site once and build an **interaction graph** — nodes
 
 The numbers are blunt: 72.9% success on multi-site tasks, and of the failures, **retrieval accounts for 12.4% while execution accounts for 58.7%** — the agent reached the right page and still filled it in wrong.
 
+## Related work
+
+The literature runs in three strands. **Benchmarks**: WebArena set the reproducible standard, WorkArena moved it into enterprise software [4], and Online-Mind2Web then showed that offline scores overstate real capability across 136 live sites [3]. **Navigation**: one camp searches online (MCTS, reflection), another externalizes site structure — WebWalker traverses multi-level subpages [2], WebNavigator builds an interaction graph [1]. **Execution**: process-level studies, from hierarchical failure analysis to WebStep's semantic state tracking, converge on the same conclusion — low-level execution is the dominant bottleneck [5][6]. WebNavigator sits on the "structure" side, and its self-reported execution share agrees with those independent evaluations.
+
 ## My failures, mapped
 
 Every pitfall I hit automating a large enterprise form fits a section of that paper.
@@ -56,4 +60,9 @@ Two limits: pages rendered on canvas expose no parseable structure; and the grap
 
 ## Reference
 
-[1] Zhang, X., Han, Y., Qi, J., Liu, X., Meng, K., Xie, M., Wu, Z., & Dai, X. (2026). *WebNavigator: Global web navigation via interaction graph retrieval* (arXiv:2603.20366v2) [cs.IR]. https://doi.org/10.48550/arXiv.2603.20366
+- [1] Zhang, X., Han, Y., Qi, J., Liu, X., Meng, K., Xie, M., Wu, Z., & Dai, X. (2026). *WebNavigator: Global web navigation via interaction graph retrieval* (arXiv:2603.20366v2) [cs.IR]. https://doi.org/10.48550/arXiv.2603.20366
+- [2] Wu, J., Yin, W., Jiang, Y., Wang, Z., Xi, Z., Fang, R., Zhang, L., He, Y., Zhou, D., Xie, P., & Huang, F. (2025). WebWalker: Benchmarking LLMs in web traversal. ACL 2025. https://arxiv.org/abs/2501.07572
+- [3] Xue, T., Qi, W., Shi, T., Song, C. H., Gou, B., Song, D., Sun, H., & Su, Y. (2025). An illusion of progress? Assessing the current state of web agents. COLM 2025. https://arxiv.org/abs/2504.01382
+- [4] Drouin, A., Gasse, M., Caccia, M., Laradji, I. H., Del Verme, M., Marty, T., Boisvert, L., Thakkar, M., Cappart, Q., Vázquez, D., Chapados, N., & Lacoste, A. (2024). WorkArena: How capable are web agents at solving common knowledge work tasks? ICML 2024. https://arxiv.org/abs/2403.07718
+- [5] Aghzal, M., Stein, G. J., & Yao, Z. (2026). Why do LLM-based web agents fail? A hierarchical planning perspective. ACL 2026. https://arxiv.org/abs/2603.14248
+- [6] Chung, J., Byun, J., Vineet, V., & Kim, S. J. (2026). Where did it go wrong? Process-level evaluation of web agents with semantic state tracking. COLM 2026. https://arxiv.org/abs/2606.15673
