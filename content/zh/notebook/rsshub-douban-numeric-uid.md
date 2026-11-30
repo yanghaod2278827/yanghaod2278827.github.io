@@ -2,6 +2,7 @@
 title: RSSHub 的豆瓣广播路由只认数字 uid
 slug: rsshub-douban-numeric-uid
 date: 2026-11-20
+lastmod: 2026-11-30
 tags: ["RSSHub", "豆瓣", "抓取"]
 summary: 字母型豆瓣 id 在该路由上会 404，表现为 503；数字 id 藏在头像链接里。
 ---
@@ -9,7 +10,7 @@ summary: 字母型豆瓣 id 在该路由上会 404，表现为 503；数字 id �
 自建 RSSHub 想订阅自己的豆瓣广播：
 
 ```
-http://127.0.0.1:1200/douban/people/d2278827/status
+http://127.0.0.1:12000/douban/people/d2278827/status
 ```
 
 返回 **503**，容器日志里是 `FetchError: 404`——上游地址是 `m.douban.com/rexxar/api/v2/status/user_timeline/d2278827`。

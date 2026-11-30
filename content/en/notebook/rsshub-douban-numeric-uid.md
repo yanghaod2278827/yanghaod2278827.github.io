@@ -2,6 +2,7 @@
 title: RSSHub's Douban status route only accepts a numeric uid
 slug: rsshub-douban-numeric-uid
 date: 2026-11-20
+lastmod: 2026-11-30
 tags: ["RSSHub", "Douban", "Scraping"]
 summary: The route only accepts numeric ids; a vanity id 404s upstream and surfaces as 503. The numeric id hides in the avatar URL.
 ---
@@ -9,7 +10,7 @@ summary: The route only accepts numeric ids; a vanity id 404s upstream and surfa
 Subscribing to my own Douban status through a self-hosted RSSHub:
 
 ```
-http://127.0.0.1:1200/douban/people/d2278827/status
+http://127.0.0.1:12000/douban/people/d2278827/status
 ```
 
 Answered **503**, and the container log showed `FetchError: 404` against `m.douban.com/rexxar/api/v2/status/user_timeline/d2278827`.

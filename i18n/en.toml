@@ -221,3 +221,6 @@ other = "Analytics by"
 
 [footerAnalyticsPost]
 other = "(no cookies)"
+
+[updatedOn]
+other = "Updated"

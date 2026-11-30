@@ -221,3 +221,6 @@ other = "统计使用"
 
 [footerAnalyticsPost]
 other = "（无 cookie）"
+
+[updatedOn]
+other = "更新于"
