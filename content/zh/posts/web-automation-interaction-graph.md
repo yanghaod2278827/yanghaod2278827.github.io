@@ -1,7 +1,7 @@
 ---
 title: AI 操作网页：导航只是前半程
 slug: web-automation-interaction-graph
-date: 2026-11-30
+date: 2026-11-30T11:40:00+08:00
 tags: ["AI Agent", "网页自动化", "浏览器"]
 categories: ["工具"]
 cover:

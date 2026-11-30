@@ -1,7 +1,7 @@
 ---
 title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
 slug: project-standardization-reuse-linkage
-date: 2026-11-30
+date: 2026-11-30T13:05:00+08:00
 tags: ["Knowledge Management", "Automation", "Claude Code"]
 categories: ["Tools"]
 cover:

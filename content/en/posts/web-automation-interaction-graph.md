@@ -1,7 +1,7 @@
 ---
 title: Why AI web agents fail on the last mile
 slug: web-automation-interaction-graph
-date: 2026-11-30
+date: 2026-11-30T11:40:00+08:00
 tags: ["AI Agents", "Web Automation", "Browser"]
 categories: ["Tools"]
 cover:

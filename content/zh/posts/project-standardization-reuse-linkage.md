@@ -1,7 +1,7 @@
 ---
 title: 项目不是文件夹堆：规范化、复用、联动，以及 /init 的时机
 slug: project-standardization-reuse-linkage
-date: 2026-11-30
+date: 2026-11-30T13:05:00+08:00
 tags: ["知识管理", "自动化", "Claude Code"]
 categories: ["工具"]
 cover:
