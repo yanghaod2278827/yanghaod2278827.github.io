@@ -237,4 +237,4 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
 # code 填 GoatCounter 站点代码（注册 https://www.goatcounter.com/ 后，形如 "yanghao"）。
 # 留空则：不加载计数脚本，/browse/ 显示配置说明。
 [params.goatcounter]
-  code = ""
+  code = "yanghao"
