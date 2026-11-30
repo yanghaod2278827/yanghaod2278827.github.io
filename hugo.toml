@@ -122,9 +122,13 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
       url = "/archives/"
       weight = 8
     [[languages.zh.menu.main]]
+      name = "浏览"
+      url = "/browse/"
+      weight = 9
+    [[languages.zh.menu.main]]
       name = "关于"
       url = "/about/"
-      weight = 9
+      weight = 10
 
   # ── 英文（/en/ 前缀）────────────────────────────────────────
   [languages.en]
@@ -205,9 +209,13 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
       url = "/archives/"
       weight = 8
     [[languages.en.menu.main]]
+      name = "Browse"
+      url = "/browse/"
+      weight = 9
+    [[languages.en.menu.main]]
       name = "About"
       url = "/about/"
-      weight = 9
+      weight = 10
 
 # ── 站内搜索索引（每语言一份 /index.json）────────────────────
 [outputs]
@@ -225,3 +233,8 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
     block = [['\[', '\]'], ['$$', '$$']]
     inline = [['\(', '\)'], ['$', '$']]
 
+# ── 访问统计（GoatCounter）──────────────────────────────
+# code 填 GoatCounter 站点代码（注册 https://www.goatcounter.com/ 后，形如 "yanghao"）。
+# 留空则：不加载计数脚本，/browse/ 显示配置说明。
+[params.goatcounter]
+  code = ""

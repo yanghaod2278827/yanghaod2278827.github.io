@@ -192,3 +192,15 @@ other = "收录 {{ .n }} 个流媒体平台的热门与最新上线，以及豆�
 
 [chartsSeeMore]
 other = "查看影视榜单"
+
+[statsViews30]
+other = "近 30 天浏览量"
+
+[statsRange]
+other = "统计区间"
+
+[statsUpdated]
+other = "数据更新于"
+
+[statsTop]
+other = "热门页面"

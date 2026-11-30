@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ $d := hugo.Data.analytics }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+</header>
+
+{{ if and $d $d.configured }}
+  <div class="browse-cards">
+    <div class="browse-card"><strong>{{ $d.total_views }}</strong><span>{{ i18n "statsViews30" }}</span></div>
+    <div class="browse-card"><strong>{{ $d.range_start }} — {{ $d.range_end }}</strong><span>{{ i18n "statsRange" }}</span></div>
+    <div class="browse-card"><strong>{{ $d.updated }}</strong><span>{{ i18n "statsUpdated" }}</span></div>
+  </div>
+
+  {{ with $d.daily }}
+  {{ $max := 1 }}
+  {{ range . }}{{ if gt .views $max }}{{ $max = .views }}{{ end }}{{ end }}
+  <div class="browse-spark" aria-hidden="true">
+    {{ range . }}
+    <span class="browse-bar" style="height:{{ mul 100 (div (float .views) (float $max)) }}%" title="{{ .date }} · {{ .views }}"></span>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{ with $d.top }}
+  <h2 class="browse-h2">{{ i18n "statsTop" }}</h2>
+  {{ $titles := dict }}
+  {{ range site.RegularPages }}
+    {{ $titles = merge $titles (dict .RelPermalink .Title) }}
+    {{ $titles = merge $titles (dict (strings.TrimSuffix "/" .RelPermalink) .Title) }}
+  {{ end }}
+  {{ $maxc := 1 }}
+  {{ range . }}{{ if gt .count $maxc }}{{ $maxc = .count }}{{ end }}{{ end }}
+  <ol class="browse-top">
+    {{ range . }}
+    {{ $label := .title | default .path }}
+    {{ $label = index $titles .path | default $label }}
+    {{ $label = index $titles (strings.TrimSuffix "/" .path) | default $label }}
+    <li>
+      <a href="{{ .path }}">{{ $label }}</a>
+      <span class="browse-count">{{ .count }}</span>
+      <span class="browse-track"><span class="browse-fill" style="width:{{ mul 100 (div (float .count) (float $maxc)) }}%"></span></span>
+    </li>
+    {{ end }}
+  </ol>
+  {{ end }}
+{{ else }}
+  <div class="post-content md-content">
+    {{ .Content }}
+  </div>
+{{ end }}
+{{ end }}

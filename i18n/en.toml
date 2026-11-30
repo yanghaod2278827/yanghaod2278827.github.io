@@ -192,3 +192,15 @@ other = "Trending and newly added titles across {{ .n }} streaming platforms, pl
 
 [chartsSeeMore]
 other = "View media charts"
+
+[statsViews30]
+other = "Views (30 days)"
+
+[statsRange]
+other = "Period"
+
+[statsUpdated]
+other = "Updated"
+
+[statsTop]
+other = "Top pages"

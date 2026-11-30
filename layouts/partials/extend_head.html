@@ -3,3 +3,8 @@
   {{ $css := . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ end }}
+
+{{/* 访问统计：仅在 hugo.toml 的 params.goatcounter.code 填写后注入 */}}
+{{ with site.Params.goatcounter.code }}
+  <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{ end }}

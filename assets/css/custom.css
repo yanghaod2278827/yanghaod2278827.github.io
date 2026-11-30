@@ -194,3 +194,18 @@
 .home-timeline .pm-timeline h3 { font-size: 1rem; margin: .25rem 0 0; font-weight: 600; }
 .home-timeline .pm-timeline h3 a { color: var(--primary); }
 .home-timeline .pm-timeline > li { padding-bottom: 1.1rem; }
+
+/* 浏览统计页（layouts/_default/browse.html） */
+.browse-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 1.4rem 0; }
+.browse-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.browse-card strong { font-size: 1.2rem; }
+.browse-card span { color: var(--secondary); font-size: .78rem; }
+.browse-spark { display: flex; align-items: flex-end; gap: 2px; height: 96px; margin: 1.2rem 0 2rem; border-bottom: 1px solid var(--border); }
+.browse-bar { flex: 1; background: var(--primary); opacity: .35; border-radius: 2px 2px 0 0; min-height: 2px; }
+.browse-h2 { font-size: 1.1rem; margin: 1.4rem 0 .8rem; }
+.browse-top { list-style: none; padding: 0; margin: 0; }
+.browse-top li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.browse-top a { color: var(--primary); }
+.browse-count { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.browse-track { grid-column: 1 / -1; height: 4px; background: var(--entry); border-radius: 2px; overflow: hidden; }
+.browse-fill { display: block; height: 100%; background: var(--primary); opacity: .5; }

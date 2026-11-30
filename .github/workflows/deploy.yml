@@ -45,6 +45,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: yanghaod2278827
 
+      - name: Fetch analytics
+        # 未配置或请求失败时脚本会保留旧 JSON 并退出 0，不让构建挂掉
+        run: python3 scripts/fetch_analytics.py
+        continue-on-error: true
+        env:
+          GOATCOUNTER_SITE: ${{ secrets.GOATCOUNTER_SITE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+
       - name: Build
         run: hugo --minify --gc
 
