@@ -85,3 +85,9 @@ pwsh 7 的 `Get-Content` 默认按 UTF-8 解，`.bat`、旧日志这类 GBK 文�
 遇到乱码先问一句：**这个字符串在哪一步被解码？** 是喂给别的进程的 stdin（`$OutputEncoding`）、写进文件的 stdout（重定向路径）、还是 PowerShell 自己捕获的结果（`[Console]::OutputEncoding`）——三处三个开关，换字体、改 locale、重装系统都没用。
 
 固定写法三条：捕获原生命令输出前先设 `[Console]::OutputEncoding`；读 GBK 老文件写 `-Encoding oem`；在 5.1 里往原生命令喂中文之前，先确认 `$OutputEncoding` 不是 US-ASCII。
+
+## 参考文献
+
+- [1] [1] MICROSOFT. about_Character_Encoding[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding.
+- [2] [2] MICROSOFT. about_Preference_Variables[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables.
+- [3] [3] MICROSOFT. Migrating from Windows PowerShell 5.1 to PowerShell 7[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7.

@@ -45,3 +45,10 @@ The 2.4× issue later grew into [a note of its own](/en/notebook/token-bill-ccus
 After finishing it I looked around and found that others had built similar tools, some more complete than mine. I don't regret it — **writing it was how I worked out why the numbers were wrong**, and that's worth more than one more tool.
 
 If you're running Claude Code against a third-party API, do one thing before installing anything: find out what your provider actually charges. A surprising share of the price tables floating around are wrong.
+
+## References
+
+- ccusage. (2026). *ccusage*. https://github.com/ccusage/ccusage
+- Anthropic. (2026). *Statusline*. https://code.claude.com/docs/en/statusline
+- Anthropic. (2026). *Claude pricing*. https://claude.com/pricing
+- DeepSeek. (2026). *Models and pricing*. https://api-docs.deepseek.com/quick_start/pricing/

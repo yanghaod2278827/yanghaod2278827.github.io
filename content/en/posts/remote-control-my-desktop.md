@@ -57,3 +57,9 @@ Which is exactly why the second channel exists: when ToDesk drops, the lightweig
 ---
 
 Almost all of the complexity here is about *staying reachable*; installing the tools is a rounding error. Remote access is an operations problem, not a software one.
+
+## References
+
+- Tailscale. (2026). *Install Tailscale on Windows*. https://tailscale.com/docs/install/windows
+- Microsoft. (2026). *OpenSSH for Windows overview*. https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview
+- Microsoft. (2026). *Powercfg command-line options*. https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options

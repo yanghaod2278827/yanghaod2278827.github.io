@@ -85,3 +85,9 @@ Get-Content gbk.txt -Encoding oem    # correct
 Faced with mojibake, ask **where this string is being decoded**: stdin handed to another process (`$OutputEncoding`), stdout written to a file (the redirection path), or the result PowerShell captured (`[Console]::OutputEncoding`). Three places, three switches — changing fonts, locales or reinstalling the OS helps with none of them.
 
 The three habits: set `[Console]::OutputEncoding` before capturing native output; pass `-Encoding oem` for old GBK files; under 5.1, check that `$OutputEncoding` is not US-ASCII before feeding Chinese to a native command.
+
+## References
+
+- Microsoft. (2026). *about_Character_Encoding*. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding
+- Microsoft. (2026). *about_Preference_Variables*. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables
+- Microsoft. (2026). *Migrating from Windows PowerShell 5.1 to PowerShell 7*. https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7

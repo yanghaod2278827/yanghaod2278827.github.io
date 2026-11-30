@@ -57,3 +57,9 @@ Windows 上装 OpenSSH 服务端的坑：
 ---
 
 回头看，整套方案的复杂度几乎全在"让它保持可连接"上，装软件只占很小一部分。远程控制本质是个**运维问题**，不是软件问题。
+
+## 参考文献
+
+- [1] [1] TAILSCALE. Install Tailscale on Windows[EB/OL]. [2026-11-30]. https://tailscale.com/docs/install/windows.
+- [2] [2] MICROSOFT. OpenSSH for Windows overview[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview.
+- [3] [3] MICROSOFT. Powercfg command-line options[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options.

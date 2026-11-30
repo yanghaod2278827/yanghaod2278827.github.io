@@ -65,3 +65,9 @@ ffmpeg -i old.mp4 -i new.mp4 -lavfi "[0:v][1:v]ssim" -f null - 2>&1 | grep SSIM
 ## 批量的话
 
 整套流程：扫描目录 → 逐个转（NVENC 并发 2–3 路，显存和编码芯片都撑得住）→ 逐条 SSIM + 时长 + 音频校验 → 出报告 → 人工确认后归档原件。报告里每条都要有具体数值，别只写"成功"。
+
+## 参考文献
+
+- [1] [1] FFMPEG. ffmpeg Documentation[EB/OL]. [2026-11-30]. https://ffmpeg.org/ffmpeg.html.
+- [2] [2] FFMPEG. ffprobe Documentation[EB/OL]. [2026-11-30]. https://ffmpeg.org/ffprobe.html.
+- [3] [3] FFMPEG. FFmpeg Filters Documentation[EB/OL]. [2026-11-30]. https://ffmpeg.org/ffmpeg-filters.html.

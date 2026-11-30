@@ -66,3 +66,9 @@ content/en/     英文（/en/ 前缀）
 ---
 
 这个页面本身就是一份文档：想改什么，去仓库里找对应的文件就行。
+
+## 参考文献
+
+- [1] [1] HUGO. Hugo documentation[EB/OL]. [2026-11-30]. https://gohugo.io/documentation/.
+- [2] [2] ATELANGE A. PaperMod[EB/OL]. [2026-11-30]. https://github.com/adityatelange/hugo-PaperMod.
+- [3] [3] GITHUB. GitHub Pages documentation[EB/OL]. [2026-11-30]. https://docs.github.com/en/pages.

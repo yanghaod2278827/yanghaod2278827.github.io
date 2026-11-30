@@ -45,3 +45,10 @@ Claude Code 的成本字段是它自己算的。对于它认识的模型（Anthr
 写完之后看了一圈同类项目，发现这个方向已经有人做过，而且有的做得比我全。但我不后悔——因为**写的过程本身就是把「数字为什么错」这件事想清楚的过程**，这比多一个工具值钱。
 
 如果你也在用第三方 API 跑 Claude Code，装之前先确认一件事：你的服务商真实价目是多少。网上流传的大模型价格表里，有相当一部分是错的。
+
+## 参考文献
+
+- [1] [1] CCUSAGE. ccusage[EB/OL]. [2026-11-30]. https://github.com/ccusage/ccusage.
+- [2] [2] ANTHROPIC. Statusline[EB/OL]. [2026-11-30]. https://code.claude.com/docs/en/statusline.
+- [3] [3] ANTHROPIC. Claude pricing[EB/OL]. [2026-11-30]. https://claude.com/pricing.
+- [4] [4] DEEPSEEK. Models and pricing[EB/OL]. [2026-11-30]. https://api-docs.deepseek.com/quick_start/pricing/.

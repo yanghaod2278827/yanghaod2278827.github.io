@@ -66,3 +66,9 @@ Push to GitHub; Actions runs `hugo --minify --gc` and publishes to Pages. Freshn
 ---
 
 This page is its own documentation: to change something, find the corresponding file in the repo.
+
+## References
+
+- Hugo. (2026). *Hugo documentation*. https://gohugo.io/documentation/
+- Atelange, A. (2026). *PaperMod*. https://github.com/adityatelange/hugo-PaperMod
+- GitHub. (2026). *GitHub Pages documentation*. https://docs.github.com/en/pages

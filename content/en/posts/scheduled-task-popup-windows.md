@@ -70,3 +70,9 @@ sh.Run "powershell.exe -NoProfile -File C:\path\to\task.ps1", 0, False
 ## Rule
 
 Whether hiding worked is decided by two things only: **did a window appear**, and what `Principal.LogonType` / `Execute` say for that task. Under Windows 11's default terminal, `-WindowStyle Hidden` is not a usable signal — it says the author intended to hide, not that the window stayed hidden.
+
+## References
+
+- Microsoft. (2026). *schtasks commands*. https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks
+- Microsoft. (2026). *Windows Terminal documentation*. https://learn.microsoft.com/en-us/windows/terminal/
+- Microsoft. (2026). *Task Scheduler*. https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page

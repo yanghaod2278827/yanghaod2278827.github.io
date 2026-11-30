@@ -60,3 +60,9 @@ Two more practical traps:
 ## For batches
 
 Scan → encode (2–3 concurrent NVENC streams; the encode chip, not the CUDA cores, is the limit) → per-file SSIM + duration + audio check → report with concrete numbers → human confirmation before archiving the originals. A report that only says "success" is not a report.
+
+## References
+
+- FFmpeg. (2026). *ffmpeg documentation*. https://ffmpeg.org/ffmpeg.html
+- FFmpeg. (2026). *ffprobe documentation*. https://ffmpeg.org/ffprobe.html
+- FFmpeg. (2026). *FFmpeg filters documentation*. https://ffmpeg.org/ffmpeg-filters.html

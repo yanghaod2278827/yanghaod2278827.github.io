@@ -74,3 +74,9 @@ sh.Run "powershell.exe -NoProfile -File C:\path\to\task.ps1", 0, False
 ## 判据
 
 判断「隐藏生效没有」只看两件事：**窗口有没有出现**，以及任务本身的 `Principal.LogonType` 和 `Execute`。`-WindowStyle Hidden` 在 Win11 默认终端下不是可依赖的判据——它只说明作者想隐藏，不说明它真的隐藏了。
+
+## 参考文献
+
+- [1] [1] MICROSOFT. schtasks commands[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks.
+- [2] [2] MICROSOFT. Windows Terminal documentation[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/windows/terminal/.
+- [3] [3] MICROSOFT. Task Scheduler[EB/OL]. [2026-11-30]. https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page.

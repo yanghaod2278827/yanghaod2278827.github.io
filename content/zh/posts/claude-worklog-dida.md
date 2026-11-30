@@ -57,3 +57,8 @@ summary: 转录里只有和 Claude 的对话，可一天里大部分活是在 Wo
 - Claude Code 的转录只保留约 30 天，更早的空档补不回来
 
 我发布这个项目的时候把它标成了 experimental。它解决的只是我一个人的问题，脱离「Windows + 滴答清单 + Obsidian」这套组合，它能提供的价值会打折扣。但如果你刚好也在这套组合里，`-DryRun` 跑一遍大概十分钟就能判断它适不适合你。
+
+## 参考文献
+
+- [1] [1] DIDA365. 滴答清单开放 API[EB/OL]. [2026-11-30]. https://developer.dida365.com/.
+- [2] [2] ANTHROPIC. Claude Code documentation[EB/OL]. [2026-11-30]. https://code.claude.com/docs/en/overview.

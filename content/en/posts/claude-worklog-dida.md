@@ -57,3 +57,8 @@ That is exactly what cross-checking evidence is for: a record with neither a mat
 - Claude Code keeps transcripts for about 30 days, so longer gaps can't be backfilled
 
 I marked it experimental when I published it. It solves my problem, and outside the combination of "Windows + Dida365 + Obsidian" it delivers less. But if you happen to live in that combination, ten minutes with `-DryRun` will tell you whether it fits.
+
+## References
+
+- Dida365. (2026). *Dida365 Open API*. https://developer.dida365.com/
+- Anthropic. (2026). *Claude Code documentation*. https://code.claude.com/docs/en/overview

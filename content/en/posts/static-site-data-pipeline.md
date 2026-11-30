@@ -60,3 +60,10 @@ Search has no backend: the build emits an extra `index.json` (title, summary, fi
 ---
 
 The design in one line: **scraping is offline, commits only happen on change, and the build stays purely static.** Any one of the three can fail without dragging the other two down.
+
+## References
+
+- GitHub. (2026). *GitHub Actions documentation*. https://docs.github.com/en/actions
+- Hugo. (2026). *Deploy to GitHub Pages*. https://gohugo.io/host-and-deploy/deploy-to-github-pages/
+- RSSHub. (2026). *RSSHub documentation*. https://docs.rsshub.app/
+- Microsoft. (2026). *Playwright for Python*. https://playwright.dev/python/

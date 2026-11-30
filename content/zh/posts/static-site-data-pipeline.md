@@ -60,3 +60,10 @@ cookie 会过期，豆瓣那边过期后抓取返回登录页；日志里能看�
 ---
 
 一句话总结这套设计：**抓取是离线的、提交是有变化的、构建是纯静态的**。三者分开，任何一环挂掉都不会连带另外两环。
+
+## 参考文献
+
+- [1] [1] GITHUB. GitHub Actions documentation[EB/OL]. [2026-11-30]. https://docs.github.com/en/actions.
+- [2] [2] HUGO. Deploy to GitHub Pages[EB/OL]. [2026-11-30]. https://gohugo.io/host-and-deploy/deploy-to-github-pages/.
+- [3] [3] RSSHUB. RSSHub documentation[EB/OL]. [2026-11-30]. https://docs.rsshub.app/.
+- [4] [4] MICROSOFT. Playwright for Python[EB/OL]. [2026-11-30]. https://playwright.dev/python/.
