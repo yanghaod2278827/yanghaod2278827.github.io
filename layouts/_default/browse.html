@@ -12,14 +12,16 @@
     <div class="browse-card"><strong>{{ $d.updated }}</strong><span>{{ i18n "statsUpdated" }}</span></div>
   </div>
 
-  {{ with $d.daily }}
-  {{ $max := 1 }}
-  {{ range . }}{{ if gt .views $max }}{{ $max = .views }}{{ end }}{{ end }}
+  {{ if $d.daily }}
+  {{ $max := 1 }}{{ $sum := 0 }}
+  {{ range $d.daily }}{{ if gt .views $max }}{{ $max = .views }}{{ end }}{{ $sum = add $sum .views }}{{ end }}
+  {{ if gt $sum 0 }}
   <div class="browse-spark" aria-hidden="true">
-    {{ range . }}
+    {{ range $d.daily }}
     <span class="browse-bar" style="height:{{ mul 100 (div (float .views) (float $max)) }}%" title="{{ .date }} · {{ .views }}"></span>
     {{ end }}
   </div>
+  {{ end }}
   {{ end }}
 
   {{ with $d.top }}
