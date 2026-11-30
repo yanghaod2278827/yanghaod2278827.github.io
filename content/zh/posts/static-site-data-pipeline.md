@@ -9,35 +9,41 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: 页面上那些数字没有一个是手填的：三条抓取链路、两个本机计划任务，以及一个必须提前堵住的自激循环。
+summary: 页面上那些数字没有一个是手填的：七类数据、一条本机同步任务、构建时抓一次统计，以及一个必须提前堵住的自激循环。
 ---
 
 这是[建站那篇](/posts/2026/10/how-this-site-is-built/)的续集。上次只说了"数字由脚本生成"，这次把整条链路拆开：数据从哪抓、什么时候抓、抓失败怎么办。
 
-## 五种数据，五种难度
+## 七类数据，各有各的麻烦
 
 **GitHub（容易）**：Stars 和项目卡片来自 GitHub API。唯一要处理的是本机 `api.github.com` 被 HTTPS 中间人劫持、Python 的证书库不认——脚本里做了降级：urllib 报证书错误就自动改走 `gh api`。
 
 **豆瓣（中等，要 cookie）**：观影记录要带登录态抓 `movie.douban.com/people/<id>/collect`。这里有两个坑：
 
 - 豆瓣对连续翻页很敏感，实测过整页返回登录壳、抓到 0 条。所以抓取加了 4 小时节流，两次之间不重复翻
-- 海报**不能热链**：`img*.doubanio.com` 直连返回 `418 I'm a teapot`，带 referer 也只给约 1KB 的反盗链页面。所以站点上用的是首字母方块，不是海报
+- 海报**不能热链**：`img*.doubanio.com` 直连返回 `418 I'm a teapot`，带 referer 也只给约 1KB 的反盗链页面。现在改成由脚本下载到仓库（约 25 KB/张，270×390），页面引用本地文件——缺图时才回退首字母方块
 
-**动态（麻烦，要一个服务）**：豆瓣广播、GitHub 活动、B站投稿这些没有 RSS 的地方，靠[自建 RSSHub](https://docs.rsshub.dev)（Docker 一个容器，`127.0.0.1:1200`）转成 JSON 再抓。公共实例直接 403，必须自建。
+**动态（麻烦，要一个服务）**：豆瓣广播、GitHub 活动、B站投稿这些没有 RSS 的地方，靠[自建 RSSHub](https://docs.rsshub.app/)（Docker 一个容器，宿主 `127.0.0.1:12000` → 容器 1200；原来映射 1200，2026-11 被 Windows 的保留端口段吞掉后改的）转成 JSON 再抓。公共实例直接 403，必须自建。
 
 **抖音（最麻烦，要借页面）**：RSSHub 那条路由要求先跑 Chromium，标准镜像里没有；接口本身还带签名。最后走的路子是「让页面自己发请求」——Playwright 打开主页，拦它自己的 XHR 响应，签名和 cookie 都由页面处理。细节写在这篇[笔记](/notebook/douyin-playwright-intercepted-api/)里。
 
 **论文（反而是最省事的）**：ORCID 提供公开的 JSON 接口，按 ORCID iD 拉一次就有标题、期刊、年份和 DOI，不需要 cookie 也不要浏览器。只取有 DOI 的正式发表条目，投稿中的不会出现。
 
+**影视榜单（中等，另开一个项目）**：五个流媒体平台的热门/最新加上豆瓣口碑榜，由 `影视热榜监控` 项目每天抓取、写进 `data/media_charts.json`；本站只消费这份 JSON，不自己爬。
+
+**访问统计（容易，但唯一在构建时抓）**：[GoatCounter](https://www.goatcounter.com/) 的聚合接口——近 30 天浏览量、每日趋势、热门页面。CI 构建时用仓库 Secrets 里的只读 token 抓一次；没有 cookie，也不采集个人信息。每篇文章底部的浏览量也来自这份数据。
+
 ## 什么时候抓
 
-站点本身是静态的，构建时不联网抓数据——那样每次部署都要等、还可能因对方抽风而失败。做法是**数据先落到本机，再提交进仓库**：
+站点本身是静态的，构建时基本不联网抓数据（唯一例外是访问统计，见下）——那样每次部署都要等、还可能因对方抽风而失败。做法是**数据先落到本机，再提交进仓库**：
 
 ```
 本机计划任务 ──抓取──► data/*.json ──有变化才 commit──► GitHub ──push 触发──► 部署
 ```
 
-两条任务：动态每 2 小时一次，豆瓣观影每天一次（带上面那个 4 小时节流）。都是"数据实质内容没变就不提交"，所以频率再高也不会刷出一堆空 commit。
+现在是一条数据同步任务：`ActivitySync` 每 2 小时跑一次（依次抓豆瓣观影、老条目改动、抖音、各平台动态；豆瓣翻页自带 4 小时节流）。原来的每日兜底任务 `DoubanSync` 跑的是同一个脚本，2026-11-30 已并入它。另外 `MediaReleasesMonitor` 每天更新一次影视榜单。都是"数据实质内容没变就不提交"，所以频率再高也不会刷出一堆空 commit。
+
+唯一的例外是访问统计：它的 token 放在 GitHub Secrets 里，由 CI 在构建时抓一次；抓失败就保留仓库里的上一份 `data/analytics.json`，构建照常。
 
 ## 一个必须提前堵的自激循环
 
@@ -63,7 +69,8 @@ cookie 会过期，豆瓣那边过期后抓取返回登录页；日志里能看�
 
 ## 参考文献
 
-- [1] [1] GITHUB. GitHub Actions documentation[EB/OL]. [2026-11-30]. https://docs.github.com/en/actions.
-- [2] [2] HUGO. Deploy to GitHub Pages[EB/OL]. [2026-11-30]. https://gohugo.io/host-and-deploy/deploy-to-github-pages/.
-- [3] [3] RSSHUB. RSSHub documentation[EB/OL]. [2026-11-30]. https://docs.rsshub.app/.
-- [4] [4] MICROSOFT. Playwright for Python[EB/OL]. [2026-11-30]. https://playwright.dev/python/.
+- [1] GITHUB. GitHub Actions documentation[EB/OL]. [2026-11-30]. https://docs.github.com/en/actions.
+- [2] HUGO. Deploy to GitHub Pages[EB/OL]. [2026-11-30]. https://gohugo.io/host-and-deploy/deploy-to-github-pages/.
+- [3] RSSHUB. RSSHub documentation[EB/OL]. [2026-11-30]. https://docs.rsshub.app/.
+- [4] MICROSOFT. Playwright for Python[EB/OL]. [2026-11-30]. https://playwright.dev/python/.
+- [5] GOATCOUNTER. API documentation[EB/OL]. [2026-11-30]. https://www.goatcounter.com/help/api.

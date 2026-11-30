@@ -9,35 +9,41 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: None of the numbers on this site are typed in by hand — three scrapers, two local scheduled tasks, and one feedback loop that had to be closed before it ate itself.
+summary: None of the numbers on this site are typed in by hand — seven sources, one local sync task, one fetch at build time, and a feedback loop that had to be closed before it ate itself.
 ---
 
 This continues [the post about how the site is built](/en/posts/2026/10/how-this-site-is-built/). That one said the numbers are produced by scripts; this one takes the pipeline apart: where data comes from, when it is fetched, and what happens when a fetch fails.
 
-## Five sources, five levels of pain
+## Seven sources, seven kinds of pain
 
 **GitHub (easy).** Stars and project cards come from the GitHub API. The only wrinkle is that `api.github.com` is TLS-intercepted on this machine and Python's certificate bundle rejects it, so the script falls back to the `gh` CLI when urllib raises a certificate error.
 
 **Douban (medium, needs a cookie).** Watch history is scraped from `movie.douban.com/people/<id>/collect` with a logged-in session. Two traps:
 
 - Douban is touchy about rapid pagination — I have seen it return a login shell and zero items. The scraper is throttled to at most once every four hours.
-- Posters **cannot be hot-linked**: `img*.doubanio.com` answers `418 I'm a teapot` directly, and with a referer it returns about 1 KB of anti-leech HTML. The site uses monogram tiles instead of posters.
+- Posters **cannot be hot-linked**: `img*.doubanio.com` answers `418 I'm a teapot` directly, and with a referer it returns about 1 KB of anti-leech HTML. They are now downloaded into the repo (about 25 KB each, 270×390) and referenced locally; a monogram tile is only the fallback when a poster is missing.
 
-**Activity (the annoying one).** Douban status, GitHub events and Bilibili uploads have no RSS, so a self-hosted [RSSHub](https://docs.rsshub.dev) (one Docker container on `127.0.0.1:1200`) turns them into JSON. The public instance answers 403, so self-hosting is not optional.
+**Activity (the annoying one).** Douban status, GitHub events and Bilibili uploads have no RSS, so a self-hosted [RSSHub](https://docs.rsshub.app/) (one Docker container, host `127.0.0.1:12000` → container 1200; it used to be 1200 until a Windows reserved port range swallowed it in November 2026) turns them into JSON. The public instance answers 403, so self-hosting is not optional.
 
 **Douyin (the worst one).** The RSSHub route needs Chromium, which the standard image does not ship, and the endpoint is signed anyway. The way through is to let the page issue its own requests: Playwright opens the profile and intercepts the XHR responses, leaving signing and cookies to the page. The details are in [this note](/en/notebook/douyin-playwright-intercepted-api/).
 
 **Publications (the easiest one).** ORCID exposes a public JSON endpoint — one request keyed by ORCID iD returns titles, journals, years and DOIs. No cookie, no browser. Only published entries with a DOI are kept, so anything under review stays out.
 
+**Media charts (medium, a separate project).** Trending and newly added titles across five streaming platforms plus a Douban ranking are fetched daily by the `影视热榜监控` project into `data/media_charts.json`. The site only consumes that JSON.
+
+**Visit statistics (easy, but the one thing fetched at build time).** [GoatCounter](https://www.goatcounter.com/)'s aggregate API — 30-day pageviews, daily trend, top pages. CI fetches it once per build using a read-only token from repository secrets; no cookies, no personal data. The per-post view counts at the bottom of each article come from the same file.
+
 ## When it is fetched
 
-The site is static, and it does **not** scrape at build time — that would make every deploy slow and let someone else's outage break the build. Instead, data lands on this machine first and is committed:
+The site is static, and it does **not** scrape at build time — with one exception, visit statistics, which we will come to. Scraping during a deploy would make every build slow and let someone else's outage break it. Instead, data lands on this machine first and is committed:
 
 ```
 local scheduled task ──scrape──► data/*.json ──commit only if changed──► GitHub ──push──► deploy
 ```
 
-Two tasks: the activity feed every two hours, Douban watch history once a day (with that four-hour throttle). Both commit only when the content actually changed, so a higher frequency never produces empty commits.
+One sync task remains: `ActivitySync` runs every two hours and fetches Douban watch history, old-entry edits, Douyin and the activity feed (Douban pagination keeps its four-hour throttle). The former daily fallback, `DoubanSync`, ran the same script and was merged into it on 2026-11-30. Separately, `MediaReleasesMonitor` refreshes the media charts once a day. Both commit only when the content actually changed.
+
+The one exception is visit statistics: its token lives in GitHub Secrets and CI fetches the numbers at build time. If that fetch fails, the previous `data/analytics.json` is kept and the build proceeds.
 
 ## The feedback loop
 
@@ -67,3 +73,4 @@ The design in one line: **scraping is offline, commits only happen on change, an
 - Hugo. (2026). *Deploy to GitHub Pages*. https://gohugo.io/host-and-deploy/deploy-to-github-pages/
 - RSSHub. (2026). *RSSHub documentation*. https://docs.rsshub.app/
 - Microsoft. (2026). *Playwright for Python*. https://playwright.dev/python/
+- GoatCounter. (2026). *API documentation*. https://www.goatcounter.com/help/api
