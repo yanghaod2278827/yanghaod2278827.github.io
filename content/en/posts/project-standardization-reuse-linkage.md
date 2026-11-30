@@ -1,0 +1,130 @@
+---
+title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
+slug: project-standardization-reuse-linkage
+date: 2026-11-30
+tags: ["Knowledge Management", "Automation", "Claude Code"]
+categories: ["Tools"]
+cover:
+  image: /images/covers/en/project-standardization-reuse-linkage.png
+  hidden: true
+  alt: ""
+  caption: ""
+summary: How 53 projects avoid becoming 53 islands — standardization makes a project inheritable, reuse stops the same work being written twice, and linkage connects projects through file contracts instead of memory; plus when /init-style tools help and when they do not.
+---
+
+## Why not a project management app
+
+I have tried kanban boards, note apps and task managers. They all fail the same way: **the data and the execution live apart**. Tasks in one app, files on disk, scripts somewhere else; making a program do the work means reconciling all three first.
+
+My current setup puts four things in the same tree: **files, rules, memory and execution**. Everything is plain folders, Markdown and Python — greppable, diffable, reversible, and readable by my own agents.
+
+Numbers as of 2026-11-30 (each with its counting command): 53 project folders (`ls -d ~/Projects/*/ | wc -l`), 32 project-level `CLAUDE.md` files (`find ~/Projects -maxdepth 2 -name CLAUDE.md | wc -l`), 200 memory files, and 15 scheduled tasks.
+
+Once you pass a few dozen projects, the hard part is not remembering which folder holds what. It is three other things: **can someone else take it over**, **will the same work be written twice**, and **what actually connects two projects**. That is standardization, reuse and linkage.
+
+## Five layers
+
+1. **Index**: `~/CLAUDE.md` — global rules, entry points, precedence; loaded every session.
+2. **Project rules**: `~/Projects/<project>/CLAUDE.md` — conventions, data sources, chains; read right after `cd`.
+3. **Memory**: 200 files + `MEMORY.md` index — pitfalls, preferences, earlier conclusions; search before unfamiliar work.
+4. **Executables**: project `工具脚本/`, `~/scripts/` — "how did I do this last time"; check before building a wheel.
+5. **Automation**: scheduled tasks + a generated index — what runs when, and why it stopped.
+
+The layers are both a reading order and a precedence order: project rules beat the global index, which beats memory. Memory records what was true when written; verify before repeating.
+
+## Standardization: make a project inheritable
+
+Standardization is not about looking tidy. It is about **cold-start cost**: anyone — including me in a different session — should be able to answer four questions in ten minutes: what is this, where is the data, how do I run it, how do I know it worked.
+
+The minimum skeleton has five parts:
+
+1. **README** — one sentence on the problem it solves.
+2. **CLAUDE.md** — conventions, chains, pitfalls with one-line tells, current state with a date.
+3. **An executable directory** — scripts take arguments, default to dry-run, write to fixed output paths.
+4. **Outputs and logs** — reports and logs; failures must leave a trace.
+5. **One self-check command** — `healthcheck.py`, `selftest.py`, `--dry-run`; the exit code is the verdict.
+
+Part five is the one people skip, and it matters most: **standardization has to land on a check a machine can run**, otherwise the document is a manifesto. My media archive has an "archive consistency" check; my form-automation kit has a validator that refuses any write action without read-back. If the check fails, the script does not run.
+
+The other half is **naming**. Projects sit flat under one directory with start-menu entries; paper sub-projects are numbered `id-object-topic`, so sorting equals priority; every move writes a manifest (source, destination, size, MD5); deletes go to the recycle bin. Names and layout stay stable so scripts can depend on them.
+
+## Reuse: three tiers, do not skip a level
+
+Writing the same work twice is the most expensive waste. Abstracting it too early is the second most expensive. Reuse has three tiers:
+
+- **L1 Copy**: copy the script and edit it. For one-off cleanups and probes — once, or expected to change a lot.
+- **L2 Shared library**: a project `lib/` imported by several scripts. Examples: `futils.recycle()` (recycle-bin delete, used by 8 scripts); a `common.py` shared by 60 scripts for paths and ledger. For ≥2 users inside one project with a stable interface.
+- **L3 Standalone tool**: its own entry point, tests and version. Examples: statusline, site data fetchers, config validator. For cross-project use with a clear boundary.
+
+**The only promotion rule: a second consumer appears and the interface has stabilized.** Otherwise copy it, and write "source + date + what changed" at the top of the file so the two copies can be reconciled later. Conversely, if two implementations of the same logic already exist, merge them instead of relying on "remember to change both".
+
+Reuse is not only code: **experience** (cross-session memory), **skeletons** (the fixed sections of a project CLAUDE.md), **data structures** (a JSON schema for platform interaction graphs), and **checklists** (field inventories, application material lists). These often pay more than extracting a function.
+
+One hard boundary: **stable one-off scripts must not be migrated.** My reference-library workspace only inspects; it does not absorb the organizing scripts, because moving them would split one behaviour into two drifting copies. Reuse needs a single source of truth, not a tidy-looking folder.
+
+## Linkage: contracts, not memory
+
+Between projects I allow exactly three coupling strengths:
+
+- **Weak (default)**: file-output contracts. Upstream writes JSON/TSV, downstream reads per schema, and on failure keeps the old data and exits non-zero. The site pipeline works this way: fetchers produce `data/*.json`, CI consumes them, and a failed fetch never empties the site.
+- **Medium**: path and entry conventions. Five paper sub-projects are exposed through directory junctions — no data moves, one entry point appears; the automation index is generated from `Get-ScheduledTask` ground truth rather than hand-written status.
+- **Strong (within a project only)**: direct imports and shared memory. Cross-project script calls are forbidden; one side changes an interface and the other fails silently.
+
+Every linkage point must document **the data format** and **the failure policy**. An incident I just fixed is the counterexample: a page on my site had been frozen for five days while everything *looked* alive. A home-directory cleanup had recycled the Douban cookie, and Windows' reserved port range had swallowed the RSSHub port. Both linkage points — a credential file and a port convention — were broken, and nothing raised an error: one log showed `rc=1` with an empty message, the other showed "all sources failed, carrying over old data".
+
+## Memory and automation
+
+Cross-session memory is 200 Markdown files, one fact each, tagged `user`, `feedback`, `project` or `reference`. For `feedback` and `project`, two lines are mandatory: **Why** and **How to apply**. A conclusion without a reason gets ignored next time as an unfounded preference.
+
+`MEMORY.md` is the only entry point: **a memory without an index line does not exist.** The index has 152 lines because entries are grouped; more files than lines is grouping, not a gap.
+
+The 15 scheduled tasks cover three rhythms: every few hours (session and file activity into a task app), daily (journal archiving, data sync), and weekly (weekly summary, post-candidate scan, OSS and model tracking). Most triggers are daily + logon + sleep-wake, so a sleeping laptop catches up; the real cadence is a throttling grid inside each script.
+
+Three rules: the index is generated from ground truth; runs are idempotent; health is the **last-success timestamp**, not a page that looks alive.
+
+## When to /init
+
+`/init`-style tools (project-rule initialization, scaffolds, templates) exist to freeze a structure you have already thought through. Their value depends on thinking first.
+
+**Project before global.** Almost all new knowledge in a session belongs to a specific project — data sources, script chains, platform pitfalls. It belongs in that project's `CLAUDE.md`, which is loaded precisely when you `cd` in. The global file is injected into every session; stuffing project details there taxes every conversation. So the order is: update the project rules, then ask whether the knowledge is reusable across projects, and only then promote it — otherwise leave at most a pointer.
+
+**When a new project is warranted:**
+
+- the same kind of task reaches its third occurrence (a third "one-off" script means it was never one-off);
+- it needs a scheduled task to keep running;
+- data, scripts and documentation must live together;
+- two or more sessions or people will touch it.
+
+**When to write project rules (init):**
+
+- the project will be used by ≥2 sessions;
+- there are ≥3 conventions that cannot be inferred from the code;
+- one silent failure has already happened (writing it down prevents the second).
+
+**When to extract a shared library:** a second consumer appears and the interface is stable; otherwise copy.
+
+**When to write a memory:** a fact that will recur across sessions and does not belong to a single project document. One fact per file, index line included.
+
+**When to build a template or scaffold:** the same skeleton has appeared three times or more. That is how the "scripts + reports + logs + entry point" maintenance workspace got fixed. `init` freezes structure; it is not a way to start an empty folder and figure out the purpose later.
+
+Anti-patterns are just as clear: init before there is anything to standardize; project details in the global rules; memory used as a diary; abstraction justified by "maybe we will reuse it later".
+
+## Where it breaks
+
+1. **Silent failure is the expensive kind.** Investigate the errors with no error message and the green indicators first. "Carrying over old data" means every source failed.
+2. **Credentials are live files.** Allowlists must include cookies, keys and env files; they look like clutter and take the whole pipeline down.
+3. **Indexes must come from reality.** Hand-written status drifts, and once it drifts nobody trusts it.
+4. **Negative claims need full scans.** Scroll to the end and see "no more" yourself.
+5. **Hard-coded paths die on relocation.** Moving a project directory means changing at least five classes of references: settings, scheduled tasks, script constants, shortcuts, and docs.
+
+## Closing
+
+Standardization makes a project inheritable; reuse makes the same work happen once; linkage connects projects through contracts rather than memory. `/init` and scaffolds only pay off after the structure is already clear in your head.
+
+The point is making the **next cold start cheap**. Project management is not about recording work; it is about driving the cost of re-understanding it toward zero.
+
+## References
+
+- Anthropic. (2026). *Claude Code documentation*. https://code.claude.com/docs/en/overview
+- Microsoft. (2026). *Task Scheduler*. https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page
+- Dida365. (2026). *Dida365 Open API*. https://developer.dida365.com/
