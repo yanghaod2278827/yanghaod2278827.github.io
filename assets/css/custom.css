@@ -187,3 +187,10 @@
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .pm-empty { color: var(--secondary); font-size: .88rem; }
+
+/* 首页时间线（layouts/partials/home_timeline.html） */
+.home-timeline { margin: 2.2rem 0 2.6rem; }
+.home-timeline > h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+.home-timeline .pm-timeline h3 { font-size: 1rem; margin: .25rem 0 0; font-weight: 600; }
+.home-timeline .pm-timeline h3 a { color: var(--primary); }
+.home-timeline .pm-timeline > li { padding-bottom: 1.1rem; }

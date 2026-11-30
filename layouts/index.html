@@ -17,6 +17,7 @@
 {{- end }}
 
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- partial "home_timeline.html" . }}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
 {{- $paginator := .Paginate $pages }}
 

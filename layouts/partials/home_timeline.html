@@ -1,0 +1,24 @@
+{{/*
+  首页时间线：按日期倒序列出 posts + notebook 的最近 10 条。
+  数据来自 Hugo 内容本身（不读 data/*.json），列表规则与首页文章列表一致。
+*/}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
+{{- $pages = first 10 (sort $pages "Date" "desc") -}}
+{{- with $pages }}
+<div class="home-timeline">
+  <h2>{{ i18n "recentUpdates" }}</h2>
+  <ul class="pm-timeline">
+    {{- range . }}
+    <li>
+      <div class="pm-tl-meta">
+        <span class="pm-badge">{{ if eq .Section "posts" }}{{ i18n "statPosts" }}{{ else if eq .Section "notebook" }}{{ i18n "statNotes" }}{{ else }}{{ .Section }}{{ end }}</span>
+        <time>{{ .Date.Format "2006-01-02" }}</time>
+      </div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="pm-more"><a class="pm-btn" href="{{ "posts/" | relLangURL }}">{{ i18n "allPosts" }} →</a></p>
+</div>
+{{- end }}
