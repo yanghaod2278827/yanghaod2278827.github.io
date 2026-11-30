@@ -1,6 +1,6 @@
 # personal-site
 
-个人站：博客 + 技术笔记 + 观影 + 动态时间线 + 论文 + 项目卡片。
+个人站：博客 + 技术笔记 + 观影 + 动态时间线 + 论文 + 项目卡片 + 访问统计。
 
 **Hugo + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题**构建，GitHub Pages 托管；站内数据（GitHub 仓库信息、豆瓣观影、各平台动态）全部由脚本抓取，没有手填的数字。
 
@@ -24,7 +24,7 @@ python -m playwright install chromium     # 首次约 150 MB；CI 不跑这些�
 
 ## 数据脚本
 
-`data/` 下的 JSON 全部由脚本生成、**随仓库提交**（没有数据时站点用旧数据照常构建）：github / projects / douban / activity / douyin / publications 六份各有产出脚本，另有 `profile.json` 为早期遗留、当前无模板引用。
+`data/` 下的 JSON 全部由脚本生成、**随仓库提交**（没有数据时站点用旧数据照常构建）：github / projects / douban / activity / douyin / publications / analytics 七份各有产出脚本，另有 `profile.json` 为早期遗留、当前无模板引用。
 
 ```bash
 python3 scripts/fetch_data.py      # GitHub 仓库 → data/github.json + data/projects.json
@@ -32,11 +32,12 @@ python3 scripts/fetch_douban.py    # 豆瓣「看过」→ data/douban.json（�
 python3 scripts/fetch_activity.py  # 各平台动态 → data/activity.json（需要本机 RSSHub）
 python3 scripts/fetch_orcid.py     # ORCID 公开记录 → data/publications.json
 python3 scripts/fetch_douyin.py    # 抖音主页作品 → data/douyin.json（Playwright + cookie）
+python3 scripts/fetch_analytics.py # GoatCounter 访问统计 → data/analytics.json（需要 API token）
 python3 scripts/make_covers.py     # 生成文章/项目封面 PNG → static/images/covers/
 ```
 
 - **豆瓣**：cookie 走环境变量 `DOUBAN_COOKIE` 或 `~/douban_cookie.txt`（不进仓库）
-- **动态**：读本机自建的 RSSHub（`127.0.0.1:1200`），源包括豆瓣广播、GitHub、B站；**本站仓库的 push 被排除**，否则「同步脚本提交数据 → 部署 → 新 push 事件 → 再提交」会自激
+- **动态**：读本机自建的 RSSHub（**宿主 `127.0.0.1:12000` → 容器 1200**；1200 落在 Windows Hyper-V 保留段，publish 不进去），源包括豆瓣广播、GitHub、B站；**本站仓库的 push 被排除**，否则「同步脚本提交数据 → 部署 → 新 push 事件 → 再提交」会自激
 - **抖音**：不能在 RSSHub 里跑（该路由要 Puppeteer），改由 `fetch_douyin.py` 用 Playwright 打开主页、拦截页面自己发出的作品接口；cookie 放 `~/douyin_cookies.txt`（Netscape 格式，不进仓库）
 - **论文**：`fetch_orcid.py` 读 ORCID 公开记录，只会有正式发表、带 DOI 的条目
 - **抓取失败**只打印警告并保留旧 JSON，不会让构建失败
@@ -68,15 +69,25 @@ content/en/           英文内容（/en/ 前缀）
   ├─ movies/          观影（数据来自 data/douban.json）
   ├─ activity/        动态时间线（data/activity.json）
   ├─ projects/        项目卡片（data/projects.json）
+  ├─ browse/          访问统计（data/analytics.json + GoatCounter API）
   ├─ archives/        归档（主题布局，年 → 月分组）
   └─ search/          站内搜索（主题布局，fuse.js）
 data/                 JSON 数据，模板里用 hugo.Data.xxx 读
-layouts/_default/     只放主题没有的三页：movies / activity / projects
-layouts/shortcodes/   正文里插数据：douban-stats / activity-stats
-assets/css/custom.css 上述三页的补充样式
+layouts/_default/     主题没有的页面：movies / activity / projects / browse
+layouts/shortcodes/   正文里插数据：home-stats / bio-box / douban-stats / activity-stats / charts-stats / pub-link
+assets/css/custom.css 自写页面的补充样式（时间线、浏览、版权等）
 themes/PaperMod/      主题（vendored，非 submodule；升级＝整目录覆盖）
 scripts/              抓数据、生成封面、截图预览
 ```
+
+## 访问统计
+
+用 [GoatCounter](https://www.goatcounter.com/)（无 cookie、不采集个人信息）：
+
+- 计数脚本在 `layouts/partials/extend_head.html`，仅当 `hugo.toml` 的 `[params.goatcounter] code` 非空时注入；
+- `/browse/` 页面读 GoatCounter API 的数据：近 30 天浏览量、每日趋势、热门页面；
+- 每篇文章/笔记底部显示该页浏览量（数据来自 `data/analytics.json`，随构建刷新）；
+- CI 需要仓库 Secrets：`GOATCOUNTER_SITE`、`GOATCOUNTER_TOKEN`（只读统计即可）。
 
 ## 站内搜索
 
@@ -84,7 +95,7 @@ scripts/              抓数据、生成封面、截图预览
 
 ## 部署
 
-推到 `main` → Actions 自动构建（`fetch_data.py` → `hugo --minify --gc`）→ GitHub Pages。
+推到 `main` → Actions 自动构建（`fetch_data.py` → `fetch_analytics.py` → `hugo --minify --gc`）→ GitHub Pages。
 
 首次启用：仓库 Settings → Pages → Source 选 **GitHub Actions**。
 
@@ -101,6 +112,6 @@ scripts/              抓数据、生成封面、截图预览
 
 ## License
 
-MIT — 见 [LICENSE](LICENSE)。文章与图片的著作权仍归作者所有，代码与模板可自由取用。
+代码与模板按 MIT 分发（见 [LICENSE](LICENSE)）；**文章与技术笔记采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**（署名、非商业、相同方式共享），每篇底部有声明与原文链接。
 
 > 主题 `themes/PaperMod/` 按它自己的 [MIT 许可](themes/PaperMod/LICENSE) 分发。
