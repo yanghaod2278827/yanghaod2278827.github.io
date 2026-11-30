@@ -27,6 +27,10 @@ title: 关于
 
 {{< douban-stats >}}
 
+## 影视榜单
+
+{{< charts-stats >}}
+
 ## 联系
 
 邮件 [1936693568@qq.com](mailto:1936693568@qq.com)，或者在仓库里开 issue——邮件比社交媒体回得快。

@@ -27,6 +27,10 @@ To dig through older posts use the [Archive](/en/archives/) (by year), [Tags](/e
 
 {{< douban-stats >}}
 
+## Media Charts
+
+{{< charts-stats >}}
+
 ## Contact
 
 Email [1936693568@qq.com](mailto:1936693568@qq.com), or open an issue in a repo — email is faster than social media.

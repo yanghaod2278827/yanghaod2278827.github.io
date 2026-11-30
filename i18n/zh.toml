@@ -147,3 +147,48 @@ other = "论文"
 
 [statActivity]
 other = "动态"
+
+[statCharts]
+other = "榜单"
+
+[chartsBio]
+other = "平台热榜 · 最新上线"
+
+[chartsPlatform]
+other = "平台热榜"
+
+[chartsLatest]
+other = "各平台最新上线"
+
+[chartsDoubanTitle]
+other = "豆瓣口碑榜"
+
+[chartsDouban]
+other = "豆瓣"
+
+[chartsCat_movie]
+other = "电影"
+
+[chartsCat_tv]
+other = "电视剧"
+
+[chartsCat_anime]
+other = "动漫"
+
+[chartsCat_doc]
+other = "纪录片"
+
+[chartsUpdated]
+other = "更新于"
+
+[chartsEmpty]
+other = "暂无数据"
+
+[chartsMissing]
+other = "还没有榜单数据，先跑一次影视热榜监控脚本。"
+
+[chartsAbout]
+other = "收录 {{ .n }} 个流媒体平台的热门与最新上线，以及豆瓣口碑榜；每日自动更新（{{ .date }}）。"
+
+[chartsSeeMore]
+other = "查看影视榜单"

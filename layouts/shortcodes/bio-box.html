@@ -18,5 +18,10 @@
     <span>{{ i18n "doubanBio" (dict "watched" .stats.watched "wish" .stats.wish) }}</span><span aria-hidden="true">→</span>
   </a>
   {{ end }}
+  {{ with hugo.Data.media_charts }}
+  <a class="pm-bio-foot" href="{{ "charts/" | relLangURL }}">
+    <span>{{ i18n "chartsBio" }}</span><span aria-hidden="true">→</span>
+  </a>
+  {{ end }}
 </div>
 {{ end }}

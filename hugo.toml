@@ -110,17 +110,21 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
       url = "/movies/"
       weight = 5
     [[languages.zh.menu.main]]
+      name = "影视榜单"
+      url = "/charts/"
+      weight = 6
+    [[languages.zh.menu.main]]
       name = "论文"
       url = "/publications/"
-      weight = 6
+      weight = 7
     [[languages.zh.menu.main]]
       name = "归档"
       url = "/archives/"
-      weight = 7
+      weight = 8
     [[languages.zh.menu.main]]
       name = "关于"
       url = "/about/"
-      weight = 8
+      weight = 9
 
   # ── 英文（/en/ 前缀）────────────────────────────────────────
   [languages.en]
@@ -189,17 +193,21 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
       url = "/movies/"
       weight = 5
     [[languages.en.menu.main]]
+      name = "Charts"
+      url = "/charts/"
+      weight = 6
+    [[languages.en.menu.main]]
       name = "Publications"
       url = "/publications/"
-      weight = 6
+      weight = 7
     [[languages.en.menu.main]]
       name = "Archive"
       url = "/archives/"
-      weight = 7
+      weight = 8
     [[languages.en.menu.main]]
       name = "About"
       url = "/about/"
-      weight = 8
+      weight = 9
 
 # ── 站内搜索索引（每语言一份 /index.json）────────────────────
 [outputs]

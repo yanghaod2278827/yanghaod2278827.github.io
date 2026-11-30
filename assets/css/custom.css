@@ -166,3 +166,24 @@
 .pm-pub-title { display: block; font-weight: 600; line-height: 1.5; }
 .pm-pub-title:hover { color: var(--secondary); }
 .pm-doi { display: block; margin-top: 4px; font-size: .76rem; color: var(--secondary); word-break: break-all; }
+
+/* ── 影视榜单页 ─────────────────────────────────────────── */
+.pm-section-title {
+  margin: 2rem 0 .4rem; font-size: 1.1rem;
+  padding-bottom: .3rem; border-bottom: 1px solid var(--border);
+}
+.pm-chart-block { margin: 0 0 1.2rem; }
+.pm-chart-block h3 { font-size: .98rem; margin: .8rem 0 .3rem; color: var(--secondary); }
+.pm-chart-list { list-style: none; margin: 0; padding: 0; }
+.pm-chart-list > li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  padding: 6px 0; border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+.pm-chart-list > li:last-child { border-bottom: 0; }
+.pm-chart-name { flex: 1 1 auto; font-weight: 600; }
+.pm-chart-name .pm-alt { font-weight: 400; color: var(--secondary); font-size: .82rem; }
+.pm-chart-meta, .pm-chart-date {
+  color: var(--secondary); font-size: .8rem;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.pm-empty { color: var(--secondary); font-size: .88rem; }

@@ -147,3 +147,48 @@ other = "Papers"
 
 [statActivity]
 other = "Activity"
+
+[statCharts]
+other = "Charts"
+
+[chartsBio]
+other = "Trending · New on streamers"
+
+[chartsPlatform]
+other = "Trending on platforms"
+
+[chartsLatest]
+other = "Newly added on platforms"
+
+[chartsDoubanTitle]
+other = "Douban favourites"
+
+[chartsDouban]
+other = "Douban"
+
+[chartsCat_movie]
+other = "Movies"
+
+[chartsCat_tv]
+other = "TV"
+
+[chartsCat_anime]
+other = "Anime"
+
+[chartsCat_doc]
+other = "Documentaries"
+
+[chartsUpdated]
+other = "Updated"
+
+[chartsEmpty]
+other = "No data yet"
+
+[chartsMissing]
+other = "No chart data yet — run the media monitor script first."
+
+[chartsAbout]
+other = "Trending and newly added titles across {{ .n }} streaming platforms, plus Douban favourites — refreshed daily ({{ .date }})."
+
+[chartsSeeMore]
+other = "View media charts"

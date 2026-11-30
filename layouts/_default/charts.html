@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{ $d := hugo.Data.media_charts }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+</header>
+
+{{ with $d }}
+  {{/* ── 平台热榜 ── */}}
+  <h2 class="pm-section-title">{{ i18n "chartsPlatform" }}</h2>
+  {{ range .platforms }}
+  <section class="pm-chart-block">
+    <h3>{{ .name }}</h3>
+    {{ with .items }}
+    <ol class="pm-chart-list">
+      {{ range . }}
+      <li>
+        <span class="pm-chart-name">
+          {{ if .cn }}<a href="{{ .cn_url }}" target="_blank" rel="noopener">{{ .cn }}</a> <span class="pm-alt">{{ .title }}</span>{{ else }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ end }}
+        </span>
+        <span class="pm-chart-meta">{{ with .imdb }}IMDb {{ . }}{{ end }}{{ if and .imdb .douban }} · {{ end }}{{ with .douban }}{{ i18n "chartsDouban" }} {{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ol>
+    {{ else }}<p class="pm-empty">{{ i18n "chartsEmpty" }}</p>{{ end }}
+  </section>
+  {{ end }}
+
+  {{/* ── 最新上线 ── */}}
+  {{ with .latest }}
+  <h2 class="pm-section-title">{{ i18n "chartsLatest" }}</h2>
+  {{ range . }}
+  <section class="pm-chart-block">
+    <h3>{{ .name }}</h3>
+    {{ with .items }}
+    <ul class="pm-chart-list">
+      {{ range . }}
+      <li>
+        <span class="pm-chart-date">{{ .date }}</span>
+        <span class="pm-chart-name">
+          {{ if .cn }}<a href="{{ .cn_url }}" target="_blank" rel="noopener">{{ .cn }}</a> <span class="pm-alt">{{ .title }}</span>{{ else }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ end }}
+        </span>
+        <span class="pm-chart-meta">{{ with .imdb }}IMDb {{ . }}{{ end }}{{ if and .imdb .douban }} · {{ end }}{{ with .douban }}{{ i18n "chartsDouban" }} {{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}<p class="pm-empty">{{ i18n "chartsEmpty" }}</p>{{ end }}
+  </section>
+  {{ end }}
+  {{ end }}
+
+  {{/* ── 豆瓣四类 ── */}}
+  {{ with .douban }}
+  <h2 class="pm-section-title">{{ i18n "chartsDoubanTitle" }}</h2>
+  {{ range . }}
+  <section class="pm-chart-block">
+    <h3>{{ i18n (printf "chartsCat_%s" .key) }}</h3>
+    {{ with .items }}
+    <ul class="pm-chart-list">
+      {{ range . }}
+      <li>
+        <span class="pm-chart-name"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></span>
+        <span class="pm-chart-meta">{{ i18n "chartsDouban" }} {{ .rate }}{{ with .year }} · {{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}<p class="pm-empty">{{ i18n "chartsEmpty" }}</p>{{ end }}
+  </section>
+  {{ end }}
+  {{ end }}
+
+  <p class="pm-more"><span>{{ i18n "chartsUpdated" }} {{ .updated }}</span></p>
+{{ else }}
+<p>{{ i18n "chartsMissing" }}</p>
+{{ end }}
+{{ end }}

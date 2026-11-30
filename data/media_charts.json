@@ -1,0 +1,1214 @@
+{
+ "updated": "2026-11-30",
+ "platforms": [
+  {
+   "name": "Netflix",
+   "items": [
+    {
+     "title": "FROM",
+     "cn": "梦魇绝镇 第一季",
+     "douban": "6.6",
+     "imdb": 7.7,
+     "year": 2022,
+     "date": "2022-02-20",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/from",
+     "cn_url": "https://movie.douban.com/subject/35460437/"
+    },
+    {
+     "title": "The Body",
+     "cn": "青春共体",
+     "douban": "7.5",
+     "imdb": 7.3,
+     "year": 2026,
+     "date": "2026-11-11",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-body-2026",
+     "cn_url": "https://movie.douban.com/subject/30145677/"
+    },
+    {
+     "title": "Black Doves",
+     "cn": "黑鸽 第一季",
+     "douban": "6.5",
+     "imdb": 7.2,
+     "year": 2024,
+     "date": "2024-12-05",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/black-doves",
+     "cn_url": "https://movie.douban.com/subject/36392930/"
+    },
+    {
+     "title": "The Diplomat",
+     "cn": "头号外交官 第一季",
+     "douban": "7.6",
+     "imdb": 8.1,
+     "year": 2023,
+     "date": "2023-04-20",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-diplomat",
+     "cn_url": "https://movie.douban.com/subject/35881452/"
+    },
+    {
+     "title": "Yellowjackets",
+     "cn": "黄蜂 第一季",
+     "douban": "7.4",
+     "imdb": 7.7,
+     "year": 2021,
+     "date": "2021-11-14",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/yellowjackets",
+     "cn_url": "https://movie.douban.com/subject/34834934/"
+    },
+    {
+     "title": "Nobody Wants This",
+     "cn": "天作不合的我们 第一季",
+     "douban": "7.6",
+     "imdb": 7.7,
+     "year": 2024,
+     "date": "2024-09-26",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/nobody-wants-this",
+     "cn_url": "https://movie.douban.com/subject/36291042/"
+    },
+    {
+     "title": "East of Eden",
+     "cn": "伊甸园之东",
+     "douban": "7.8",
+     "imdb": 8,
+     "year": 2026,
+     "date": "2026-10-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/east-of-eden-0",
+     "cn_url": "https://movie.douban.com/subject/35936742/"
+    },
+    {
+     "title": "Best Medicine",
+     "cn": "良药苦口 第一季",
+     "douban": "7.2",
+     "imdb": 6.8,
+     "year": 2026,
+     "date": "2026-01-04",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/best-medicine",
+     "cn_url": "https://movie.douban.com/subject/37311566/"
+    },
+    {
+     "title": "Godzilla Minus One",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.6,
+     "year": 2023,
+     "date": "2023-11-03",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/godzilla-minus-one",
+     "cn_url": ""
+    },
+    {
+     "title": "Obsession",
+     "cn": "痴迷",
+     "douban": "7.6",
+     "imdb": 7.8,
+     "year": 2026,
+     "date": "2026-05-13",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/obsession-2026",
+     "cn_url": "https://movie.douban.com/subject/37450627/"
+    }
+   ]
+  },
+  {
+   "name": "HBO Max",
+   "items": [
+    {
+     "title": "The Gilded Age",
+     "cn": "镀金时代 第一季",
+     "douban": "8.6",
+     "imdb": 8.1,
+     "year": 2022,
+     "date": "2022-01-24",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-gilded-age",
+     "cn_url": "https://movie.douban.com/subject/26361853/"
+    },
+    {
+     "title": "War",
+     "cn": "律界战争 第一季",
+     "douban": "7.5",
+     "imdb": 7.1,
+     "year": 2026,
+     "date": "2026-10-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/war-2026",
+     "cn_url": "https://movie.douban.com/subject/37489171/"
+    },
+    {
+     "title": "The End of Oak Street",
+     "cn": "逃出绝命街",
+     "douban": "5.3",
+     "imdb": 6.1,
+     "year": 2026,
+     "date": "2026-08-12",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/flowervale-street",
+     "cn_url": "https://movie.douban.com/subject/36318703/"
+    },
+    {
+     "title": "Abbott Elementary",
+     "cn": "小学风云 第一季",
+     "douban": "8.7",
+     "imdb": 8.2,
+     "year": 2021,
+     "date": "2021-12-07",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/abbott-elementary",
+     "cn_url": "https://movie.douban.com/subject/35650735/"
+    },
+    {
+     "title": "The Invite",
+     "cn": "激情邀约",
+     "douban": "7.3",
+     "imdb": 7.4,
+     "year": 2026,
+     "date": "2026-06-25",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/the-invite-2026",
+     "cn_url": "https://movie.douban.com/subject/35801126/"
+    },
+    {
+     "title": "Nathan for You",
+     "cn": "救援高手 第一季",
+     "douban": "9.2",
+     "imdb": 8.9,
+     "year": 2013,
+     "date": "2013-02-28",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/nathan-for-you",
+     "cn_url": "https://movie.douban.com/subject/20444942/"
+    },
+    {
+     "title": "Lanterns",
+     "cn": "绿灯军团",
+     "douban": "7.9",
+     "imdb": 7.7,
+     "year": 2026,
+     "date": "2026-08-16",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/lanterns",
+     "cn_url": "https://movie.douban.com/subject/36225837/"
+    },
+    {
+     "title": "Friends",
+     "cn": "老友记 第一季",
+     "douban": "9.7",
+     "imdb": 8.8,
+     "year": 1994,
+     "date": "1994-09-22",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/friends",
+     "cn_url": "https://movie.douban.com/subject/1393859/"
+    },
+    {
+     "title": "Georgie & Mandy's First Marriage",
+     "cn": "乔治和曼迪的头婚生活 第一季",
+     "douban": "8.3",
+     "imdb": 7.1,
+     "year": 2024,
+     "date": "2024-10-17",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/georgie-and-mandys-first-marriage",
+     "cn_url": "https://movie.douban.com/subject/36731415/"
+    },
+    {
+     "title": "Blue Lights",
+     "cn": "警之光 第一季",
+     "douban": "8.4",
+     "imdb": 8.2,
+     "year": 2023,
+     "date": "2023-03-17",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/blue-lights",
+     "cn_url": "https://movie.douban.com/subject/35419419/"
+    }
+   ]
+  },
+  {
+   "name": "Disney+",
+   "items": [
+    {
+     "title": "VisionQuest",
+     "cn": "幻视任务",
+     "douban": "8.6",
+     "imdb": 7.7,
+     "year": 2026,
+     "date": "2026-10-13",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/visionquest-1",
+     "cn_url": "https://movie.douban.com/subject/36137784/"
+    },
+    {
+     "title": "Grey's Anatomy",
+     "cn": "实习医生格蕾 第一季",
+     "douban": "8.9",
+     "imdb": 7.6,
+     "year": 2005,
+     "date": "2005-03-27",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/greys-anatomy",
+     "cn_url": "https://movie.douban.com/subject/1395471/"
+    },
+    {
+     "title": "Over the Garden Wall",
+     "cn": "花园墙外",
+     "douban": "9.3",
+     "imdb": 8.7,
+     "year": 2014,
+     "date": "2014-11-03",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/over-the-garden-wall",
+     "cn_url": "https://movie.douban.com/subject/25941842/"
+    },
+    {
+     "title": "9-1-1",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.8,
+     "year": 2018,
+     "date": "2018-01-03",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/9-1-1",
+     "cn_url": ""
+    },
+    {
+     "title": "The Simpsons",
+     "cn": "",
+     "douban": "",
+     "imdb": 8.6,
+     "year": 1989,
+     "date": "1989-12-17",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-simpsons",
+     "cn_url": ""
+    },
+    {
+     "title": "The Bear",
+     "cn": "熊家餐馆 第一季",
+     "douban": "8.4",
+     "imdb": 8.5,
+     "year": 2022,
+     "date": "2022-06-23",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-bear",
+     "cn_url": "https://movie.douban.com/subject/35900652/"
+    },
+    {
+     "title": "Dancing with the Stars",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2005,
+     "date": "2005-06-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/dancing-with-the-stars",
+     "cn_url": ""
+    },
+    {
+     "title": "How I Met Your Mother",
+     "cn": "老爸老妈的浪漫史 第一季",
+     "douban": "9.1",
+     "imdb": 8.3,
+     "year": 2005,
+     "date": "2005-09-19",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/how-i-met-your-mother",
+     "cn_url": "https://movie.douban.com/subject/1427818/"
+    },
+    {
+     "title": "Will Trent",
+     "cn": "神探特伦特 第一季",
+     "douban": "7.1",
+     "imdb": 7.7,
+     "year": 2023,
+     "date": "2023-01-03",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/will-trent",
+     "cn_url": "https://movie.douban.com/subject/36194647/"
+    },
+    {
+     "title": "Pokémon",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.6,
+     "year": 1997,
+     "date": "1997-04-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/pokemon",
+     "cn_url": ""
+    }
+   ]
+  },
+  {
+   "name": "Prime Video",
+   "items": [
+    {
+     "title": "The Lord of the Rings: The Rings of Power",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.8,
+     "year": 2022,
+     "date": "2022-09-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power",
+     "cn_url": ""
+    },
+    {
+     "title": "Cupertino",
+     "cn": "库比蒂诺",
+     "douban": "8.5",
+     "imdb": 7.9,
+     "year": 2026,
+     "date": "2026-10-08",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/cupertino",
+     "cn_url": "https://movie.douban.com/subject/37017952/"
+    },
+    {
+     "title": "Yellowjackets",
+     "cn": "黄蜂 第一季",
+     "douban": "7.4",
+     "imdb": 7.7,
+     "year": 2021,
+     "date": "2021-11-14",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/yellowjackets",
+     "cn_url": "https://movie.douban.com/subject/34834934/"
+    },
+    {
+     "title": "Slow Horses",
+     "cn": "",
+     "douban": "",
+     "imdb": 8.4,
+     "year": 2022,
+     "date": "2022-04-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/slow-horses",
+     "cn_url": ""
+    },
+    {
+     "title": "Stick",
+     "cn": "一杆入魂 第一季",
+     "douban": "7.6",
+     "imdb": 7.3,
+     "year": 2025,
+     "date": "2025-06-03",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/stick",
+     "cn_url": "https://movie.douban.com/subject/36809268/"
+    },
+    {
+     "title": "Blade Runner 2099",
+     "cn": "银翼杀手2099",
+     "douban": "6.5",
+     "imdb": 5.8,
+     "year": 2026,
+     "date": "2026-11-24",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099",
+     "cn_url": "https://movie.douban.com/subject/35674172/"
+    },
+    {
+     "title": "Carrie",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.8,
+     "year": 2026,
+     "date": "2026-10-07",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/carrie",
+     "cn_url": ""
+    },
+    {
+     "title": "The Rainmaker",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.2,
+     "year": 2025,
+     "date": "2025-08-15",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-rainmaker",
+     "cn_url": ""
+    },
+    {
+     "title": "The Terminal List",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.9,
+     "year": 2022,
+     "date": "2022-06-30",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-terminal-list",
+     "cn_url": ""
+    },
+    {
+     "title": "YAGA",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.5,
+     "year": 2026,
+     "date": "2026-10-23",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/yaga",
+     "cn_url": ""
+    }
+   ]
+  },
+  {
+   "name": "Apple TV+",
+   "items": [
+    {
+     "title": "Nocturne",
+     "cn": "夜曲",
+     "douban": "7.4",
+     "imdb": 7.4,
+     "year": 2026,
+     "date": "2026-10-30",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/nocturne",
+     "cn_url": "https://movie.douban.com/subject/36229588/"
+    },
+    {
+     "title": "12 12 12",
+     "cn": "",
+     "douban": "",
+     "imdb": 5.6,
+     "year": 2026,
+     "date": "2026-11-13",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/12-12-12",
+     "cn_url": ""
+    },
+    {
+     "title": "Slow Horses",
+     "cn": "",
+     "douban": "",
+     "imdb": 8.4,
+     "year": 2022,
+     "date": "2022-04-01",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/slow-horses",
+     "cn_url": ""
+    },
+    {
+     "title": "Stick",
+     "cn": "一杆入魂 第一季",
+     "douban": "7.6",
+     "imdb": 7.3,
+     "year": 2025,
+     "date": "2025-06-03",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/stick",
+     "cn_url": "https://movie.douban.com/subject/36809268/"
+    },
+    {
+     "title": "Small Prophets",
+     "cn": "小先知 第一季",
+     "douban": "8.4",
+     "imdb": 8.1,
+     "year": 2026,
+     "date": "2026-02-09",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/small-prophets",
+     "cn_url": "https://movie.douban.com/subject/37364561/"
+    },
+    {
+     "title": "Dark Matter",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.6,
+     "year": 2024,
+     "date": "2024-05-07",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/dark-matter-2024",
+     "cn_url": ""
+    },
+    {
+     "title": "Widow's Bay",
+     "cn": "寡妇湾 第一季",
+     "douban": "7.7",
+     "imdb": 8.1,
+     "year": 2026,
+     "date": "2026-04-28",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/widows-bay",
+     "cn_url": "https://movie.douban.com/subject/37032135/"
+    },
+    {
+     "title": "Ted Lasso",
+     "cn": "",
+     "douban": "",
+     "imdb": 8.7,
+     "year": 2020,
+     "date": "2020-08-14",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/ted-lasso",
+     "cn_url": ""
+    },
+    {
+     "title": "Silo",
+     "cn": "",
+     "douban": "",
+     "imdb": 8.1,
+     "year": 2023,
+     "date": "2023-05-05",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/silo",
+     "cn_url": ""
+    },
+    {
+     "title": "Brothers",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.2,
+     "year": 2026,
+     "date": "2026-09-23",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/brothers-1",
+     "cn_url": ""
+    }
+   ]
+  }
+ ],
+ "latest": [
+  {
+   "name": "Netflix",
+   "items": [
+    {
+     "title": "The Child",
+     "cn": "",
+     "douban": "",
+     "imdb": 5.4,
+     "year": 2026,
+     "date": "2026-11-27",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/el-nino",
+     "cn_url": ""
+    },
+    {
+     "title": "Fool Night",
+     "cn": "",
+     "douban": "",
+     "imdb": 8.2,
+     "year": 2026,
+     "date": "2026-11-26",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/fool-night",
+     "cn_url": ""
+    },
+    {
+     "title": "Always on Call",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.8,
+     "year": 2026,
+     "date": "2026-11-26",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/legevakta",
+     "cn_url": ""
+    },
+    {
+     "title": "Toos: The Van der Valk Kidnapping",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.1,
+     "year": 2026,
+     "date": "2026-11-26",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/toos-the-van-der-valk-kidnapping",
+     "cn_url": ""
+    },
+    {
+     "title": "Nate Bargatze: Good for Nathan",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.1,
+     "year": 2026,
+     "date": "2026-11-24",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/nate-bargatze-good-for-nathan",
+     "cn_url": ""
+    }
+   ]
+  },
+  {
+   "name": "HBO Max",
+   "items": [
+    {
+     "title": "The Art of Deception",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-11-27",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-art-of-deception",
+     "cn_url": ""
+    },
+    {
+     "title": "Andrew Tate: Toxic Empire",
+     "cn": "",
+     "douban": "",
+     "imdb": 5.3,
+     "year": 2026,
+     "date": "2026-11-25",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/andrew-tate-toxic-empire",
+     "cn_url": ""
+    },
+    {
+     "title": "The Buffalo Miracle",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.8,
+     "year": 2026,
+     "date": "2026-11-24",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/the-buffalo-miracle",
+     "cn_url": ""
+    },
+    {
+     "title": "I Want To Kill My Boss",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-11-24",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/i-want-to-kill-my-boss",
+     "cn_url": ""
+    },
+    {
+     "title": "The Mad Pooper",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-11-19",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-mad-pooper",
+     "cn_url": ""
+    }
+   ]
+  },
+  {
+   "name": "Disney+",
+   "items": [
+    {
+     "title": "Holiday Ever After: A Disney World Wish Come True",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.4,
+     "year": 2026,
+     "date": "2026-11-28",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/holiday-ever-after-a-disney-world-wish-come-true",
+     "cn_url": ""
+    },
+    {
+     "title": "Mickey's Home Alone",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.6,
+     "year": 2026,
+     "date": "2026-11-26",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/mickeys-home-alone",
+     "cn_url": ""
+    },
+    {
+     "title": "Dasher",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.5,
+     "year": 2026,
+     "date": "2026-11-26",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/dasher",
+     "cn_url": ""
+    },
+    {
+     "title": "The Pursuit: F1 ACADEMY",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-11-19",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/the-pursuit-f1-academy",
+     "cn_url": ""
+    },
+    {
+     "title": "60th Annual CMA Awards",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.4,
+     "year": 2026,
+     "date": "2026-11-18",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/60th-annual-cma-awards",
+     "cn_url": ""
+    }
+   ]
+  },
+  {
+   "name": "Prime Video",
+   "items": [
+    {
+     "title": "Alan Carr's Great Big Bucket List",
+     "cn": "",
+     "douban": "",
+     "imdb": 5.9,
+     "year": 2026,
+     "date": "2026-11-27",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/alan-carrs-great-big-bucket-list",
+     "cn_url": ""
+    },
+    {
+     "title": "Clashing Through the Snow",
+     "cn": "",
+     "douban": "",
+     "imdb": 5.7,
+     "year": 2026,
+     "date": "2026-11-23",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/clashing-through-the-snow",
+     "cn_url": ""
+    },
+    {
+     "title": "Above Ground",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-11-19",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/above-ground-2026",
+     "cn_url": ""
+    },
+    {
+     "title": "Amazon Music Live: Doja Cat",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-10-30",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/amazon-music-live-doja-cat",
+     "cn_url": ""
+    },
+    {
+     "title": "Portrait of Many Faces",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "year": 2026,
+     "date": "2026-10-12",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/portrait-of-many-faces",
+     "cn_url": ""
+    }
+   ]
+  },
+  {
+   "name": "Apple TV+",
+   "items": [
+    {
+     "title": "Way of the Warrior Kid",
+     "cn": "海豹小子",
+     "douban": "",
+     "imdb": 6.5,
+     "year": 2026,
+     "date": "2026-11-20",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/way-of-the-warrior-kid",
+     "cn_url": "https://movie.douban.com/subject/36877090/"
+    },
+    {
+     "title": "12 12 12",
+     "cn": "",
+     "douban": "",
+     "imdb": 5.6,
+     "year": 2026,
+     "date": "2026-11-13",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/12-12-12",
+     "cn_url": ""
+    },
+    {
+     "title": "Snoopy Presents: 12 Days of Snoopy",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.2,
+     "year": 2026,
+     "date": "2026-11-12",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/snoopy-presents-12-days-of-snoopy",
+     "cn_url": ""
+    },
+    {
+     "title": "Being Heumann",
+     "cn": "成为休曼",
+     "douban": "6.5",
+     "imdb": 6.9,
+     "year": 2026,
+     "date": "2026-11-06",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/being-heumann",
+     "cn_url": "https://movie.douban.com/subject/37219614/"
+    },
+    {
+     "title": "Awkwafina: The Unlikely Cook",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.8,
+     "year": 2026,
+     "date": "2026-11-06",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/awkwafina-the-unlikely-cook",
+     "cn_url": ""
+    }
+   ]
+  }
+ ],
+ "douban": [
+  {
+   "key": "movie",
+   "items": [
+    {
+     "title": "黑球 La bola negra",
+     "rate": "8.7",
+     "url": "https://movie.douban.com/subject/37215318/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "历史",
+      "同性"
+     ]
+    },
+    {
+     "title": "一切如你所见 You Can See Everything",
+     "rate": "8.6",
+     "url": "https://movie.douban.com/subject/38643086/",
+     "year": "2026",
+     "types": [
+      "犯罪",
+      "纪录片"
+     ]
+    },
+    {
+     "title": "可能的爱 가능한 사랑",
+     "rate": "8.6",
+     "url": "https://movie.douban.com/subject/36847425/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "爱情"
+     ]
+    },
+    {
+     "title": "八仙！",
+     "rate": "8.2",
+     "url": "https://movie.douban.com/subject/36882191/",
+     "year": "2026",
+     "types": [
+      "喜剧",
+      "动画",
+      "奇幻",
+      "冒险"
+     ]
+    },
+    {
+     "title": "峡湾 Fjord",
+     "rate": "8.0",
+     "url": "https://movie.douban.com/subject/37168181/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "惊悚"
+     ]
+    },
+    {
+     "title": "多萝西 Dorothy",
+     "rate": "8.0",
+     "url": "https://movie.douban.com/subject/38586131/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "动作",
+      "爱情",
+      "犯罪",
+      "冒险"
+     ]
+    },
+    {
+     "title": "童话继姐妹 Steps",
+     "rate": "7.7",
+     "url": "https://movie.douban.com/subject/37383586/",
+     "year": "2026",
+     "types": [
+      "喜剧",
+      "动画",
+      "奇幻",
+      "冒险"
+     ]
+    },
+    {
+     "title": "突如其来 Soudain",
+     "rate": "7.7",
+     "url": "https://movie.douban.com/subject/37342630/",
+     "year": "2026",
+     "types": [
+      "剧情"
+     ]
+    },
+    {
+     "title": "懦夫 Coward",
+     "rate": "7.5",
+     "url": "https://movie.douban.com/subject/37148241/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "历史",
+      "爱情",
+      "战争",
+      "同性"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tv",
+   "items": [
+    {
+     "title": "蓝色星球 第三季",
+     "rate": "9.5",
+     "url": "https://movie.douban.com/subject/36283032/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "伟大的长征",
+     "rate": "8.8",
+     "url": "https://movie.douban.com/subject/36155236/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "后会友期",
+     "rate": "8.7",
+     "url": "https://movie.douban.com/subject/37100984/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "现在不是出轨的问题",
+     "rate": "8.7",
+     "url": "https://movie.douban.com/subject/37501131/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "幻视任务",
+     "rate": "8.6",
+     "url": "https://movie.douban.com/subject/36137784/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "我的有罪之人",
+     "rate": "8.5",
+     "url": "https://movie.douban.com/subject/37806882/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "扯淡电影史",
+     "rate": "8.5",
+     "url": "https://movie.douban.com/subject/38422419/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "一昭成名",
+     "rate": "8.4",
+     "url": "https://movie.douban.com/subject/39029178/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "翠鸟谋杀案",
+     "rate": "8.3",
+     "url": "https://movie.douban.com/subject/37218278/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "有人刚好提起我吗？",
+     "rate": "8.3",
+     "url": "https://movie.douban.com/subject/36961929/",
+     "year": "",
+     "types": []
+    }
+   ]
+  },
+  {
+   "key": "anime",
+   "items": [
+    {
+     "title": "进击的巨人剧场版：完结篇·最后的进击",
+     "rate": "9.3",
+     "url": "https://movie.douban.com/subject/37014543/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "青之芦苇 第二季",
+     "rate": "9.1",
+     "url": "https://movie.douban.com/subject/37317360/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "黑色五叶草 第二季",
+     "rate": "9.1",
+     "url": "https://movie.douban.com/subject/37352866/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "乱马1/2 第三季",
+     "rate": "8.9",
+     "url": "https://movie.douban.com/subject/38396475/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "冰之城墙 第2季",
+     "rate": "8.5",
+     "url": "https://movie.douban.com/subject/38540867/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "猫猫的奇幻漂流",
+     "rate": "8.5",
+     "url": "https://movie.douban.com/subject/35603727/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "七龙珠超：比鲁斯",
+     "rate": "8.4",
+     "url": "https://movie.douban.com/subject/38221205/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "药屋少女的呢喃 第三季",
+     "rate": "8.4",
+     "url": "https://movie.douban.com/subject/37426245/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "头脑特工队2",
+     "rate": "8.4",
+     "url": "https://movie.douban.com/subject/36090457/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "蜗牛回忆录",
+     "rate": "8.4",
+     "url": "https://movie.douban.com/subject/36467821/",
+     "year": "",
+     "types": []
+    }
+   ]
+  },
+  {
+   "key": "doc",
+   "items": [
+    {
+     "title": "河西走廊",
+     "rate": "9.7",
+     "url": "https://movie.douban.com/subject/24736278/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "地球脉动 第三季",
+     "rate": "9.7",
+     "url": "https://movie.douban.com/subject/33387357/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "克拉克森的农场 第三季",
+     "rate": "9.6",
+     "url": "https://movie.douban.com/subject/36181862/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "克拉克森的农场 第一季",
+     "rate": "9.6",
+     "url": "https://movie.douban.com/subject/34839005/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "克拉克森的农场 第二季",
+     "rate": "9.6",
+     "url": "https://movie.douban.com/subject/35517450/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "蒙古草原，天气晴",
+     "rate": "9.6",
+     "url": "https://movie.douban.com/subject/3765826/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "坂本龙一：最后的日子‎",
+     "rate": "9.5",
+     "url": "https://movie.douban.com/subject/36832842/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "坂本龙一：杰作",
+     "rate": "9.4",
+     "url": "https://movie.douban.com/subject/36491177/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "围城随笔",
+     "rate": "9.4",
+     "url": "https://movie.douban.com/subject/34937764/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "辛普森：美国制造",
+     "rate": "9.4",
+     "url": "https://movie.douban.com/subject/26681664/",
+     "year": "",
+     "types": []
+    }
+   ]
+  }
+ ]
+}

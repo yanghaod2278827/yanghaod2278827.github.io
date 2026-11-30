@@ -1,0 +1,6 @@
+{{/* 关于页「影视榜单」节：从 hugo.Data.media_charts 取平台数，附入口链接 */}}
+{{- with hugo.Data.media_charts -}}
+<p>{{ i18n "chartsAbout" (dict "n" (len .platforms) "date" .updated) }} <a href="{{ "charts/" | relLangURL }}">{{ i18n "chartsSeeMore" }} →</a></p>
+{{- else -}}
+<p>{{ i18n "chartsMissing" }}</p>
+{{- end -}}
