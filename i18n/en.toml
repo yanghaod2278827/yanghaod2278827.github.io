@@ -212,3 +212,12 @@ other = "Licensed under"
 
 [copyrightSource]
 other = "Credit the original:"
+
+[footerLicensePre]
+other = "Content licensed under"
+
+[footerAnalyticsPre]
+other = "Analytics by"
+
+[footerAnalyticsPost]
+other = "(no cookies)"

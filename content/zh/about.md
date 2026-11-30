@@ -15,6 +15,10 @@ title: 关于
 
 翻旧文可以走 [归档](/archives/)（按年份）、[标签](/tags/)或[搜索](/search/)（纯前端，索引在构建时生成）。
 
+首页的「最近更新」时间线按发布时间列出最新内容；[浏览](/browse/)页是访问统计，文章与笔记底部也会显示各自的浏览量。统计用 [GoatCounter](https://www.goatcounter.com/)：无 cookie、不采集个人信息。
+
+文章与笔记采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可，代码以 MIT 开源。
+
 ## 动态
 
 {{< activity-stats >}}

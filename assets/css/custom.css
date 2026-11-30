@@ -218,3 +218,8 @@
 .copyright-notice p { margin: .2rem 0; }
 .copyright-notice a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 .copyright-src { word-break: break-all; }
+
+/* 页脚补充（layouts/partials/extend_footer.html，主题把它放在 </footer> 之后） */
+.footer-extra { text-align: center; padding: .2rem 1rem 1.4rem; color: var(--secondary); font-size: .78rem; }
+.footer-extra a { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; }
+.footer-sep { margin: 0 .45rem; }

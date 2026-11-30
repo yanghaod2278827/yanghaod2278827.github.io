@@ -15,6 +15,10 @@ The site is open source too and has its own card on the [Projects](/en/projects/
 
 To dig through older posts use the [Archive](/en/archives/) (by year), [Tags](/en/tags/) or [Search](/en/search/) (client-side, index built at deploy time).
 
+The "Recent updates" timeline on the home page lists new content by date; the [Browse](/en/browse/) page shows visit statistics, and each post and note displays its own view count at the bottom. Analytics run on [GoatCounter](https://www.goatcounter.com/): no cookies, no personal data collected.
+
+Posts and notes are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); code is MIT.
+
 ## Activity
 
 {{< activity-stats >}}
