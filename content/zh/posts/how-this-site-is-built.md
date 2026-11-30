@@ -2,6 +2,7 @@
 title: 这个站点是怎么搭的
 slug: how-this-site-is-built
 date: 2026-10-30
+lastmod: 2026-11-30
 tags: ["Hugo", "建站"]
 categories: ["建站"]
 cover:
@@ -12,7 +13,7 @@ cover:
 summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库里的一份文档。
 ---
 
-这个站点有六类内容：**博客**、**按主题拆的笔记**、**观影**、**动态时间线**、**论文**、**项目卡片**。全部用 Hugo 构建，主题是轻改过的 PaperMod。
+这个站点有八类内容：**博客**、**按主题拆的笔记**、**观影**、**动态时间线**、**论文**、**项目卡片**、**影视榜单**、**访问统计**。全部用 Hugo 构建，主题是轻改过的 PaperMod；首页还有一块按发布时间倒序的「最近更新」时间线。
 
 ## 为什么是 Hugo
 
@@ -24,7 +25,7 @@ summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库�
 
 2026-11 之前我用的是自己写的模板（方格虚线背景、双层虚线卡片），好看但功能要自己补。后来换成 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)，换来现成的搜索、归档（年 → 月分组）、文章目录、相关文章和暗色模式。第一次知道这个主题，是在[翁荔（Lilian Weng）的个人站](https://lilianweng.github.io/)上——她的站也是 Hugo + PaperMod，读得多了就觉得"个人站该是这个样子"。
 
-主题是**直接放进仓库**的（`themes/PaperMod/`，不是 submodule）——CI 不用额外配置，升级就是重新下载覆盖一个目录。代价是主题自带的卡片风格更"文档站"，所以另写了四个页面（观影 / 动态 / 论文 / 项目）和一份 `custom.css`。
+主题是**直接放进仓库**的（`themes/PaperMod/`，不是 submodule）——CI 不用额外配置，升级就是重新下载覆盖一个目录。代价是主题自带的卡片风格更"文档站"，所以另写了六个页面（观影 / 动态 / 论文 / 项目 / 影视榜单 / 浏览），首页加了一块时间线，另有一份 `custom.css`。
 
 ## 数据是怎么来的
 
@@ -37,6 +38,8 @@ summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库�
 | 观影数、短评 | `scripts/fetch_douban.py` 抓豆瓣（带 cookie） |
 | 动态时间线 | `scripts/fetch_activity.py` 抓本机自建的 RSSHub（豆瓣广播 / GitHub / B站）+ `fetch_douyin.py` 抓抖音 |
 | 论文列表 | `scripts/fetch_orcid.py` 读 ORCID 公开记录 |
+| 影视榜单 | 由 `影视热榜监控` 项目每日写入 `data/media_charts.json` |
+| 浏览量、热门页面 | 构建时由 CI 调 GoatCounter API（只读 token），写 `data/analytics.json` |
 
 抓下来的 JSON 提交进仓库，站点构建时直接读——**抓取失败也不会让构建挂掉**，只是数字停留在上一次。
 
@@ -50,7 +53,9 @@ content/en/     英文（/en/ 前缀）
   ├── movies/     观影
   ├── activity/   动态时间线
   ├── publications/ 论文
-  └── projects/   项目卡片
+  ├── projects/   项目卡片
+  ├── charts/     影视榜单
+  └── browse/     访问统计
 ```
 
 每个 section 都有自己的 `_index.md`，中英两份靠「相同路径 + 相同 slug」对应。
@@ -61,7 +66,7 @@ content/en/     英文（/en/ 前缀）
 
 ## 部署
 
-推到 GitHub，Actions 自动 `hugo --minify --gc` 并发布到 Pages。数据的新鲜度靠本机计划任务：定时跑抓取脚本，有变化才 commit + push，从而触发一次部署。
+推到 GitHub，Actions 自动构建并发布到 Pages：先跑 `fetch_data.py` 和 `fetch_analytics.py`，再 `hugo --minify --gc`。数据的新鲜度靠本机计划任务：`ActivitySync` 每 2 小时抓观影/动态/抖音，`MediaReleasesMonitor` 每天更新影视榜单，有变化才 commit + push，从而触发一次部署。访问统计是唯一在构建时抓的数据（token 在仓库 Secrets 里）。
 
 ---
 
@@ -69,6 +74,6 @@ content/en/     英文（/en/ 前缀）
 
 ## 参考文献
 
-- [1] [1] HUGO. Hugo documentation[EB/OL]. [2026-11-30]. https://gohugo.io/documentation/.
-- [2] [2] ATELANGE A. PaperMod[EB/OL]. [2026-11-30]. https://github.com/adityatelange/hugo-PaperMod.
-- [3] [3] GITHUB. GitHub Pages documentation[EB/OL]. [2026-11-30]. https://docs.github.com/en/pages.
+- [1] HUGO. Hugo documentation[EB/OL]. [2026-11-30]. https://gohugo.io/documentation/.
+- [2] ATELANGE A. PaperMod[EB/OL]. [2026-11-30]. https://github.com/adityatelange/hugo-PaperMod.
+- [3] GITHUB. GitHub Pages documentation[EB/OL]. [2026-11-30]. https://docs.github.com/en/pages.

@@ -2,6 +2,7 @@
 title: 为什么我给 Claude Code 写了一个状态栏
 slug: why-i-wrote-a-statusline
 date: 2026-10-30
+lastmod: 2026-11-30
 tags: ["Claude Code", "工具", "成本"]
 categories: ["工具"]
 cover:
@@ -36,9 +37,11 @@ Claude Code 的成本字段是它自己算的。对于它认识的模型（Anthr
 2. **逐请求按当时费率计价**——同一会话里 09:59 和 10:01 发起的请求，按不同价格算
 3. **余额跟着花费同帧变化**，而不是每两分钟才跳一次
 
-顺带把峰谷价和缓存命中率也做了（法定节假日没建模，目前按工作日算，遇到长假会略微高估）。
+顺带把峰谷价和缓存命中率也做了；法定节假日建在价目表里（`peak.holidays` 可配置，已补到 2027 年），长假不会被当成工作日高估。
 
 2.4 倍这件事后来单独写成了[一篇笔记](/notebook/token-bill-ccusage-double-counts/)，把去重口径和验证方法拆开讲了。
+
+2026-11-12 发了 v1.0.0：把峰谷判定钉到计费时区（`peak.utc_offset`）、补了 2027 年节假日、修了余额币种读取，并给仓库加了 Linux/Windows 双平台 CI。
 
 ## 一点感想
 
@@ -48,7 +51,7 @@ Claude Code 的成本字段是它自己算的。对于它认识的模型（Anthr
 
 ## 参考文献
 
-- [1] [1] CCUSAGE. ccusage[EB/OL]. [2026-11-30]. https://github.com/ccusage/ccusage.
-- [2] [2] ANTHROPIC. Statusline[EB/OL]. [2026-11-30]. https://code.claude.com/docs/en/statusline.
-- [3] [3] ANTHROPIC. Claude pricing[EB/OL]. [2026-11-30]. https://claude.com/pricing.
-- [4] [4] DEEPSEEK. Models and pricing[EB/OL]. [2026-11-30]. https://api-docs.deepseek.com/quick_start/pricing/.
+- [1] CCUSAGE. ccusage[EB/OL]. [2026-11-30]. https://github.com/ccusage/ccusage.
+- [2] ANTHROPIC. Statusline[EB/OL]. [2026-11-30]. https://code.claude.com/docs/en/statusline.
+- [3] ANTHROPIC. Claude pricing[EB/OL]. [2026-11-30]. https://claude.com/pricing.
+- [4] DEEPSEEK. Models and pricing[EB/OL]. [2026-11-30]. https://api-docs.deepseek.com/quick_start/pricing/.

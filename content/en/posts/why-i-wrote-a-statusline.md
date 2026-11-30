@@ -2,6 +2,7 @@
 title: Why I wrote a status line for Claude Code
 slug: why-i-wrote-a-statusline
 date: 2026-10-30
+lastmod: 2026-11-30
 tags: ["Claude Code", "Tools", "Cost"]
 categories: ["Tools"]
 cover:
@@ -36,9 +37,11 @@ Any tool that sums tokens line by line will overcount by roughly 2.4×. Several 
 2. **Prices each request at the rate in effect at the time** — a request at 09:59 and one at 10:01 are billed differently
 3. **Moves the balance in the same frame as the spend**, instead of jumping every two minutes
 
-It also handles peak/off-peak pricing and cache hit rate. Public holidays are *not* modelled — they are treated as weekdays, which slightly overstates the bill during long breaks.
+It also handles peak/off-peak pricing and cache hit rate. Public holidays live in the price table (`peak.holidays`, configurable and filled through 2027), so long breaks are no longer billed as weekdays.
 
 The 2.4× issue later grew into [a note of its own](/en/notebook/token-bill-ccusage-double-counts/), with the deduplication rule and how to verify it.
+
+v1.0.0 shipped on 2026-11-12: peak detection pinned to the billing timezone (`peak.utc_offset`), holidays filled through 2027, the balance currency read fixed, and Linux/Windows CI added.
 
 ## One more thing
 
