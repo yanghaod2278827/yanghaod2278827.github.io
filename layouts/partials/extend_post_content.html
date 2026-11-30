@@ -1,4 +1,6 @@
-{{/* 文章底部浏览统计：数据来自 data/analytics.json（fetch_analytics.py 生成） */}}
+{{/* 文章/笔记底部：浏览统计 + 版权声明。只在 posts/notebook 下渲染（about 等单页不要） */}}
+{{- if in (slice "posts" "notebook") .Section -}}
+
 {{- $d := hugo.Data.analytics -}}
 {{- if and $d $d.configured -}}
 {{- $key := strings.TrimSuffix "/" .RelPermalink -}}
@@ -7,4 +9,7 @@
 <div class="post-views">
   <span>{{ i18n "statsViews" (dict "Count" $views) }}</span>
 </div>
+{{- end -}}
+
+{{ partial "copyright_notice.html" . }}
 {{- end -}}

@@ -206,3 +206,9 @@ other = "Updated"
 other = "Top pages"
 [statsViews]
 other = "{{ .Count }} views"
+
+[copyrightLicense]
+other = "Licensed under"
+
+[copyrightSource]
+other = "Credit the original:"

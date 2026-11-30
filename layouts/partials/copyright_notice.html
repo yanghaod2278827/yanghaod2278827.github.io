@@ -1,0 +1,11 @@
+{{/* 版权声明：文章/笔记与项目页共用。CC BY-NC-SA 4.0 */}}
+{{- $year := now.Format "2006" -}}
+{{- if ne .Date.Year 1 }}{{ $year = .Date.Format "2006" }}{{ end -}}
+<div class="copyright-notice">
+  <p>© {{ $year }} Yang Hao · {{ i18n "copyrightLicense" }}
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
+  </p>
+  {{- if eq .Kind "page" }}
+  <p class="copyright-src">{{ i18n "copyrightSource" }} <a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
+  {{- end }}
+</div>

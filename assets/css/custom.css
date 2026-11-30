@@ -212,3 +212,9 @@
 
 /* 文章底部浏览统计（layouts/partials/extend_post_content.html） */
 .post-views { margin: 1.6rem 0 .2rem; color: var(--secondary); font-size: .82rem; }
+
+/* 版权声明（layouts/partials/copyright_notice.html） */
+.copyright-notice { margin: 2rem 0 .4rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--secondary); font-size: .82rem; }
+.copyright-notice p { margin: .2rem 0; }
+.copyright-notice a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.copyright-src { word-break: break-all; }

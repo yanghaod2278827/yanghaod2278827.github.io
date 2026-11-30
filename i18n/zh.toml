@@ -206,3 +206,9 @@ other = "数据更新于"
 other = "热门页面"
 [statsViews]
 other = "{{ .Count }} 次浏览"
+
+[copyrightLicense]
+other = "本文采用许可协议"
+
+[copyrightSource]
+other = "转载请注明出处："
