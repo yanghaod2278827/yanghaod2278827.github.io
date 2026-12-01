@@ -236,3 +236,18 @@ other = "这周 {{ .n }} 集更新"
 
 [schedMobileNote]
 other = "小屏只显示今天前后一天；完整周表请横屏或稍宽的窗口。"
+
+[schedWeek_prev]
+other = "上周"
+
+[schedWeek_current]
+other = "本周"
+
+[schedWeek_next]
+other = "下周"
+
+[schedPrev]
+other = "上一周"
+
+[schedNext]
+other = "下一周"

@@ -5,34 +5,80 @@
   {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
 </header>
 {{ with $d }}
-<p class="tv-sched-range">{{ index .range 0 }} — {{ index .range 1 }} · {{ i18n "schedUpdated" }} {{ .updated }}</p>
-{{ $todayIdx := -1 }}
-{{ range $i, $day := .days }}{{ if $day.is_today }}{{ $todayIdx = $i }}{{ end }}{{ end }}
-<div class="tv-week-wrap">
+<p class="tv-sched-range">{{ i18n "schedUpdated" }} {{ .updated }}</p>
+<div class="tv-week-nav">
+  <button type="button" class="tv-nav-btn" id="tvPrev" aria-label="{{ i18n "schedPrev" }}">‹</button>
+  <span class="tv-week-label" id="tvWeekLabel"></span>
+  <button type="button" class="tv-nav-btn" id="tvNext" aria-label="{{ i18n "schedNext" }}">›</button>
+</div>
 <p class="tv-mobile-note">{{ i18n "schedMobileNote" }}</p>
-<div class="tv-week">
-  {{ range $i, $day := .days }}
-  {{ $far := false }}{{ if ge $todayIdx 0 }}{{ if gt (sub $i $todayIdx) 1 }}{{ $far = true }}{{ end }}{{ if lt (sub $i $todayIdx) -1 }}{{ $far = true }}{{ end }}{{ end }}
-  <section class="tv-day{{ if $day.is_today }} is-today{{ end }}{{ if $far }} tv-far{{ end }}">
-    <h3>{{ if eq site.Language.Lang "en" }}{{ $day.weekday_en }}{{ else }}{{ $day.weekday }}{{ end }}
-      <span class="tv-day-date">{{ substr $day.date 5 5 }}</span></h3>
-    {{ with $day.items }}
-    <ul class="pm-chart-list tv-day-list">
-      {{ range . }}
-      <li>
-        <span class="pm-chart-name">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener"><strong>{{ .cn }}</strong></a>{{ else }}<strong>{{ .cn }}</strong>{{ end }}
-          {{ if gt (int .episode) 0 }}<span class="tv-sched-ep">{{ printf "S%02dE%02d" (int .season) (int .episode) }}</span>{{ end }}
-          {{ with .badge }}<span class="pm-badge">{{ . }}</span>{{ end }}
-        </span>
-        <span class="tv-day-alt">{{ .title }}</span>
-        <span class="pm-chart-meta">{{ delimit .platforms " · " }}</span>
-      </li>
+<div class="tv-week-wrap" id="tvWeekWrap">
+  <div class="tv-slider">
+  {{ range .weeks }}
+    {{ $week := . }}
+    {{ $todayIdx := -1 }}
+    {{ range $i, $day := $week.days }}{{ if $day.is_today }}{{ $todayIdx = $i }}{{ end }}{{ end }}
+    <div class="tv-week-pane" data-label="{{ i18n (printf "schedWeek_%s" $week.key) }} · {{ index $week.range 0 }} — {{ index $week.range 1 }}">
+      <div class="tv-week">
+      {{ range $i, $day := $week.days }}
+      {{ $far := false }}{{ if ge $todayIdx 0 }}{{ if gt (sub $i $todayIdx) 1 }}{{ $far = true }}{{ end }}{{ if lt (sub $i $todayIdx) -1 }}{{ $far = true }}{{ end }}{{ end }}
+      <section class="tv-day{{ if $day.is_today }} is-today{{ end }}{{ if $far }} tv-far{{ end }}">
+        <h3>{{ if eq site.Language.Lang "en" }}{{ $day.weekday_en }}{{ else }}{{ $day.weekday }}{{ end }}
+          <span class="tv-day-date">{{ substr $day.date 5 5 }}</span></h3>
+        {{ with $day.items }}
+        <ul class="pm-chart-list tv-day-list">
+          {{ range . }}
+          <li{{ if eq .kind "movie" }} class="tv-movie"{{ end }}>
+            <span class="pm-chart-name">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener"><strong>{{ .cn }}</strong></a>{{ else }}<strong>{{ .cn }}</strong>{{ end }}
+              {{ if gt (int .episode) 0 }}<span class="tv-sched-ep">{{ printf "S%02dE%02d" (int .season) (int .episode) }}</span>{{ end }}
+              {{ if .badge }}<span class="pm-badge{{ if eq .kind "movie" }} pm-badge-movie{{ end }}">{{ .badge }}</span>{{ end }}
+            </span>
+            <span class="tv-day-alt">{{ .title }}</span>
+            <span class="pm-chart-meta">{{ delimit .platforms " · " }}</span>
+          </li>
+          {{ end }}
+        </ul>
+        {{ else }}<p class="pm-empty">—</p>{{ end }}
+      </section>
       {{ end }}
-    </ul>
-    {{ else }}<p class="pm-empty">—</p>{{ end }}
-  </section>
+      </div>
+    </div>
   {{ end }}
+  </div>
 </div>
-</div>
+<script>
+(function () {
+  var wrap = document.getElementById('tvWeekWrap');
+  if (!wrap) return;
+  var panes = Array.prototype.slice.call(wrap.querySelectorAll('.tv-week-pane'));
+  if (!panes.length) return;
+  var prev = document.getElementById('tvPrev');
+  var next = document.getElementById('tvNext');
+  var label = document.getElementById('tvWeekLabel');
+  var cur = -1;
+  panes.forEach(function (p, i) { if (p.querySelector('.is-today')) cur = i; });
+  if (cur < 0) cur = Math.min(1, panes.length - 1);
+  var idx = cur;
+  function paint() {
+    label.textContent = panes[idx].getAttribute('data-label');
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= panes.length - 1;
+  }
+  function go(i, smooth) {
+    idx = Math.max(0, Math.min(panes.length - 1, i));
+    wrap.scrollTo({ left: idx * wrap.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    paint();
+  }
+  wrap.addEventListener('scroll', function () {
+    var i = Math.round(wrap.scrollLeft / Math.max(1, wrap.clientWidth));
+    if (i !== idx && i >= 0 && i < panes.length) { idx = i; paint(); }
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(idx - 1, true); });
+  next.addEventListener('click', function () { go(idx + 1, true); });
+  window.addEventListener('resize', function () { wrap.scrollLeft = idx * wrap.clientWidth; });
+  window.addEventListener('load', function () { go(cur, false); });
+  requestAnimationFrame(function () { go(cur, false); });
+})();
+</script>
 {{ else }}<p>没有数据（先跑 scripts/tv_schedule.py）。</p>{{ end }}
 {{ end }}

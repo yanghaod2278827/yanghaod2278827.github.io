@@ -6,6 +6,8 @@
 </header>
 
 {{ with $d }}
+  {{/* 桌面端加宽整页容器：四列平台卡片，列宽不缩 */}}
+  <div class="pm-charts-wide">
   {{/* ── 平台热榜 ── */}}
   <h2 class="pm-section-title">{{ i18n "chartsPlatform" }}</h2>
   <div class="pm-chart-grid">
@@ -76,6 +78,7 @@
   {{ end }}
 
   <p class="pm-more"><span>{{ i18n "chartsUpdated" }} {{ .updated }}</span></p>
+  </div>
 {{ else }}
 <p>{{ i18n "chartsMissing" }}</p>
 {{ end }}

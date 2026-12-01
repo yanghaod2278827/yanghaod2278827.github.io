@@ -236,3 +236,18 @@ other = "{{ .n }} episodes this week"
 
 [schedMobileNote]
 other = "On small screens only today ±1 day is shown; rotate or widen for the full week."
+
+[schedWeek_prev]
+other = "Last week"
+
+[schedWeek_current]
+other = "This week"
+
+[schedWeek_next]
+other = "Next week"
+
+[schedPrev]
+other = "Previous week"
+
+[schedNext]
+other = "Next week"
