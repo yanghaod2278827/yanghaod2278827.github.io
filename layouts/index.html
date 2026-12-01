@@ -1,6 +1,7 @@
 {{/*
   首页：比主题的 list.html 多一层——把首页 _index.md 的正文（数字面板 + about.txt）
   放在「标题 + 简介」之后、文章列表之前，主题默认顺序是正文在前。
+  「最近更新」时间线已按用户要求移除（2026-12-01）。
   文章的卡片标记与主题 list.html 保持一致，主题升级时对照一下这个块。
 */}}
 {{- define "main" }}
@@ -17,7 +18,6 @@
 {{- end }}
 
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- partial "home_timeline.html" . }}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
 {{- $paginator := .Paginate $pages }}
 
