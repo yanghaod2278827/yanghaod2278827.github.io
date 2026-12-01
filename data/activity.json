@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "sources": [
     "douban",
     "github",
@@ -17,6 +17,17 @@
       "source": "github",
       "source_label": "GitHub",
       "count": 3
+    },
+    {
+      "title": "claude-worklog-dida",
+      "film": "",
+      "text": "",
+      "link": "https://github.com/yanghaod2278827/claude-worklog-dida/compare/26f5f59967...0000000000",
+      "date": "2026-11-30 16:07",
+      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
+      "source": "github",
+      "source_label": "GitHub",
+      "count": 1
     },
     {
       "title": "接近终点 Sirât‎ (2025)",
@@ -431,17 +442,6 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1Z94y1P7hu",
       "date": "2023-12-11 22:41",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
-      "count": 1
-    },
-    {
-      "title": "【直播录屏】影视飓风抖音首播录屏（2023-12-07 20-20-37）",
-      "film": "",
-      "text": "",
-      "link": "https://www.bilibili.com/video/BV13u4y1G7k7",
-      "date": "2023-12-08 15:26",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
