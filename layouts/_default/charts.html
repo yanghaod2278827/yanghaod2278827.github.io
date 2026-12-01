@@ -8,6 +8,7 @@
 {{ with $d }}
   {{/* ── 平台热榜 ── */}}
   <h2 class="pm-section-title">{{ i18n "chartsPlatform" }}</h2>
+  <div class="pm-chart-grid">
   {{ range .platforms }}
   <section class="pm-chart-block">
     <h3>{{ .name }}</h3>
@@ -25,10 +26,12 @@
     {{ else }}<p class="pm-empty">{{ i18n "chartsEmpty" }}</p>{{ end }}
   </section>
   {{ end }}
+  </div>
 
   {{/* ── 最新上线 ── */}}
   {{ with .latest }}
   <h2 class="pm-section-title">{{ i18n "chartsLatest" }}</h2>
+  <div class="pm-chart-grid">
   {{ range . }}
   <section class="pm-chart-block">
     <h3>{{ .name }}</h3>
@@ -47,11 +50,13 @@
     {{ else }}<p class="pm-empty">{{ i18n "chartsEmpty" }}</p>{{ end }}
   </section>
   {{ end }}
+  </div>
   {{ end }}
 
   {{/* ── 豆瓣四类 ── */}}
   {{ with .douban }}
   <h2 class="pm-section-title">{{ i18n "chartsDoubanTitle" }}</h2>
+  <div class="pm-chart-grid">
   {{ range . }}
   <section class="pm-chart-block">
     <h3>{{ i18n (printf "chartsCat_%s" .key) }}</h3>
@@ -67,6 +72,7 @@
     {{ else }}<p class="pm-empty">{{ i18n "chartsEmpty" }}</p>{{ end }}
   </section>
   {{ end }}
+  </div>
   {{ end }}
 
   <p class="pm-more"><span>{{ i18n "chartsUpdated" }} {{ .updated }}</span></p>
