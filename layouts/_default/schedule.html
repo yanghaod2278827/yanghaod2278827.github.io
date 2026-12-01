@@ -6,23 +6,29 @@
 </header>
 {{ with $d }}
 <p class="tv-sched-range">{{ index .range 0 }} — {{ index .range 1 }} · {{ i18n "schedUpdated" }} {{ .updated }}</p>
-{{ range .days }}
-  <section class="pm-chart-block tv-sched-day">
-    <h3>{{ .date }} · {{ if eq site.Language.Lang "en" }}{{ .weekday_en }}{{ else }}{{ .weekday }}{{ end }}</h3>
+<div class="tv-week-wrap">
+<div class="tv-week">
+  {{ range .days }}
+  <section class="tv-day{{ if .is_today }} is-today{{ end }}">
+    <h3>{{ if eq site.Language.Lang "en" }}{{ .weekday_en }}{{ else }}{{ .weekday }}{{ end }}
+      <span class="tv-day-date">{{ substr .date 5 5 }}</span></h3>
     {{ with .items }}
-    <ul class="pm-chart-list">
+    <ul class="pm-chart-list tv-day-list">
       {{ range . }}
       <li>
-        <span class="pm-chart-name"><strong>{{ .cn }}</strong> <span class="pm-alt">{{ .title }}</span>
+        <span class="pm-chart-name"><strong>{{ .cn }}</strong>
           <span class="tv-sched-ep">{{ printf "S%02dE%02d" (int .season) (int .episode) }}</span>
           {{ with .badge }}<span class="pm-badge">{{ . }}</span>{{ end }}
         </span>
+        <span class="tv-day-alt">{{ .title }}</span>
         <span class="pm-chart-meta">{{ delimit .platforms " · " }}</span>
       </li>
       {{ end }}
     </ul>
-    {{ else }}<p class="pm-empty">{{ i18n "schedEmpty" }}</p>{{ end }}
+    {{ else }}<p class="pm-empty">—</p>{{ end }}
   </section>
-{{ end }}
+  {{ end }}
+</div>
+</div>
 {{ else }}<p>没有数据（先跑 scripts/tv_schedule.py）。</p>{{ end }}
 {{ end }}

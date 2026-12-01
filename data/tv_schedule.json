@@ -1,14 +1,22 @@
 {
- "updated": "2026-12-01 17:29",
+ "updated": "2026-12-01 18:44",
  "range": [
-  "2026-12-01",
-  "2026-12-07"
+  "2026-11-30",
+  "2026-12-06"
  ],
  "days": [
+  {
+   "date": "2026-11-30",
+   "weekday": "周一",
+   "weekday_en": "Mon",
+   "is_today": false,
+   "items": []
+  },
   {
    "date": "2026-12-01",
    "weekday": "周二",
    "weekday_en": "Tue",
+   "is_today": true,
    "items": [
     {
      "cn": "一杆入魂 第一季",
@@ -21,6 +29,17 @@
       "Prime Video"
      ],
      "ep_name": "不安心理"
+    },
+    {
+     "cn": "与星共舞",
+     "title": "Dancing with the Stars",
+     "season": 35,
+     "episode": 13,
+     "badge": "",
+     "platforms": [
+      "Disney+"
+     ],
+     "ep_name": "第 13 集"
     },
     {
      "cn": "良药苦口",
@@ -39,6 +58,7 @@
    "date": "2026-12-02",
    "weekday": "周三",
    "weekday_en": "Wed",
+   "is_today": false,
    "items": [
     {
      "cn": "Andrew Tate: Toxic Empire",
@@ -68,6 +88,7 @@
    "date": "2026-12-03",
    "weekday": "周四",
    "weekday_en": "Thu",
+   "is_today": false,
    "items": [
     {
      "cn": "乔治和曼迪的头婚生活",
@@ -119,7 +140,19 @@
    "date": "2026-12-04",
    "weekday": "周五",
    "weekday_en": "Fri",
+   "is_today": false,
    "items": [
+    {
+     "cn": "奧卡菲娜：天兵大厨",
+     "title": "Awkwafina: The Unlikely Cook",
+     "season": 1,
+     "episode": 6,
+     "badge": "",
+     "platforms": [
+      "Apple TV+"
+     ],
+     "ep_name": "家珍专属菜单"
+    },
     {
      "cn": "造雨人",
      "title": "The Rainmaker",
@@ -137,12 +170,14 @@
    "date": "2026-12-05",
    "weekday": "周六",
    "weekday_en": "Sat",
+   "is_today": false,
    "items": []
   },
   {
    "date": "2026-12-06",
    "weekday": "周日",
    "weekday_en": "Sun",
+   "is_today": false,
    "items": [
     {
      "cn": "辛普森一家",
@@ -179,17 +214,9 @@
      "ep_name": "第 3 集"
     }
    ]
-  },
-  {
-   "date": "2026-12-07",
-   "weekday": "周一",
-   "weekday_en": "Mon",
-   "items": []
   }
  ],
  "unresolved": [
-  "Black Doves",
-  "Grey's Anatomy",
   "The Art of Deception"
  ]
 }
