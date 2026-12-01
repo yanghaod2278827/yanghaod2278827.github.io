@@ -8,6 +8,17 @@
   ],
   "items": [
     {
+      "title": "重新评价：接近终点",
+      "film": "",
+      "text": "补了 4 星；短评有改动",
+      "link": "https://movie.douban.com/subject/35409362/",
+      "date": "2026-12-02 06:20",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
       "title": "claude-statusline",
       "film": "",
       "text": "",
@@ -431,17 +442,6 @@
       "text": "华侨大学窗外日落时分全景延时摄影",
       "link": "https://www.bilibili.com/video/BV1AN4y187v7",
       "date": "2023-12-18 22:32",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
-      "count": 1
-    },
-    {
-      "title": "窗口延时摄影",
-      "film": "",
-      "text": "",
-      "link": "https://www.bilibili.com/video/BV1Z94y1P7hu",
-      "date": "2023-12-11 22:41",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
