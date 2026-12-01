@@ -6,13 +6,17 @@
 </header>
 {{ with $d }}
 <p class="tv-sched-range">{{ index .range 0 }} — {{ index .range 1 }} · {{ i18n "schedUpdated" }} {{ .updated }}</p>
+{{ $todayIdx := -1 }}
+{{ range $i, $day := .days }}{{ if $day.is_today }}{{ $todayIdx = $i }}{{ end }}{{ end }}
 <div class="tv-week-wrap">
+<p class="tv-mobile-note">{{ i18n "schedMobileNote" }}</p>
 <div class="tv-week">
-  {{ range .days }}
-  <section class="tv-day{{ if .is_today }} is-today{{ end }}">
-    <h3>{{ if eq site.Language.Lang "en" }}{{ .weekday_en }}{{ else }}{{ .weekday }}{{ end }}
-      <span class="tv-day-date">{{ substr .date 5 5 }}</span></h3>
-    {{ with .items }}
+  {{ range $i, $day := .days }}
+  {{ $far := false }}{{ if ge $todayIdx 0 }}{{ if gt (sub $i $todayIdx) 1 }}{{ $far = true }}{{ end }}{{ if lt (sub $i $todayIdx) -1 }}{{ $far = true }}{{ end }}{{ end }}
+  <section class="tv-day{{ if $day.is_today }} is-today{{ end }}{{ if $far }} tv-far{{ end }}">
+    <h3>{{ if eq site.Language.Lang "en" }}{{ $day.weekday_en }}{{ else }}{{ $day.weekday }}{{ end }}
+      <span class="tv-day-date">{{ substr $day.date 5 5 }}</span></h3>
+    {{ with $day.items }}
     <ul class="pm-chart-list tv-day-list">
       {{ range . }}
       <li>

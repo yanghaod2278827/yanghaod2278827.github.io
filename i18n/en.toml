@@ -233,3 +233,6 @@ other = "Updated"
 
 [schedBio]
 other = "{{ .n }} episodes this week"
+
+[schedMobileNote]
+other = "On small screens only today ±1 day is shown; rotate or widen for the full week."

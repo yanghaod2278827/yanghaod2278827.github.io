@@ -246,3 +246,11 @@
 .tv-day-list .pm-chart-meta { display: block; font-size: .7rem; white-space: normal; }
 .tv-day .pm-empty { color: var(--secondary); font-size: .8rem; }
 @media (max-width: 1100px) { .tv-week { grid-template-columns: repeat(7, minmax(150px, 1fr)); } }
+
+.tv-mobile-note { display: none; color: var(--secondary); font-size: .75rem; margin: .2rem 0 .6rem; }
+@media (max-width: 760px) {
+  .tv-week-wrap { width: auto; margin-left: 0; transform: none; overflow-x: visible; }
+  .tv-week { grid-template-columns: 1fr; min-width: 0; }
+  .tv-far { display: none; }
+  .tv-mobile-note { display: block; }
+}

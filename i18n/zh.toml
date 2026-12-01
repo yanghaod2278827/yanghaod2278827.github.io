@@ -233,3 +233,6 @@ other = "更新于"
 
 [schedBio]
 other = "这周 {{ .n }} 集更新"
+
+[schedMobileNote]
+other = "小屏只显示今天前后一天；完整周表请横屏或稍宽的窗口。"
