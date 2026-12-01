@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 19:44",
+ "updated": "2026-12-01 20:18",
  "range": [
   "2026-11-30",
   "2026-12-06"
@@ -20,7 +20,9 @@
      "platforms": [
       "Kocowa"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
+     "date": "2026-11-30"
     }
    ]
   },
@@ -40,7 +42,9 @@
       "Apple TV+",
       "Prime Video"
      ],
-     "ep_name": "不安心理"
+     "ep_name": "不安心理",
+     "url": "https://movie.douban.com/subject/36809268/",
+     "date": "2026-12-01"
     },
     {
      "cn": "与星共舞",
@@ -51,7 +55,9 @@
      "platforms": [
       "Disney+"
      ],
-     "ep_name": "第 13 集"
+     "ep_name": "第 13 集",
+     "url": "https://www.themoviedb.org/tv/1508?language=zh-CN",
+     "date": "2026-12-01"
     },
     {
      "cn": "妈妈发疯了",
@@ -62,7 +68,9 @@
      "platforms": [
       "Kocowa"
      ],
-     "ep_name": "第 47 集"
+     "ep_name": "第 47 集",
+     "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+     "date": "2026-12-01"
     },
     {
      "cn": "宝珠",
@@ -73,7 +81,9 @@
      "platforms": [
       "Rakuten Viki"
      ],
-     "ep_name": "传谢砚死讯 宝珠装疯"
+     "ep_name": "传谢砚死讯 宝珠装疯",
+     "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+     "date": "2026-12-01"
     },
     {
      "cn": "换母疑云",
@@ -84,7 +94,9 @@
      "platforms": [
       "Hulu"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://movie.douban.com/subject/37090323/",
+     "date": "2026-12-01"
     },
     {
      "cn": "核潜密令",
@@ -95,7 +107,9 @@
      "platforms": [
       "Netflix"
      ],
-     "ep_name": "第 1 集"
+     "ep_name": "第 1 集",
+     "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+     "date": "2026-12-01"
     },
     {
      "cn": "良药苦口",
@@ -107,7 +121,9 @@
       "Hulu",
       "Netflix"
      ],
-     "ep_name": "第 9 集"
+     "ep_name": "第 9 集",
+     "url": "https://movie.douban.com/subject/37311566/",
+     "date": "2026-12-01"
     }
    ]
   },
@@ -126,7 +142,9 @@
      "platforms": [
       "HBO Max"
      ],
-     "ep_name": "第 3 集"
+     "ep_name": "第 3 集",
+     "url": "https://www.justwatch.com/us/tv-show/andrew-tate-toxic-empire",
+     "date": "2026-12-02"
     },
     {
      "cn": "BOSS的甜蜜诱惑",
@@ -137,7 +155,9 @@
      "platforms": [
       "Rakuten Viki"
      ],
-     "ep_name": "第 7 集"
+     "ep_name": "第 7 集",
+     "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+     "date": "2026-12-02"
     },
     {
      "cn": "Small Town Trouble: Texas",
@@ -148,7 +168,9 @@
      "platforms": [
       "Peacock"
      ],
-     "ep_name": "第 3 集"
+     "ep_name": "第 3 集",
+     "url": "https://www.justwatch.com/us/tv-show/secrets-lies-texas-wives",
+     "date": "2026-12-02"
     },
     {
      "cn": "小学风云",
@@ -160,7 +182,9 @@
       "HBO Max",
       "Hulu"
      ],
-     "ep_name": "第 7 集"
+     "ep_name": "第 7 集",
+     "url": "https://movie.douban.com/subject/35650735/",
+     "date": "2026-12-02"
     },
     {
      "cn": "步步惊心泰版",
@@ -171,7 +195,9 @@
      "platforms": [
       "Rakuten Viki"
      ],
-     "ep_name": "第 9 集"
+     "ep_name": "第 9 集",
+     "url": "https://www.themoviedb.org/tv/252886?language=zh-CN",
+     "date": "2026-12-02"
     },
     {
      "cn": "黑暗机器",
@@ -182,7 +208,9 @@
      "platforms": [
       "Crunchyroll"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://www.themoviedb.org/tv/306565?language=zh-CN",
+     "date": "2026-12-02"
     }
    ]
   },
@@ -201,7 +229,9 @@
      "platforms": [
       "HBO Max"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://movie.douban.com/subject/36731415/",
+     "date": "2026-12-03"
     },
     {
      "cn": "刑侦12",
@@ -212,18 +242,9 @@
      "platforms": [
       "Apple TV+"
      ],
-     "ep_name": "一枪为财，两枪送终"
-    },
-    {
-     "cn": "夜曲",
-     "title": "Nocturne",
-     "season": 1,
-     "episode": 7,
-     "badge": "",
-     "platforms": [
-      "Apple TV+"
-     ],
-     "ep_name": "风雨欲来"
+     "ep_name": "一枪为财，两枪送终",
+     "url": "https://www.themoviedb.org/tv/284763?language=zh-CN",
+     "date": "2026-12-03"
     },
     {
      "cn": "库比蒂诺",
@@ -235,7 +256,9 @@
       "Paramount+",
       "Prime Video"
      ],
-     "ep_name": "第 9 集"
+     "ep_name": "第 9 集",
+     "url": "https://movie.douban.com/subject/37017952/",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -254,7 +277,9 @@
      "platforms": [
       "Rakuten Viki"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://www.justwatch.com/us/tv-show/lost10",
+     "date": "2026-12-04"
     },
     {
      "cn": "塔尔萨之王",
@@ -265,7 +290,9 @@
      "platforms": [
       "Paramount+"
      ],
-     "ep_name": "风暴前沿"
+     "ep_name": "风暴前沿",
+     "url": "https://www.themoviedb.org/tv/153312?language=zh-CN",
+     "date": "2026-12-04"
     },
     {
      "cn": "奧卡菲娜：天兵大厨",
@@ -276,7 +303,9 @@
      "platforms": [
       "Apple TV+"
      ],
-     "ep_name": "家珍专属菜单"
+     "ep_name": "家珍专属菜单",
+     "url": "https://www.themoviedb.org/tv/306179?language=zh-CN",
+     "date": "2026-12-04"
     },
     {
      "cn": "桃源暗鬼",
@@ -287,7 +316,9 @@
      "platforms": [
       "Rakuten Viki"
      ],
-     "ep_name": "第 10 集"
+     "ep_name": "第 10 集",
+     "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
+     "date": "2026-12-04"
     },
     {
      "cn": "药屋少女的呢喃",
@@ -298,7 +329,9 @@
      "platforms": [
       "Crunchyroll"
      ],
-     "ep_name": "第 58 集"
+     "ep_name": "第 58 集",
+     "url": "https://www.themoviedb.org/tv/220542?language=zh-CN",
+     "date": "2026-12-04"
     },
     {
      "cn": "造雨人",
@@ -310,7 +343,9 @@
       "Peacock",
       "Prime Video"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://movie.douban.com/subject/26894483/",
+     "date": "2026-12-04"
     }
    ]
   },
@@ -329,7 +364,9 @@
      "platforms": [
       "Peacock"
      ],
-     "ep_name": "第 7 集"
+     "ep_name": "第 7 集",
+     "url": "https://movie.douban.com/subject/1887452/",
+     "date": "2026-12-05"
     },
     {
      "cn": "文武",
@@ -340,7 +377,9 @@
      "platforms": [
       "Kocowa"
      ],
-     "ep_name": "第 7 集"
+     "ep_name": "第 7 集",
+     "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+     "date": "2026-12-05"
     },
     {
      "cn": "有爱我们床上谈",
@@ -351,7 +390,9 @@
      "platforms": [
       "Rakuten Viki"
      ],
-     "ep_name": "第 3 集"
+     "ep_name": "第 3 集",
+     "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
+     "date": "2026-12-05"
     },
     {
      "cn": "梦幻之境",
@@ -362,7 +403,9 @@
      "platforms": [
       "Crunchyroll"
      ],
-     "ep_name": "第 8 集"
+     "ep_name": "第 8 集",
+     "url": "https://www.themoviedb.org/tv/204084?language=zh-CN",
+     "date": "2026-12-05"
     },
     {
      "cn": "黑色五叶草",
@@ -373,7 +416,9 @@
      "platforms": [
       "Crunchyroll"
      ],
-     "ep_name": "第 10 集"
+     "ep_name": "第 10 集",
+     "url": "https://www.themoviedb.org/tv/73223?language=zh-CN",
+     "date": "2026-12-05"
     }
    ]
   },
@@ -392,7 +437,9 @@
      "platforms": [
       "Crunchyroll"
      ],
-     "ep_name": "高月诚人，揭露秘密"
+     "ep_name": "高月诚人，揭露秘密",
+     "url": "https://www.themoviedb.org/tv/288588?language=zh-CN",
+     "date": "2026-12-06"
     },
     {
      "cn": "嗜血法医：杀魔复生",
@@ -403,7 +450,9 @@
      "platforms": [
       "Paramount+"
      ],
-     "ep_name": "第 6 集"
+     "ep_name": "第 6 集",
+     "url": "https://movie.douban.com/subject/36243809/",
+     "date": "2026-12-06"
     },
     {
      "cn": "寻踪者",
@@ -415,7 +464,9 @@
       "Hulu",
       "Paramount+"
      ],
-     "ep_name": "第 9 集"
+     "ep_name": "第 9 集",
+     "url": "https://movie.douban.com/subject/35932177/",
+     "date": "2026-12-06"
     },
     {
      "cn": "辛普森一家",
@@ -426,7 +477,9 @@
      "platforms": [
       "Disney+"
      ],
-     "ep_name": "不要在德州和玛姬结婚"
+     "ep_name": "不要在德州和玛姬结婚",
+     "url": "https://www.themoviedb.org/tv/456?language=zh-CN",
+     "date": "2026-12-06"
     },
     {
      "cn": "镀金时代",
@@ -437,7 +490,9 @@
      "platforms": [
       "HBO Max"
      ],
-     "ep_name": "第 6 集"
+     "ep_name": "第 6 集",
+     "url": "https://movie.douban.com/subject/26361853/",
+     "date": "2026-12-06"
     },
     {
      "cn": "黄蜂",
@@ -450,7 +505,9 @@
       "Paramount+",
       "Prime Video"
      ],
-     "ep_name": "第 3 集"
+     "ep_name": "第 3 集",
+     "url": "https://movie.douban.com/subject/34834934/",
+     "date": "2026-12-06"
     },
     {
      "cn": "龙珠超：比鲁斯",
@@ -461,13 +518,15 @@
      "platforms": [
       "Crunchyroll"
      ],
-     "ep_name": "第 9 集"
+     "ep_name": "第 9 集",
+     "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
+     "date": "2026-12-06"
     }
    ]
   }
  ],
  "unresolved": [
-  "The Bear",
+  "FROM",
   "The Remarried Empress",
   "The Art of Deception"
  ]

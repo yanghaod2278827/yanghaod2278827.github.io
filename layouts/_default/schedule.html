@@ -20,8 +20,8 @@
     <ul class="pm-chart-list tv-day-list">
       {{ range . }}
       <li>
-        <span class="pm-chart-name"><strong>{{ .cn }}</strong>
-          <span class="tv-sched-ep">{{ printf "S%02dE%02d" (int .season) (int .episode) }}</span>
+        <span class="pm-chart-name">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener"><strong>{{ .cn }}</strong></a>{{ else }}<strong>{{ .cn }}</strong>{{ end }}
+          {{ if gt (int .episode) 0 }}<span class="tv-sched-ep">{{ printf "S%02dE%02d" (int .season) (int .episode) }}</span>{{ end }}
           {{ with .badge }}<span class="pm-badge">{{ . }}</span>{{ end }}
         </span>
         <span class="tv-day-alt">{{ .title }}</span>
