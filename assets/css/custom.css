@@ -296,3 +296,18 @@
   .main:has(> .post-entry) > .page-footer,
   .main:has(> .post-entry) > .home-info { grid-column: 1 / -1; }
 }
+
+/* 首页宽屏：容器放宽到 1100px，标题/数字/简介/时间线通栏，文章卡片两列 */
+.main:has(.home-timeline) { max-width: calc(min(1100px, 96vw) + var(--gap) * 2); }
+@media (min-width: 1000px) {
+  .main:has(.home-timeline) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px; align-content: start;
+  }
+  .main:has(.home-timeline) > .home-info,
+  .main:has(.home-timeline) > .home-content,
+  .main:has(.home-timeline) > .home-timeline,
+  .main:has(.home-timeline) > .page-footer { grid-column: 1 / -1; }
+  .home-timeline .pm-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+  .home-timeline .pm-timeline > li { padding-bottom: .4rem; }
+}
