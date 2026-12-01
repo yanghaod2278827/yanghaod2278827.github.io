@@ -67,7 +67,7 @@
 }
 
 /* 项目卡片 */
-.pm-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.pm-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .pm-project {
   display: flex; flex-direction: column; gap: .4rem;
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -275,4 +275,24 @@
 @media (max-width: 720px) {
   .pm-chart-grid { grid-template-columns: 1fr; gap: 4px 0; }
   .pm-chart-grid .pm-chart-block { margin-bottom: 1rem; }
+}
+
+/* 宽屏多列：观影 / 论文 / 列表页（项目卡片靠 auto-fill 自动增多列） */
+.main:has(.pm-movies),
+.main:has(.pm-projects),
+.main:has(.pm-pubs),
+.main:has(.browse-cards),
+.main:has(> .post-entry):not(:has(.home-timeline)) { max-width: calc(min(1500px, 96vw) + var(--gap) * 2); }
+
+@media (min-width: 1000px) {
+  .pm-movies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .pm-pubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .pm-movies li:nth-last-child(-n+2),
+  .pm-pubs li:nth-last-child(-n+2) { border-bottom: 0; }
+
+  .main:has(> .post-entry):not(:has(.home-timeline)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-content: start; }
+  .main:has(> .post-entry) > .page-header,
+  .main:has(> .post-entry) > .post-content,
+  .main:has(> .post-entry) > .page-footer,
+  .main:has(> .post-entry) > .home-info { grid-column: 1 / -1; }
 }
