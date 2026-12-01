@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 20:58",
+ "updated": "2026-12-01 22:05",
  "weeks": [
   {
    "key": "prev",
@@ -29,16 +29,212 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 41,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 41 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "黄家攀亲 宝珠心生醋意",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠怒怼黄家刁难",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "试播集",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "风月俏佳人",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "暗恋土对象",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "如何得知自己是否为半神半人",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "猪生中最棒的一天",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "世上最棒的人",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "翻箱倒柜",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "捕获大鲈鱼",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "挖",
+       "title": "Dig",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "唯有你",
+       "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
        "cn": "挖",
        "title": "Dig",
        "season": 1,
        "episode": 10,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Peacock"
        ],
        "ep_name": "最后一天",
        "url": "https://www.themoviedb.org/tv/290826?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "独一无二的浪漫",
+       "title": "One of a Kind Romance",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "不止是粉丝",
+       "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
+       "date": "2026-11-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "独一无二的浪漫",
+       "title": "One of a Kind Romance",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "越过亲密界线",
+       "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
        "date": "2026-11-23",
        "kind": "tv"
       },
@@ -108,11 +304,67 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 42,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 42 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 13,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠求取盐号经营权",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 14,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "生辰宴宝珠偷吻醉酒谢砚",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "指环王：力量之戒",
+       "title": "The Lord of the Rings: The Rings of Power",
+       "season": 3,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "欧洛朱因",
+       "url": "https://www.themoviedb.org/tv/84773?language=zh-CN",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
        "cn": "指环王：力量之戒",
        "title": "The Lord of the Rings: The Rings of Power",
        "season": 3,
        "episode": 8,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Prime Video"
        ],
@@ -139,8 +391,106 @@
        "cn": "银翼杀手2099",
        "title": "Blade Runner 2099",
        "season": 1,
-       "episode": 8,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "冥府",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 2,
        "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "世界缔造者",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "嚯嚯 乡亲们",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "记忆 到这儿来",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "大人",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "杀死杀手",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "再吻一次 亲爱的",
+       "url": "https://movie.douban.com/subject/35674172/",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
+       "cn": "银翼杀手2099",
+       "title": "Blade Runner 2099",
+       "season": 1,
+       "episode": 8,
+       "badge": "季终",
        "platforms": [
         "Prime Video"
        ],
@@ -189,6 +539,20 @@
        "cn": "Andrew Tate: Toxic Empire",
        "title": "Andrew Tate: Toxic Empire",
        "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/andrew-tate-toxic-empire",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "Andrew Tate: Toxic Empire",
+       "title": "Andrew Tate: Toxic Empire",
+       "season": 1,
        "episode": 2,
        "badge": "",
        "platforms": [
@@ -196,6 +560,23 @@
        ],
        "ep_name": "第 2 集",
        "url": "https://www.justwatch.com/us/tv-show/andrew-tate-toxic-empire",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "BOSS的甜蜜诱惑",
+       "title": "보스의 노골적 취향",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki",
+        "TVING",
+        "Watcha",
+        "Wavve"
+       ],
+       "ep_name": "星星好多 好棒",
+       "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
        "date": "2026-11-25",
        "kind": "tv"
       },
@@ -214,11 +595,39 @@
        "kind": "tv"
       },
       {
+       "cn": "The Remarried Empress",
+       "title": "The Remarried Empress",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "再婚宣言",
+       "url": "https://www.justwatch.com/us/tv-show/the-remarried-empress",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "The Remarried Empress",
+       "title": "The Remarried Empress",
+       "season": 1,
+       "episode": 10,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "皇后归来",
+       "url": "https://www.justwatch.com/us/tv-show/the-remarried-empress",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
        "cn": "南方公园",
        "title": "South Park",
        "season": 29,
        "episode": 6,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Paramount+"
        ],
@@ -228,11 +637,67 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 43,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 43 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 15,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠盐号遭遇胁迫",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 16,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠巧做卤煮谋生",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "步步惊心泰版",
+       "title": "Scarlet Heart Ullavee",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/252886?language=zh-CN",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
        "cn": "独家黑幕",
        "title": "The Lowdown",
        "season": 2,
        "episode": 8,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Hulu"
        ],
@@ -265,12 +730,15 @@
      "items": [
       {
        "cn": "BOSS的甜蜜诱惑",
-       "title": "What a Boss Wants",
+       "title": "보스의 노골적 취향",
        "season": 1,
        "episode": 6,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Rakuten Viki",
+        "TVING",
+        "Watcha",
+        "Wavve"
        ],
        "ep_name": "嫉妒是你的事 复仇是我的事",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
@@ -306,11 +774,123 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 44,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 44 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 17,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠夜探陆府取证",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "急症最前线",
+       "title": "Always on Call",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "急症最前线",
+       "title": "Always on Call",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "急症最前线",
+       "title": "Always on Call",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "急症最前线",
+       "title": "Always on Call",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "急症最前线",
+       "title": "Always on Call",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "急症最前线",
+       "title": "Always on Call",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
        "cn": "急症最前线",
        "title": "Always on Call",
        "season": 1,
        "episode": 7,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Netflix"
        ],
@@ -323,8 +903,162 @@
        "cn": "愚者之夜",
        "title": "Fool Night",
        "season": 1,
-       "episode": 12,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "彼岸花：放弃",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 2,
        "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "琉璃白檀：隐藏的爱",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "麦冬：隐忍",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "莲：出污泥而不染",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "钩藤：攻击",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "银莲花：期待的爱",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "勿忘草：勿忘我",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "菊蒿：宣战",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "蕺菜：牺牲自我",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "龙胆：正义",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "常春藤：不灭",
+       "url": "https://www.themoviedb.org/tv/326247?language=zh-CN",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "愚者之夜",
+       "title": "Fool Night",
+       "season": 1,
+       "episode": 12,
+       "badge": "季终",
        "platforms": [
         "Netflix"
        ],
@@ -415,8 +1149,50 @@
        "cn": "Alan Carr's Great Big Bucket List",
        "title": "Alan Carr's Great Big Bucket List",
        "season": 1,
-       "episode": 4,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/alan-carrs-great-big-bucket-list",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Alan Carr's Great Big Bucket List",
+       "title": "Alan Carr's Great Big Bucket List",
+       "season": 1,
+       "episode": 2,
        "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/alan-carrs-great-big-bucket-list",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Alan Carr's Great Big Bucket List",
+       "title": "Alan Carr's Great Big Bucket List",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/alan-carrs-great-big-bucket-list",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Alan Carr's Great Big Bucket List",
+       "title": "Alan Carr's Great Big Bucket List",
+       "season": 1,
+       "episode": 4,
+       "badge": "季终",
        "platforms": [
         "Prime Video"
        ],
@@ -429,8 +1205,22 @@
        "cn": "Expediente Linares",
        "title": "Expediente Linares",
        "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/expediente-linares",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Expediente Linares",
+       "title": "Expediente Linares",
+       "season": 1,
        "episode": 2,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "HBO Max"
        ],
@@ -482,13 +1272,57 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 45,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 45 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝可梦 地平线",
+       "title": "포켓몬스터: 리코와 로드의 모험",
+       "season": 1,
+       "episode": 159,
+       "badge": "",
+       "platforms": [
+        "Watcha"
+       ],
+       "ep_name": "乌鲁特和勾魂眼！比坚石更牢固的牵绊!!",
+       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 18,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "账册阴谋浮出水面",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
        "cn": "桃源暗鬼",
        "title": "Tougen Anki",
        "season": 2,
        "episode": 9,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Rakuten Viki",
+        "TVING",
+        "Watcha"
        ],
        "ep_name": "第 9 集",
        "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
@@ -528,8 +1362,22 @@
        "cn": "雅嘎疑云",
        "title": "YAGA",
        "season": 1,
-       "episode": 8,
+       "episode": 7,
        "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/314360?language=zh-CN",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "雅嘎疑云",
+       "title": "YAGA",
+       "season": 1,
+       "episode": 8,
+       "badge": "季终",
        "platforms": [
         "Prime Video"
        ],
@@ -575,6 +1423,64 @@
      "is_today": false,
      "items": [
       {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 19,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠谢砚解开误会",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-28",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 20,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠决意随船出航",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-28",
+       "kind": "tv"
+      },
+      {
+       "cn": "文武",
+       "title": "문무",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Kocowa",
+        "TVING",
+        "Wavve"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+       "date": "2026-11-28",
+       "kind": "tv"
+      },
+      {
+       "cn": "有爱我们床上谈",
+       "title": "Story Starts from Bed",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "谁是周云云？",
+       "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
+       "date": "2026-11-28",
+       "kind": "tv"
+      },
+      {
        "cn": "有爱我们床上谈",
        "title": "Story Starts from Bed",
        "season": 1,
@@ -599,6 +1505,34 @@
        ],
        "ep_name": "第 7 集",
        "url": "https://www.themoviedb.org/tv/204084?language=zh-CN",
+       "date": "2026-11-28",
+       "kind": "tv"
+      },
+      {
+       "cn": "爱情来了",
+       "title": "사랑이 온다",
+       "season": 1,
+       "episode": 34,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "第 34 集",
+       "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
+       "date": "2026-11-28",
+       "kind": "tv"
+      },
+      {
+       "cn": "百日谎言",
+       "title": "100일의 거짓말",
+       "season": 1,
+       "episode": 15,
+       "badge": "",
+       "platforms": [
+        "TVING"
+       ],
+       "ep_name": "第 15 集",
+       "url": "https://www.themoviedb.org/tv/293607?language=zh-CN",
        "date": "2026-11-28",
        "kind": "tv"
       },
@@ -667,6 +1601,20 @@
        "kind": "tv"
       },
       {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 21,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠女扮男装混上漕船",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-29",
+       "kind": "tv"
+      },
+      {
        "cn": "寻踪者",
        "title": "Tracker",
        "season": 4,
@@ -683,15 +1631,45 @@
       },
       {
        "cn": "文武",
-       "title": "Sword & Silence",
+       "title": "문무",
        "season": 1,
        "episode": 6,
        "badge": "",
        "platforms": [
-        "Kocowa"
+        "Kocowa",
+        "TVING",
+        "Wavve"
        ],
        "ep_name": "第 6 集",
        "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+       "date": "2026-11-29",
+       "kind": "tv"
+      },
+      {
+       "cn": "爱情来了",
+       "title": "사랑이 온다",
+       "season": 1,
+       "episode": 35,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "第 35 集",
+       "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
+       "date": "2026-11-29",
+       "kind": "tv"
+      },
+      {
+       "cn": "百日谎言",
+       "title": "100일의 거짓말",
+       "season": 1,
+       "episode": 16,
+       "badge": "季终",
+       "platforms": [
+        "TVING"
+       ],
+       "ep_name": "第 16 集",
+       "url": "https://www.themoviedb.org/tv/293607?language=zh-CN",
        "date": "2026-11-29",
        "kind": "tv"
       },
@@ -746,7 +1724,8 @@
        "episode": 8,
        "badge": "",
        "platforms": [
-        "Crunchyroll"
+        "Crunchyroll",
+        "Watcha"
        ],
        "ep_name": "第 8 集",
        "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
@@ -771,6 +1750,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 46,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 46 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
        "cn": "宝珠",
        "title": "Taming the Husband",
        "season": 1,
@@ -781,6 +1774,20 @@
        ],
        "ep_name": "宝珠落水谢砚悲痛",
        "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "独一无二的浪漫",
+       "title": "One of a Kind Romance",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
        "date": "2026-11-30",
        "kind": "tv"
       },
@@ -826,12 +1833,26 @@
        "title": "Dancing with the Stars",
        "season": 35,
        "episode": 13,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Disney+"
        ],
        "ep_name": "第 13 集",
        "url": "https://www.themoviedb.org/tv/1508?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 47,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 47 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
       },
@@ -850,11 +1871,53 @@
        "kind": "tv"
       },
       {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 24,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "宝珠祠堂揪出内鬼",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 25,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "谢砚对宝珠许下重诺",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝珠",
+       "title": "Taming the Husband",
+       "season": 1,
+       "episode": 26,
+       "badge": "季终",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "谢砚奔赴屠铺寻妻金宝珠",
+       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
        "cn": "换母疑云",
        "title": "Phony",
        "season": 1,
        "episode": 8,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Hulu"
        ],
@@ -878,11 +1941,95 @@
        "kind": "tv"
       },
       {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 7,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
        "cn": "良药苦口",
        "title": "Best Medicine",
        "season": 2,
        "episode": 9,
-       "badge": "",
+       "badge": "季终",
        "platforms": [
         "Hulu",
         "Netflix"
@@ -915,13 +2062,30 @@
        "kind": "tv"
       },
       {
+       "cn": "Andrew Tate: Toxic Empire",
+       "title": "Andrew Tate: Toxic Empire",
+       "season": 1,
+       "episode": 4,
+       "badge": "季终",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/andrew-tate-toxic-empire",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
        "cn": "BOSS的甜蜜诱惑",
-       "title": "What a Boss Wants",
+       "title": "보스의 노골적 취향",
        "season": 1,
        "episode": 7,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Rakuten Viki",
+        "TVING",
+        "Watcha",
+        "Wavve"
        ],
        "ep_name": "第 7 集",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
@@ -939,6 +2103,20 @@
        ],
        "ep_name": "第 3 集",
        "url": "https://www.justwatch.com/us/tv-show/secrets-lies-texas-wives",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 48,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 48 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -994,6 +2172,23 @@
      "is_today": false,
      "items": [
       {
+       "cn": "BOSS的甜蜜诱惑",
+       "title": "보스의 노골적 취향",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki",
+        "TVING",
+        "Watcha",
+        "Wavve"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
        "cn": "乔治和曼迪的头婚生活",
        "title": "Georgie & Mandy's First Marriage",
        "season": 3,
@@ -1036,6 +2231,20 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 49,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 49 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
        "cn": "库比蒂诺",
        "title": "Cupertino",
        "season": 1,
@@ -1047,6 +2256,20 @@
        ],
        "ep_name": "第 9 集",
        "url": "https://movie.douban.com/subject/37017952/",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
+       "cn": "步步惊心泰版",
+       "title": "Scarlet Heart Ullavee",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/252886?language=zh-CN",
        "date": "2026-12-03",
        "kind": "tv"
       }
@@ -1101,13 +2324,43 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 50,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 50 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝可梦 地平线",
+       "title": "포켓몬스터: 리코와 로드의 모험",
+       "season": 1,
+       "episode": 160,
+       "badge": "",
+       "platforms": [
+        "Watcha"
+       ],
+       "ep_name": "梦子和罗伊的歌",
+       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
        "cn": "桃源暗鬼",
        "title": "Tougen Anki",
        "season": 2,
        "episode": 10,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Rakuten Viki",
+        "TVING",
+        "Watcha"
        ],
        "ep_name": "第 10 集",
        "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
@@ -1152,13 +2405,29 @@
      "is_today": false,
      "items": [
       {
+       "cn": "周六夜现场",
+       "title": "Saturday Night Live",
+       "season": 52,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://movie.douban.com/subject/1887452/",
+       "date": "2026-12-05",
+       "kind": "tv"
+      },
+      {
        "cn": "文武",
-       "title": "Sword & Silence",
+       "title": "문무",
        "season": 1,
        "episode": 7,
        "badge": "",
        "platforms": [
-        "Kocowa"
+        "Kocowa",
+        "TVING",
+        "Wavve"
        ],
        "ep_name": "第 7 集",
        "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
@@ -1190,6 +2459,20 @@
        ],
        "ep_name": "第 8 集",
        "url": "https://www.themoviedb.org/tv/204084?language=zh-CN",
+       "date": "2026-12-05",
+       "kind": "tv"
+      },
+      {
+       "cn": "爱情来了",
+       "title": "사랑이 온다",
+       "season": 1,
+       "episode": 36,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "第 36 集",
+       "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
        "date": "2026-12-05",
        "kind": "tv"
       },
@@ -1259,6 +2542,36 @@
        "kind": "tv"
       },
       {
+       "cn": "文武",
+       "title": "문무",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Kocowa",
+        "TVING",
+        "Wavve"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
+       "cn": "爱情来了",
+       "title": "사랑이 온다",
+       "season": 1,
+       "episode": 37,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "第 37 集",
+       "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
        "cn": "辛普森一家",
        "title": "The Simpsons",
        "season": 38,
@@ -1309,7 +2622,8 @@
        "episode": 9,
        "badge": "",
        "platforms": [
-        "Crunchyroll"
+        "Crunchyroll",
+        "Watcha"
        ],
        "ep_name": "第 9 集",
        "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
@@ -1334,6 +2648,34 @@
      "is_today": false,
      "items": [
       {
+       "cn": "信号",
+       "title": "Signal",
+       "season": 2,
+       "episode": 1,
+       "badge": "新季开播",
+       "platforms": [
+        "tvN"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.themoviedb.org/tv/64840",
+       "date": "2026-12-07",
+       "kind": "tv"
+      },
+      {
+       "cn": "信号",
+       "title": "Signal",
+       "season": 2,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "tvN"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/64840",
+       "date": "2026-12-07",
+       "kind": "tv"
+      },
+      {
        "cn": "圣丹尼斯医院",
        "title": "St. Denis Medical",
        "season": 3,
@@ -1348,6 +2690,20 @@
        "kind": "tv"
       },
       {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 51,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 51 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-07",
+       "kind": "tv"
+      },
+      {
        "cn": "独一无二的浪漫",
        "title": "One of a Kind Romance",
        "season": 1,
@@ -1357,6 +2713,20 @@
         "Kocowa"
        ],
        "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
+       "date": "2026-12-07",
+       "kind": "tv"
+      },
+      {
+       "cn": "独一无二的浪漫",
+       "title": "One of a Kind Romance",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 10 集",
        "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
        "date": "2026-12-07",
        "kind": "tv"
@@ -1382,14 +2752,133 @@
      "weekday": "周二",
      "weekday_en": "Tue",
      "is_today": false,
-     "items": []
+     "items": [
+      {
+       "cn": "一杆入魂 第一季",
+       "title": "Stick",
+       "season": 2,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Apple TV+",
+        "Prime Video"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://movie.douban.com/subject/36809268/",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
+      {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 52,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 52 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-08",
+       "kind": "tv"
+      }
+     ]
     },
     {
      "date": "2026-12-09",
      "weekday": "周三",
      "weekday_en": "Wed",
      "is_today": false,
-     "items": []
+     "items": [
+      {
+       "cn": "BOSS的甜蜜诱惑",
+       "title": "보스의 노골적 취향",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki",
+        "TVING",
+        "Watcha",
+        "Wavve"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Small Town Trouble: Texas",
+       "title": "Small Town Trouble: Texas",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/secrets-lies-texas-wives",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 53,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 53 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "小学风云",
+       "title": "Abbott Elementary",
+       "season": 6,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "HBO Max",
+        "Hulu"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://movie.douban.com/subject/35650735/",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "步步惊心泰版",
+       "title": "Scarlet Heart Ullavee",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.themoviedb.org/tv/252886?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "黑暗机器",
+       "title": "Dark Machine the Animation",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Crunchyroll"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/306565?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      }
+     ]
     },
     {
      "date": "2026-12-10",
@@ -1397,6 +2886,93 @@
      "weekday_en": "Thu",
      "is_today": false,
      "items": [
+      {
+       "cn": "BOSS的甜蜜诱惑",
+       "title": "보스의 노골적 취향",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki",
+        "TVING",
+        "Watcha",
+        "Wavve"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "乔治和曼迪的头婚生活",
+       "title": "Georgie & Mandy's First Marriage",
+       "season": 3,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://movie.douban.com/subject/36731415/",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "刑侦12",
+       "title": "12 12 12",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.themoviedb.org/tv/284763?language=zh-CN",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "夜曲",
+       "title": "Nocturne",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://movie.douban.com/subject/36229588/",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 54,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 54 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "步步惊心泰版",
+       "title": "Scarlet Heart Ullavee",
+       "season": 1,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 12 集",
+       "url": "https://www.themoviedb.org/tv/252886?language=zh-CN",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
       {
        "cn": "鬼屋欢乐送",
        "title": "Ghosts",
@@ -1410,6 +2986,20 @@
        "url": "https://www.themoviedb.org/tv/126027?language=zh-CN",
        "date": "2026-12-10",
        "kind": "tv"
+      },
+      {
+       "cn": "鬼屋欢乐送",
+       "title": "Ghosts",
+       "season": 6,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/126027?language=zh-CN",
+       "date": "2026-12-10",
+       "kind": "tv"
       }
      ]
     },
@@ -1418,27 +3008,357 @@
      "weekday": "周五",
      "weekday_en": "Fri",
      "is_today": false,
-     "items": []
+     "items": [
+      {
+       "cn": "Lost10",
+       "title": "Lost10",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.justwatch.com/us/tv-show/lost10",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "塔尔萨之王",
+       "title": "Tulsa King",
+       "season": 4,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "神经紧绷",
+       "url": "https://www.themoviedb.org/tv/153312?language=zh-CN",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "奧卡菲娜：天兵大厨",
+       "title": "Awkwafina: The Unlikely Cook",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/306179?language=zh-CN",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "妈妈发疯了",
+       "title": "Mission: Mompossible",
+       "season": 1,
+       "episode": 55,
+       "badge": "",
+       "platforms": [
+        "Kocowa"
+       ],
+       "ep_name": "第 55 集",
+       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "宝可梦 地平线",
+       "title": "포켓몬스터: 리코와 로드의 모험",
+       "season": 1,
+       "episode": 161,
+       "badge": "",
+       "platforms": [
+        "Watcha"
+       ],
+       "ep_name": "梦中的百变怪乐园",
+       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "桃源暗鬼",
+       "title": "Tougen Anki",
+       "season": 2,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki",
+        "TVING",
+        "Watcha"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "药屋少女的呢喃",
+       "title": "Kusuriya no hitorigoto",
+       "season": 1,
+       "episode": 59,
+       "badge": "",
+       "platforms": [
+        "Crunchyroll"
+       ],
+       "ep_name": "第 59 集",
+       "url": "https://www.themoviedb.org/tv/220542?language=zh-CN",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "造雨人",
+       "title": "The Rainmaker",
+       "season": 2,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Peacock",
+        "Prime Video"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://movie.douban.com/subject/26894483/",
+       "date": "2026-12-11",
+       "kind": "tv"
+      }
+     ]
     },
     {
      "date": "2026-12-12",
      "weekday": "周六",
      "weekday_en": "Sat",
      "is_today": false,
-     "items": []
+     "items": [
+      {
+       "cn": "周六夜现场",
+       "title": "Saturday Night Live",
+       "season": 52,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://movie.douban.com/subject/1887452/",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
+       "cn": "文武",
+       "title": "문무",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Kocowa",
+        "TVING",
+        "Wavve"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
+       "cn": "有爱我们床上谈",
+       "title": "Story Starts from Bed",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
+       "cn": "梦幻之境",
+       "title": "Dreamland",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Crunchyroll"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/204084?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
+       "cn": "爱情来了",
+       "title": "사랑이 온다",
+       "season": 1,
+       "episode": 38,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "第 38 集",
+       "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
+       "cn": "黑色五叶草",
+       "title": "Black Clover",
+       "season": 2,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Crunchyroll"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.themoviedb.org/tv/73223?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      }
+     ]
     },
     {
      "date": "2026-12-13",
      "weekday": "周日",
      "weekday_en": "Sun",
      "is_today": false,
-     "items": []
+     "items": [
+      {
+       "cn": "和没有信徒的女神大人一起攻略异世界",
+       "title": "Full Clearing Another World Under a Goddess with Zero Believers",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Crunchyroll"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/288588?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "嗜血法医：杀魔复生",
+       "title": "Dexter: Resurrection",
+       "season": 2,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://movie.douban.com/subject/36243809/",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "文武",
+       "title": "문무",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Kocowa",
+        "TVING",
+        "Wavve"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "爱情来了",
+       "title": "사랑이 온다",
+       "season": 1,
+       "episode": 39,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "第 39 集",
+       "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "辛普森一家",
+       "title": "The Simpsons",
+       "season": 38,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "沼泽",
+       "url": "https://www.themoviedb.org/tv/456?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "镀金时代",
+       "title": "The Gilded Age",
+       "season": 4,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://movie.douban.com/subject/26361853/",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "龙珠超：比鲁斯",
+       "title": "Dragon Ball Super: Beerus",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Crunchyroll",
+        "Watcha"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      }
+     ]
     }
    ]
   }
  ],
  "unresolved": [
-  "The Remarried Empress",
-  "The Art of Deception"
+  "로스트10",
+  "선물공룡 디보",
+  "The Art of Deception",
+  "하지 못한 말",
+  "유일무이 로맨스",
+  "밑도 끝도 없이, 너다",
+  "결이 다른 전쟁사",
+  "동절기",
+  "산독기 프로젝트",
+  "미스틱: 내일의 스타를 조각하다",
+  "주홍색 가면"
  ]
 }
