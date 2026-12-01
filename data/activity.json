@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "sources": [
     "douban",
     "github",
@@ -7,6 +7,17 @@
     "douyin"
   ],
   "items": [
+    {
+      "title": "claude-statusline",
+      "film": "",
+      "text": "",
+      "link": "https://github.com/yanghaod2278827/claude-statusline/compare/e8ad9b40c5...3ee94027f3",
+      "date": "2026-11-30 16:08",
+      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
+      "source": "github",
+      "source_label": "GitHub",
+      "count": 3
+    },
     {
       "title": "接近终点 Sirât‎ (2025)",
       "film": "接近终点 Sirât‎ (2025)",
@@ -115,17 +126,6 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "claude-statusline",
-      "film": "",
-      "text": "",
-      "link": "https://github.com/yanghaod2278827/claude-statusline/compare/c864572edc...000d922848",
-      "date": "2026-11-20 11:00",
-      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
-      "source": "github",
-      "source_label": "GitHub",
       "count": 1
     },
     {
