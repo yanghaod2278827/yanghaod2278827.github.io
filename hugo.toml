@@ -126,9 +126,13 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
       url = "/browse/"
       weight = 9
     [[languages.zh.menu.main]]
+      name = "播出"
+      url = "/schedule/"
+      weight = 10
+    [[languages.zh.menu.main]]
       name = "关于"
       url = "/about/"
-      weight = 10
+      weight = 11
 
   # ── 英文（/en/ 前缀）────────────────────────────────────────
   [languages.en]
@@ -213,9 +217,13 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
       url = "/browse/"
       weight = 9
     [[languages.en.menu.main]]
+      name = "Schedule"
+      url = "/schedule/"
+      weight = 10
+    [[languages.en.menu.main]]
       name = "About"
       url = "/about/"
-      weight = 10
+      weight = 11
 
 # ── 站内搜索索引（每语言一份 /index.json）────────────────────
 [outputs]

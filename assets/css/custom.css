@@ -226,3 +226,8 @@
 
 /* 文章「更新于」（layouts/partials/extend_post_content.html） */
 .post-updated { margin: .6rem 0 0; color: var(--secondary); font-size: .78rem; }
+
+/* 追剧日历（原型） */
+.tv-sched-range { color: var(--secondary); font-size: .82rem; margin: .4rem 0 1.2rem; }
+.tv-sched-day h3 { margin-top: 1.4rem; }
+.tv-sched-ep { font-family: var(--mono, monospace); font-size: .82rem; color: var(--secondary); margin-left: .4rem; }

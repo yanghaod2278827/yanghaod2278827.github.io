@@ -23,5 +23,11 @@
     <span>{{ i18n "chartsBio" }}</span><span aria-hidden="true">→</span>
   </a>
   {{ end }}
+  {{ with hugo.Data.tv_schedule }}
+  {{ $n := 0 }}{{ range .days }}{{ $n = add $n (len .items) }}{{ end }}
+  <a class="pm-bio-foot" href="{{ "schedule/" | relLangURL }}">
+    <span>{{ i18n "schedBio" (dict "n" $n) }}</span><span aria-hidden="true">→</span>
+  </a>
+  {{ end }}
 </div>
 {{ end }}

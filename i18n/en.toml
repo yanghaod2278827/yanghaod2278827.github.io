@@ -224,3 +224,12 @@ other = "(no cookies)"
 
 [updatedOn]
 other = "Updated"
+
+[schedEmpty]
+other = "No tracked shows air this day."
+
+[schedUpdated]
+other = "Updated"
+
+[schedBio]
+other = "{{ .n }} episodes this week"

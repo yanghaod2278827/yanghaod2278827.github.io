@@ -1,0 +1,195 @@
+{
+ "updated": "2026-12-01 17:29",
+ "range": [
+  "2026-12-01",
+  "2026-12-07"
+ ],
+ "days": [
+  {
+   "date": "2026-12-01",
+   "weekday": "周二",
+   "weekday_en": "Tue",
+   "items": [
+    {
+     "cn": "一杆入魂 第一季",
+     "title": "Stick",
+     "season": 2,
+     "episode": 6,
+     "badge": "",
+     "platforms": [
+      "Apple TV+",
+      "Prime Video"
+     ],
+     "ep_name": "不安心理"
+    },
+    {
+     "cn": "良药苦口",
+     "title": "Best Medicine",
+     "season": 2,
+     "episode": 9,
+     "badge": "",
+     "platforms": [
+      "Netflix"
+     ],
+     "ep_name": "第 9 集"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "weekday": "周三",
+   "weekday_en": "Wed",
+   "items": [
+    {
+     "cn": "Andrew Tate: Toxic Empire",
+     "title": "Andrew Tate: Toxic Empire",
+     "season": 1,
+     "episode": 3,
+     "badge": "",
+     "platforms": [
+      "HBO Max"
+     ],
+     "ep_name": "第 3 集"
+    },
+    {
+     "cn": "小学风云",
+     "title": "Abbott Elementary",
+     "season": 6,
+     "episode": 7,
+     "badge": "",
+     "platforms": [
+      "HBO Max"
+     ],
+     "ep_name": "第 7 集"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "weekday": "周四",
+   "weekday_en": "Thu",
+   "items": [
+    {
+     "cn": "乔治和曼迪的头婚生活",
+     "title": "Georgie & Mandy's First Marriage",
+     "season": 3,
+     "episode": 8,
+     "badge": "",
+     "platforms": [
+      "HBO Max"
+     ],
+     "ep_name": "第 8 集"
+    },
+    {
+     "cn": "刑侦12",
+     "title": "12 12 12",
+     "season": 1,
+     "episode": 5,
+     "badge": "",
+     "platforms": [
+      "Apple TV+"
+     ],
+     "ep_name": "一枪为财，两枪送终"
+    },
+    {
+     "cn": "夜曲",
+     "title": "Nocturne",
+     "season": 1,
+     "episode": 7,
+     "badge": "",
+     "platforms": [
+      "Apple TV+"
+     ],
+     "ep_name": "风雨欲来"
+    },
+    {
+     "cn": "库比蒂诺",
+     "title": "Cupertino",
+     "season": 1,
+     "episode": 9,
+     "badge": "",
+     "platforms": [
+      "Prime Video"
+     ],
+     "ep_name": "第 9 集"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "weekday": "周五",
+   "weekday_en": "Fri",
+   "items": [
+    {
+     "cn": "造雨人",
+     "title": "The Rainmaker",
+     "season": 2,
+     "episode": 8,
+     "badge": "",
+     "platforms": [
+      "Prime Video"
+     ],
+     "ep_name": "第 8 集"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "weekday": "周六",
+   "weekday_en": "Sat",
+   "items": []
+  },
+  {
+   "date": "2026-12-06",
+   "weekday": "周日",
+   "weekday_en": "Sun",
+   "items": [
+    {
+     "cn": "辛普森一家",
+     "title": "The Simpsons",
+     "season": 38,
+     "episode": 10,
+     "badge": "",
+     "platforms": [
+      "Disney+"
+     ],
+     "ep_name": "不要在德州和玛姬结婚"
+    },
+    {
+     "cn": "镀金时代",
+     "title": "The Gilded Age",
+     "season": 4,
+     "episode": 6,
+     "badge": "",
+     "platforms": [
+      "HBO Max"
+     ],
+     "ep_name": "第 6 集"
+    },
+    {
+     "cn": "黄蜂",
+     "title": "Yellowjackets",
+     "season": 4,
+     "episode": 3,
+     "badge": "",
+     "platforms": [
+      "Netflix",
+      "Prime Video"
+     ],
+     "ep_name": "第 3 集"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "weekday": "周一",
+   "weekday_en": "Mon",
+   "items": []
+  }
+ ],
+ "unresolved": [
+  "Black Doves",
+  "Grey's Anatomy",
+  "The Art of Deception"
+ ]
+}

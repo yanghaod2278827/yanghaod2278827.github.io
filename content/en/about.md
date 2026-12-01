@@ -35,6 +35,10 @@ Posts and notes are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org
 
 {{< charts-stats >}}
 
+## Schedule
+
+[This week](/en/schedule/) lists the next episode of every show on the charts, by US air date (`SxxEyy` plus premiere markers). Data comes from TMDB.
+
 ## Contact
 
 Email [1936693568@qq.com](mailto:1936693568@qq.com), or open an issue in a repo — email is faster than social media.

@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $d := hugo.Data.tv_schedule }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+</header>
+{{ with $d }}
+<p class="tv-sched-range">{{ index .range 0 }} — {{ index .range 1 }} · {{ i18n "schedUpdated" }} {{ .updated }}</p>
+{{ range .days }}
+  <section class="pm-chart-block tv-sched-day">
+    <h3>{{ .date }} · {{ if eq site.Language.Lang "en" }}{{ .weekday_en }}{{ else }}{{ .weekday }}{{ end }}</h3>
+    {{ with .items }}
+    <ul class="pm-chart-list">
+      {{ range . }}
+      <li>
+        <span class="pm-chart-name"><strong>{{ .cn }}</strong> <span class="pm-alt">{{ .title }}</span>
+          <span class="tv-sched-ep">{{ printf "S%02dE%02d" (int .season) (int .episode) }}</span>
+          {{ with .badge }}<span class="pm-badge">{{ . }}</span>{{ end }}
+        </span>
+        <span class="pm-chart-meta">{{ delimit .platforms " · " }}</span>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}<p class="pm-empty">{{ i18n "schedEmpty" }}</p>{{ end }}
+  </section>
+{{ end }}
+{{ else }}<p>没有数据（先跑 scripts/tv_schedule.py）。</p>{{ end }}
+{{ end }}

@@ -224,3 +224,12 @@ other = "（无 cookie）"
 
 [updatedOn]
 other = "更新于"
+
+[schedEmpty]
+other = "这天没有已追踪剧集的更新。"
+
+[schedUpdated]
+other = "更新于"
+
+[schedBio]
+other = "这周 {{ .n }} 集更新"
