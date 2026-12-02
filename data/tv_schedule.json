@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 22:05",
+ "updated": "2026-12-02 09:07",
  "weeks": [
   {
    "key": "prev",
@@ -577,6 +577,62 @@
        ],
        "ep_name": "星星好多 好棒",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
        "date": "2026-11-25",
        "kind": "tv"
       },
@@ -1202,6 +1258,62 @@
        "kind": "tv"
       },
       {
+       "cn": "Dhai Chaal",
+       "title": "Dhai Chaal",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Dhai Chaal",
+       "title": "Dhai Chaal",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Dhai Chaal",
+       "title": "Dhai Chaal",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Dhai Chaal",
+       "title": "Dhai Chaal",
+       "season": 1,
+       "episode": 4,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
        "cn": "Expediente Linares",
        "title": "Expediente Linares",
        "season": 1,
@@ -1811,7 +1923,7 @@
      "date": "2026-12-01",
      "weekday": "周二",
      "weekday_en": "Tue",
-     "is_today": true,
+     "is_today": false,
      "items": [
       {
        "cn": "一杆入魂 第一季",
@@ -1921,7 +2033,7 @@
        "platforms": [
         "Hulu"
        ],
-       "ep_name": "第 8 集",
+       "ep_name": "你拥有美好的人生",
        "url": "https://movie.douban.com/subject/37090323/",
        "date": "2026-12-01",
        "kind": "tv"
@@ -1935,7 +2047,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 1 集",
+       "ep_name": "潜艇优先",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -1949,7 +2061,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 2 集",
+       "ep_name": "顺着代码查",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -1963,7 +2075,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 3 集",
+       "ep_name": "外面的世界",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -1977,7 +2089,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 4 集",
+       "ep_name": "我们最具毁灭性的暴行",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -1991,7 +2103,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 5 集",
+       "ep_name": "圣灵",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -2005,7 +2117,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 6 集",
+       "ep_name": "记住这些话",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -2019,7 +2131,7 @@
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 7 集",
+       "ep_name": "重于国家",
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
@@ -2045,7 +2157,7 @@
      "date": "2026-12-02",
      "weekday": "周三",
      "weekday_en": "Wed",
-     "is_today": false,
+     "is_today": true,
      "items": [
       {
        "cn": "Andrew Tate: Toxic Empire",
@@ -2089,6 +2201,62 @@
        ],
        "ep_name": "第 7 集",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 12,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 12 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
        "date": "2026-12-02",
        "kind": "tv"
       },

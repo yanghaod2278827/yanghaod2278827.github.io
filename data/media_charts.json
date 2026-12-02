@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "platforms": [
   {
    "name": "Netflix",
@@ -810,17 +810,6 @@
    "name": "Peacock",
    "items": [
     {
-     "title": "Crystal Lake",
-     "cn": "水晶湖",
-     "douban": "",
-     "imdb": 7.6,
-     "year": 2026,
-     "date": "2026-10-15",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/crystal-lake",
-     "cn_url": "https://www.themoviedb.org/tv/213562?language=zh-CN"
-    },
-    {
      "title": "The Good Daughter",
      "cn": "好女儿",
      "douban": "",
@@ -830,6 +819,17 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/the-good-daughter",
      "cn_url": "https://www.themoviedb.org/tv/249565?language=zh-CN"
+    },
+    {
+     "title": "Crystal Lake",
+     "cn": "水晶湖",
+     "douban": "",
+     "imdb": 7.6,
+     "year": 2026,
+     "date": "2026-10-15",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/crystal-lake",
+     "cn_url": "https://www.themoviedb.org/tv/213562?language=zh-CN"
     },
     {
      "title": "Dig",
@@ -1754,17 +1754,6 @@
      "cn_url": "https://www.themoviedb.org/movie/1506401?language=zh-CN"
     },
     {
-     "title": "Fool Night",
-     "cn": "愚者之夜",
-     "douban": "",
-     "imdb": 8.1,
-     "year": 2026,
-     "date": "2026-11-26",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/fool-night",
-     "cn_url": "https://www.themoviedb.org/tv/326247?language=zh-CN"
-    },
-    {
      "title": "Always on Call",
      "cn": "急症最前线",
      "douban": "",
@@ -1774,6 +1763,17 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/legevakta",
      "cn_url": "https://www.themoviedb.org/tv/338930?language=zh-CN"
+    },
+    {
+     "title": "Fool Night",
+     "cn": "愚者之夜",
+     "douban": "",
+     "imdb": 8.1,
+     "year": 2026,
+     "date": "2026-11-26",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/fool-night",
+     "cn_url": "https://www.themoviedb.org/tv/326247?language=zh-CN"
     },
     {
      "title": "Nate Bargatze: Good for Nathan",
@@ -1795,7 +1795,7 @@
      "title": "Expediente Linares",
      "cn": "",
      "douban": "",
-     "imdb": null,
+     "imdb": 4.4,
      "year": 2026,
      "date": "2026-11-27",
      "kind": "剧",
@@ -1806,7 +1806,7 @@
      "title": "The Art of Deception",
      "cn": "",
      "douban": "",
-     "imdb": null,
+     "imdb": 6.2,
      "year": 2026,
      "date": "2026-11-27",
      "kind": "剧",
@@ -2043,15 +2043,15 @@
      "cn_url": "https://www.themoviedb.org/movie/1810889?language=zh-CN"
     },
     {
-     "title": "The Body in the Locker",
-     "cn": "储物柜中的尸体",
+     "title": "Dhai Chaal",
+     "cn": "",
      "douban": "",
-     "imdb": 4.3,
+     "imdb": null,
      "year": 2026,
-     "date": "2026-11-19",
-     "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/the-body-in-the-locker",
-     "cn_url": "https://www.themoviedb.org/movie/1584779?language=zh-CN"
+     "date": "2026-11-27",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
+     "cn_url": ""
     },
     {
      "title": "Vienna Game",
@@ -2065,6 +2065,17 @@
      "cn_url": "https://www.themoviedb.org/tv/288120?language=zh-CN"
     },
     {
+     "title": "Mr & Mrs Office",
+     "cn": "",
+     "douban": "",
+     "imdb": 7.8,
+     "year": 2026,
+     "date": "2026-11-18",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+     "cn_url": ""
+    },
+    {
      "title": "Expedition: Saving Our Seas",
      "cn": "远征：拯救海洋",
      "douban": "",
@@ -2074,17 +2085,6 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/expedition-saving-our-seas",
      "cn_url": "https://www.themoviedb.org/movie/1826442?language=zh-CN"
-    },
-    {
-     "title": "Get Huge: Looksmaxxing to Death",
-     "cn": "雄风之王离奇命案",
-     "douban": "",
-     "imdb": 5.8,
-     "year": 2026,
-     "date": "2026-11-10",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/get-huge-looksmaxxing-to-death",
-     "cn_url": "https://www.themoviedb.org/tv/340053?language=zh-CN"
     }
    ]
   },
@@ -2417,7 +2417,7 @@
      "title": "Avec Kim",
      "cn": "",
      "douban": "",
-     "imdb": 5.5,
+     "imdb": 5.4,
      "year": 2026,
      "date": "2026-09-05",
      "kind": "影",
@@ -2739,9 +2739,23 @@
    "key": "tv",
    "items": [
     {
+     "title": "大明王朝1566",
+     "rate": "9.8",
+     "url": "https://movie.douban.com/subject/2210001/",
+     "year": "",
+     "types": []
+    },
+    {
      "title": "绝望写手 第五季",
      "rate": "9.7",
      "url": "https://movie.douban.com/subject/37370438/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "信号",
+     "rate": "9.2",
+     "url": "https://movie.douban.com/subject/26310143/",
      "year": "",
      "types": []
     },
@@ -2756,13 +2770,6 @@
      "title": "后会友期",
      "rate": "8.7",
      "url": "https://movie.douban.com/subject/37100984/",
-     "year": "",
-     "types": []
-    },
-    {
-     "title": "现在不是出轨的问题",
-     "rate": "8.7",
-     "url": "https://movie.douban.com/subject/37501131/",
      "year": "",
      "types": []
     },
@@ -2800,13 +2807,6 @@
      "url": "https://movie.douban.com/subject/39029178/",
      "year": "",
      "types": []
-    },
-    {
-     "title": "翠鸟谋杀案",
-     "rate": "8.3",
-     "url": "https://movie.douban.com/subject/37218278/",
-     "year": "",
-     "types": []
     }
    ]
   },
@@ -2836,7 +2836,7 @@
     },
     {
      "title": "乱马1/2 第三季",
-     "rate": "8.8",
+     "rate": "8.9",
      "url": "https://movie.douban.com/subject/38396475/",
      "year": "",
      "types": []
