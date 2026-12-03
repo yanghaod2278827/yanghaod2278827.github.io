@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "sources": [
     "douban",
     "github",
@@ -71,7 +71,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "夏日红炎 Les Roches Rouges‎ (2026)",
@@ -93,7 +93,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：剪刀手爱德华",
