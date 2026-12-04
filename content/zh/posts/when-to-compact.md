@@ -100,3 +100,10 @@ Claude Code 官方的经验法则是：**开始一个新任务，就开一个新
 ## 判据
 
 200K 开始收尾，300K 主动压，500K 只作兜底。但真正该问的不是"用了几成"，而是"**当前这件事做完了没有**"。
+
+## 参考文献
+
+- [1] CLAUDE CODE. Using Claude Code: session management and 1M context[EB/OL]. [2026-12-04]. [https://claude.com/blog/using-claude-code-session-management-and-1m-context](https://claude.com/blog/using-claude-code-session-management-and-1m-context).
+- [2] ANTHROPIC. Claude Code best practices[EB/OL]. [2026-12-04]. [https://code.claude.com/docs/en/best-practices](https://code.claude.com/docs/en/best-practices).
+- [3] LIU N F, LIN K, HEWITT J, et al. Lost in the middle: how language models use long contexts[J/OL]. Transactions of the Association for Computational Linguistics, 2024, 12: 157-173. [https://arxiv.org/abs/2307.03172](https://arxiv.org/abs/2307.03172).
+- [4] HONG K, TROYNIKOV A, HUBER J. Context rot: how increasing input tokens impacts LLM performance[R/OL]. Chroma, 2025. [https://research.trychroma.com/context-rot](https://research.trychroma.com/context-rot).

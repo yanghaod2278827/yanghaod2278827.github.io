@@ -97,3 +97,10 @@ One more thing: cost is not a reason to compact. Cache hit rates stayed above 99
 ## Rule of thumb
 
 Wrap up at 200K, compact at 300K, use 500K only as a safety net. But the question worth asking is not "what percentage am I at" — it is "**is this piece of work finished?**"
+
+## References
+
+- Claude Code team. (2026). *Using Claude Code: session management and 1M context*. [https://claude.com/blog/using-claude-code-session-management-and-1m-context](https://claude.com/blog/using-claude-code-session-management-and-1m-context)
+- Anthropic. (2026). *Claude Code best practices*. [https://code.claude.com/docs/en/best-practices](https://code.claude.com/docs/en/best-practices)
+- Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). *Lost in the middle: How language models use long contexts*. Transactions of the Association for Computational Linguistics, 12, 157–173. [https://arxiv.org/abs/2307.03172](https://arxiv.org/abs/2307.03172)
+- Hong, K., Troynikov, A., & Huber, J. (2025). *Context rot: How increasing input tokens impacts LLM performance*. Chroma. [https://research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
