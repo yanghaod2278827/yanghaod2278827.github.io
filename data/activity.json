@@ -16,7 +16,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "claude-worklog-dida",
@@ -63,11 +63,33 @@
       "count": 1
     },
     {
+      "title": "接近终点",
+      "film": "",
+      "text": "2026 风格万相：有点意思，很特别的电影，将音乐和剧情融合的很自然，以公路片的形式讲述了一个反战的故事，表现形式很特别。人类在自然环境和战争面前，是多么渺小和脆弱，但同时也很坚韧。最后沙漠雷区里的音响和炸翻的两辆汽车，形成了一个独特的人为奇观，像是人类和战争以及自然共同创作的行为艺术。观看过程中，我会想，导演是不是就是为了放这些 OST 才创作的剧本，醋包饺的可能性很大。剧本很有巧思，表现形式很炸裂。",
+      "link": "https://movie.douban.com/subject/35409362/",
+      "date": "2026-11-26",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
       "title": "夏日红炎 Les Roches Rouges‎ (2026)",
       "film": "夏日红炎 Les Roches Rouges‎ (2026)",
       "text": "2026 金鸡：纯纯儿童片，从头到尾几乎没有成年人戏份，几个儿童演绎了一出成人世界才会有的情感纠葛戏码，...",
       "link": "https://www.douban.com/people/122411510/status/10109549380/?_spm_id=MTIyNDExNTEw",
       "date": "2026-11-23 20:30",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "夏日红炎",
+      "film": "",
+      "text": "2026 金鸡：纯纯儿童片，从头到尾几乎没有成年人戏份，几个儿童演绎了一出成人世界才会有的情感纠葛戏码，很好奇导演是怎么把这些儿童调教的演技这么好的。风景很美，风光为这电影增色不少。",
+      "link": "https://movie.douban.com/subject/36778280/",
+      "date": "2026-11-23",
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
@@ -82,7 +104,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：老无所依",
@@ -93,7 +115,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：盗梦空间",
@@ -104,7 +126,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：笑傲江湖",
@@ -115,7 +137,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：血迷宫",
@@ -126,7 +148,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：碧海蓝天",
@@ -137,7 +159,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：钢的琴",
@@ -148,7 +170,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "重新评价：记忆碎片",
@@ -159,7 +181,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "牺牲 Offret‎ (1986)",
@@ -420,28 +442,6 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1wy421v7EN",
       "date": "2024-03-09 14:44",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
-      "count": 1
-    },
-    {
-      "title": "【延时摄影】黄昏转黑夜，日落与车流",
-      "film": "",
-      "text": "",
-      "link": "https://www.bilibili.com/video/BV1dN4y147CA",
-      "date": "2023-12-22 22:42",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
-      "count": 1
-    },
-    {
-      "title": "【延时摄影】华大窗外日落时分",
-      "film": "",
-      "text": "华侨大学窗外日落时分全景延时摄影",
-      "link": "https://www.bilibili.com/video/BV1AN4y187v7",
-      "date": "2023-12-18 22:32",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
