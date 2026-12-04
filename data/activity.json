@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "sources": [
     "douban",
     "github",
@@ -156,17 +156,6 @@
       "text": "20260613 厦门海上世界重温，更新了短评，现评 4 星",
       "link": "https://movie.douban.com/subject/1304447/",
       "date": "2026-11-21 10:02",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "两京十五日",
-      "film": "",
-      "text": "",
-      "link": "https://movie.douban.com/subject/35235320/",
-      "date": "2026-11-20",
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
@@ -442,6 +431,17 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1dN4y147CA",
       "date": "2023-12-22 22:42",
+      "image": "",
+      "source": "bilibili",
+      "source_label": "B站",
+      "count": 1
+    },
+    {
+      "title": "【延时摄影】华大窗外日落时分",
+      "film": "",
+      "text": "华侨大学窗外日落时分全景延时摄影",
+      "link": "https://www.bilibili.com/video/BV1AN4y187v7",
+      "date": "2023-12-18 22:32",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
