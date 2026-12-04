@@ -59,6 +59,8 @@ python3 scripts/make_covers.py     # 生成文章/项目封面 PNG → static/im
 
 **封面**：文章用 `cover.image`，项目读 `data/projects.json`。文章封面是 1200×1200 方图，需设 `cover.hidden: true`（方形设计图当 PaperMod 横幅会撑满整屏），隐藏后仍会用于 `og:image`；项目卡是 16:9，封面也按 16:9 生成。
 
+**文章格式**：博客统一采用「轻量学术论文体」——摘要 + 关键词、`## 1 引言` 起顺序编号、表格加 `表 n` 题注、参考文献用 APA 7 并在正文标注作者-年份（中文 `（作者, 年份）`，英文 `(Author, Year)`）。技术笔记不强制。
+
 ## 结构
 
 ```

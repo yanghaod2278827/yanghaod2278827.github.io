@@ -2,6 +2,7 @@
 title: Turning a day's work into completed tasks, automatically
 slug: claude-worklog-dida
 date: 2026-11-13
+lastmod: 2026-12-04
 tags: ["Claude Code", "Tools", "Automation"]
 categories: ["Tools"]
 cover:
@@ -36,7 +37,7 @@ Cross the two, and a task gets a plausible start and end time. File evidence is 
 
 The pipeline runs hourly: scheduler → extract transcripts + scan files → one `claude -p` call → write back to Dida365's "completed" list (Dida365, 2026) → sync into that day's Obsidian diary block.
 
-There's exactly one design rule: **the orchestrator does no judging; all of it is delegated to that single model call, with the rules living in `worklog_prompt.zh.md`.** How to categorise, how to set times, which items are the same task — all of that is the prompt's business. Change the behaviour by editing the prompt, not the code. I only understood this on the second version; the first one baked a pile of heuristics into Python, and every adjustment felt like surgery.
+There's exactly one design rule: **the orchestrator does no judging; all of it is delegated to that single model call, with the rules living in the prompt file (`worklog_prompt.zh.md` / `worklog_prompt.en.md` in the public repo).** How to categorise, how to set times, which items are the same task — all of that is the prompt's business. Change the behaviour by editing the prompt, not the code. I only understood this on the second version; the first one baked a pile of heuristics into Python, and every adjustment felt like surgery.
 
 Reverse sync exists too: if I hand-write "checked yesterday's experimental data this morning" in the diary, the script fills that in as a completed task, instead of letting two records disagree with each other.
 
