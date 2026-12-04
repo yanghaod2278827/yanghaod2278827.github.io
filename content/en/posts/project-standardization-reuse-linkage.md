@@ -2,6 +2,7 @@
 title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
+lastmod: 2026-12-04
 tags: ["Knowledge Management", "Automation", "Claude Code"]
 categories: ["Tools"]
 cover:
@@ -12,7 +13,15 @@ cover:
 summary: How 53 projects avoid becoming 53 islands — standardization makes a project inheritable, reuse stops the same work being written twice, and linkage connects projects through file contracts instead of memory; plus when /init-style tools help and when they do not.
 ---
 
-## Why not a project management app
+> **Abstract**: Project management apps separate data from execution: tasks in one app, files on disk, scripts elsewhere. This article describes putting files, rules, memory and execution into one plain-folder tree, built on three ideas. Standardization makes a project inheritable through a five-part skeleton anchored by a self-check command. Reuse follows three tiers — copy, shared library, standalone tool — promoted only when a second consumer appears and the interface has stabilized. Linkage allows just three coupling strengths (file contracts, path conventions, in-project strong coupling), each with a documented data format and failure policy. It also covers when /init-style tools and scaffolds help, and five ways the setup breaks.
+>
+> **Keywords**: project management; standardization; reuse; linkage; Claude Code
+
+## 1 Introduction
+
+Once there are enough projects, the expensive part is rarely writing code — it is remembering where each one stopped and what comes next. This article records how I put files, rules, memory and execution into the same tree, and what standardization, reuse and linkage look like after that.
+
+## 2 Why not a project management app
 
 I have tried kanban boards, note apps and task managers. They all fail the same way: **the data and the execution live apart**. Tasks in one app, files on disk, scripts somewhere else; making a program do the work means reconciling all three first.
 
@@ -22,7 +31,7 @@ Numbers as of 2026-11-30 (each with its counting command): 53 project folders (`
 
 Once you pass a few dozen projects, the hard part is not remembering which folder holds what. It is three other things: **can someone else take it over**, **will the same work be written twice**, and **what actually connects two projects**. That is standardization, reuse and linkage.
 
-## Five layers
+## 3 Five layers
 
 1. **Index**: `~/CLAUDE.md` — global rules, entry points, precedence; loaded every session.
 2. **Project rules**: `~/Projects/<project>/CLAUDE.md` — conventions, data sources, chains; read right after `cd`.
@@ -32,7 +41,7 @@ Once you pass a few dozen projects, the hard part is not remembering which folde
 
 The layers are both a reading order and a precedence order: project rules beat the global index, which beats memory. Memory records what was true when written; verify before repeating.
 
-## Standardization: make a project inheritable
+## 4 Standardization: make a project inheritable
 
 Standardization is not about looking tidy. It is about **cold-start cost**: anyone — including me in a different session — should be able to answer four questions in ten minutes: what is this, where is the data, how do I run it, how do I know it worked.
 
@@ -48,7 +57,7 @@ Part five is the one people skip, and it matters most: **standardization has to 
 
 The other half is **naming**. Projects sit flat under one directory with start-menu entries; paper sub-projects are numbered `id-object-topic`, so sorting equals priority; every move writes a manifest (source, destination, size, MD5); deletes go to the recycle bin. Names and layout stay stable so scripts can depend on them.
 
-## Reuse: three tiers, do not skip a level
+## 5 Reuse: three tiers, do not skip a level
 
 Writing the same work twice is the most expensive waste. Abstracting it too early is the second most expensive. Reuse has three tiers:
 
@@ -62,17 +71,17 @@ Reuse is not only code: **experience** (cross-session memory), **skeletons** (th
 
 One hard boundary: **stable one-off scripts must not be migrated.** My reference-library workspace only inspects; it does not absorb the organizing scripts, because moving them would split one behaviour into two drifting copies. Reuse needs a single source of truth, not a tidy-looking folder.
 
-## Linkage: contracts, not memory
+## 6 Linkage: contracts, not memory
 
 Between projects I allow exactly three coupling strengths:
 
 - **Weak (default)**: file-output contracts. Upstream writes JSON/TSV, downstream reads per schema, and on failure keeps the old data and exits non-zero. The site pipeline works this way: fetchers produce `data/*.json`, CI consumes them, and a failed fetch never empties the site.
-- **Medium**: path and entry conventions. Five paper sub-projects are exposed through directory junctions — no data moves, one entry point appears; the automation index is generated from `Get-ScheduledTask` ground truth rather than hand-written status.
+- **Medium**: path and entry conventions. Five paper sub-projects are exposed through directory junctions — no data moves, one entry point appears; the automation index is generated from `Get-ScheduledTask` ground truth rather than hand-written status (Microsoft, 2026).
 - **Strong (within a project only)**: direct imports and shared memory. Cross-project script calls are forbidden; one side changes an interface and the other fails silently.
 
 Every linkage point must document **the data format** and **the failure policy**. An incident I just fixed is the counterexample: a page on my site had been frozen for five days while everything *looked* alive. A home-directory cleanup had recycled the Douban cookie, and Windows' reserved port range had swallowed the RSSHub port. Both linkage points — a credential file and a port convention — were broken, and nothing raised an error: one log showed `rc=1` with an empty message, the other showed "all sources failed, carrying over old data".
 
-## Memory and automation
+## 7 Memory and automation
 
 Cross-session memory is 200 Markdown files, one fact each, tagged `user`, `feedback`, `project` or `reference`. For `feedback` and `project`, two lines are mandatory: **Why** and **How to apply**. A conclusion without a reason gets ignored next time as an unfounded preference.
 
@@ -82,9 +91,9 @@ The 15 scheduled tasks cover three rhythms: every few hours (session and file ac
 
 Three rules: the index is generated from ground truth; runs are idempotent; health is the **last-success timestamp**, not a page that looks alive.
 
-## When to /init
+## 8 When to /init
 
-`/init`-style tools (project-rule initialization, scaffolds, templates) exist to freeze a structure you have already thought through. Their value depends on thinking first.
+`/init`-style tools (project-rule initialization, scaffolds, templates) exist to freeze a structure you have already thought through. Their value depends on thinking first (Anthropic, 2026).
 
 **Project before global.** Almost all new knowledge in a session belongs to a specific project — data sources, script chains, platform pitfalls. It belongs in that project's `CLAUDE.md`, which is loaded precisely when you `cd` in. The global file is injected into every session; stuffing project details there taxes every conversation. So the order is: update the project rules, then ask whether the knowledge is reusable across projects, and only then promote it — otherwise leave at most a pointer.
 
@@ -109,7 +118,7 @@ Three rules: the index is generated from ground truth; runs are idempotent; heal
 
 Anti-patterns are just as clear: init before there is anything to standardize; project details in the global rules; memory used as a diary; abstraction justified by "maybe we will reuse it later".
 
-## Where it breaks
+## 9 Where it breaks
 
 1. **Silent failure is the expensive kind.** Investigate the errors with no error message and the green indicators first. "Carrying over old data" means every source failed.
 2. **Credentials are live files.** Allowlists must include cookies, keys and env files; they look like clutter and take the whole pipeline down.
@@ -117,7 +126,7 @@ Anti-patterns are just as clear: init before there is anything to standardize; p
 4. **Negative claims need full scans.** Scroll to the end and see "no more" yourself.
 5. **Hard-coded paths die on relocation.** Moving a project directory means changing at least five classes of references: settings, scheduled tasks, script constants, shortcuts, and docs.
 
-## Closing
+## 10 Closing
 
 Standardization makes a project inheritable; reuse makes the same work happen once; linkage connects projects through contracts rather than memory. `/init` and scaffolds only pay off after the structure is already clear in your head.
 
@@ -126,5 +135,5 @@ The point is making the **next cold start cheap**. Project management is not abo
 ## References
 
 - Anthropic. (2026). *Claude Code documentation*. https://code.claude.com/docs/en/overview
-- Microsoft. (2026). *Task Scheduler*. https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page
 - Dida365. (2026). *Dida365 Open API*. https://developer.dida365.com/
+- Microsoft. (2026). *Task Scheduler*. https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page

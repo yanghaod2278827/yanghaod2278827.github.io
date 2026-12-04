@@ -2,6 +2,7 @@
 title: Should you compact at half the window? I measured 90 days of my own usage
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
+lastmod: 2026-12-04
 tags: ["Claude Code", "Context Window", "Measurements"]
 categories: ["Tools"]
 cover:
@@ -12,11 +13,19 @@ cover:
 summary: 798 sessions, 44,402 turns, 90 days. Latency doubles at 200K — and 16 of my 17 compactions happened above 545K.
 ---
 
+> **Abstract**: This article tests the feeling that a long session should be compacted at half the window, using 90 days of transcripts: 798 sessions and 44,402 turns. Latency does not jump at one point; it climbs continuously, with the median doubling at 200K. Turns above 300K are 41% of the total but consume 65% of all waiting time. Within the same session, the median above 300K is 2.45× the median below 150K. Compaction itself works — all 17 events were immediately faster — but mine happened far too late, 16 of them above 545K. I therefore compact manually at 300K, with 500K as an automatic safety net, and argue the real trigger is whether the work is finished, not a percentage.
+>
+> **Keywords**: context window; compaction; latency; Claude Code; measurement
+
+## 1 Introduction
+
 I had a feeling that long sessions get slower, and that the answers get worse near the end. I assumed it was in my head.
 
 Then I parsed 90 days of transcripts: **798 sessions, 44,402 turns**, each with its real context size and round-trip time. The data was worse than the feeling.
 
-## Latency climbs continuously
+## 2 Latency climbs continuously
+
+**Table 1　Turns, latency and throughput by context range**
 
 | Context | Turns | Median | P90 | Throughput |
 |:--|---:|---:|---:|---:|
@@ -34,7 +43,7 @@ The median **doubles at 200K**. By 500–700K the P90 is 46 seconds and throughp
 
 It is even more concentrated than that: the 10 slowest sessions account for **54.5%** of all waiting. The problem is not "a bit slow on average"; it is a handful of monster sessions.
 
-## Only within-session comparisons count
+## 3 Only within-session comparisons count
 
 Cross-day comparisons are contaminated by server load. So I restricted the comparison to sessions that had at least 10 turns below 150K **and** 10 turns above 300K: 46 sessions qualified.
 
@@ -42,13 +51,15 @@ Within the same session, the median latency above 300K was **2.45×** the median
 
 Same task, same day, same model. The only variable was how much was piled into the window.
 
-## I was compacting far too late
+## 4 I was compacting far too late
 
 In 90 days I compacted 17 times. **16 of them happened above 545K — 13 of those above 860K.** After compaction, what was left? 12–20K.
 
 So each compaction threw away 98% of the content. **Keeping a long session "to preserve detail" is an illusion — the detail was already gone, just later, and I paid several extra hours of waiting for the privilege.**
 
 Does compaction actually help? I compared the 25 turns before and after each event:
+
+**Table 2　Latency and context before and after compaction (25 turns each)**
 
 | Before | After | Context |
 |---:|---:|:--|
@@ -60,17 +71,19 @@ Does compaction actually help? I compared the 25 turns before and after each eve
 
 All 17 were immediately faster. No exceptions. Compaction works; my timing was wrong.
 
-## What about errors?
+## 5 What about errors?
 
 I expected long contexts to make tool calls fail more often. The data says no: the tool error rate fell from 3.0% to 2.5%, and all 86 API errors happened below 150K — session-start overload and network issues, not context length.
 
-But another signal rises. I counted correction phrases in my own messages ("no", "that's wrong", "try again"): the rate goes from **0.1% to 1.8%**. Only 27 events, so treat it as directional — but it matches the official description of context rot: attention spreads thin, and old, irrelevant content starts to distract from the current task.
+But another signal rises. I counted correction phrases in my own messages ("no", "that's wrong", "try again"): the rate goes from **0.1% to 1.8%**. Only 27 events, so treat it as directional — but it matches the official description of context rot: attention spreads thin, and old, irrelevant content starts to distract from the current task (Claude Code team, 2026; Hong et al., 2025).
 
-There is a subtler cost too: **compaction happens when the model is at its least capable.** The Claude Code team puts it plainly: *"due to context rot, the model is at its least intelligent point when compacting."*
+There is a subtler cost too: **compaction happens when the model is at its least capable.** The Claude Code team puts it plainly: *"due to context rot, the model is at its least intelligent point when compacting."* (Claude Code team, 2026)
 
-## So where should the line be?
+## 6 So where should the line be?
 
 I now use two thresholds:
+
+**Table 3　Two compaction thresholds and their actions**
 
 | Context | Action |
 |:--|:--|
@@ -84,9 +97,9 @@ Concretely: I lowered the auto-compact window from 900000 to 500000 (the thresho
 
 The estimated saving is about 10% of waiting time at a 500K cap, and about 30% at 300K. But the number is not the important part.
 
-## The real trigger is not a percentage
+## 7 The real trigger is not a percentage
 
-The Claude Code team's rule of thumb: **start a new task, start a new session.**
+The Claude Code team's rule of thumb: **start a new task, start a new session** (Claude Code team, 2026).
 
 The reason is simple. Compaction is lossy; `/clear` is not. Compaction lets the model decide what mattered. A new session lets you decide what to carry forward. I have 47 sessions spanning more than 24 hours, the longest 194 hours — for multi-day projects the answer is not to keep compacting, but to write the state into a file and start fresh from that file.
 
@@ -94,13 +107,13 @@ Files are lossless. Summaries are not.
 
 One more thing: cost is not a reason to compact. Cache hit rates stayed above 99% all the way through; a turn at 100–150K cost ¥0.007 and one above 700K cost ¥0.019. A factor of 2.7. **What long contexts cost you is time, not money.**
 
-## Rule of thumb
+## 8 Rule of thumb
 
 Wrap up at 200K, compact at 300K, use 500K only as a safety net. But the question worth asking is not "what percentage am I at" — it is "**is this piece of work finished?**"
 
 ## References
 
-- Claude Code team. (2026). *Using Claude Code: session management and 1M context*. [https://claude.com/blog/using-claude-code-session-management-and-1m-context](https://claude.com/blog/using-claude-code-session-management-and-1m-context)
-- Anthropic. (2026). *Claude Code best practices*. [https://code.claude.com/docs/en/best-practices](https://code.claude.com/docs/en/best-practices)
-- Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). *Lost in the middle: How language models use long contexts*. Transactions of the Association for Computational Linguistics, 12, 157–173. [https://arxiv.org/abs/2307.03172](https://arxiv.org/abs/2307.03172)
-- Hong, K., Troynikov, A., & Huber, J. (2025). *Context rot: How increasing input tokens impacts LLM performance*. Chroma. [https://research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
+- Anthropic. (2026). *Claude Code best practices*. https://code.claude.com/docs/en/best-practices
+- Claude Code team. (2026). *Using Claude Code: Session management and 1M context*. https://claude.com/blog/using-claude-code-session-management-and-1m-context
+- Hong, K., Troynikov, A., & Huber, J. (2025). *Context rot: How increasing input tokens impacts LLM performance*. Chroma. https://research.trychroma.com/context-rot
+- Liu, N. F., Lin, K., Hewitt, J., et al. (2024). *Lost in the middle: How language models use long contexts*. Transactions of the Association for Computational Linguistics, 12, 157–173. https://arxiv.org/abs/2307.03172

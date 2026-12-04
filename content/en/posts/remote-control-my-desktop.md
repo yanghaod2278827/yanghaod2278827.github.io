@@ -2,6 +2,7 @@
 title: Remote-controlling my own desktop from a phone
 slug: remote-control-my-desktop
 date: 2026-11-20
+lastmod: 2026-12-04
 tags: ["Remote access", "Tailscale", "Tools"]
 categories: ["Tools"]
 cover:
@@ -12,30 +13,38 @@ cover:
 summary: ToDesk as the main channel, Tailscale plus SSH as the backup — the hard part is not installing software, it is keeping a closed laptop reachable.
 ---
 
+> **Abstract**: Checking on a desktop from a phone looks like a software problem, but keeping it reachable is not. This article describes a two-channel setup: ToDesk supplies a privacy screen and a virtual display for full desktop work, while Tailscale plus SSH provides a lightweight backup that still runs commands when the main channel drops. Most of the effort goes into staying connectable — power policies for lid close, sleep and updates, and a watchdog that holds the wake lock only while CPU or I/O deltas show real activity. Closing the lid also puts the Wi-Fi antenna behind the chassis, a physical limit no software fixes. The conclusion is that remote access is an operations problem, not a software one.
+>
+> **Keywords**: remote access; Tailscale; SSH; power policy; wake lock
+
+## 1 Introduction
+
 The need is small: from the street, check whatever is running on the desktop and fire off a few commands. The conclusion after some trial and error is **two channels** — one for comfortable full-desktop use, one for getting in when the first one dies.
 
-## Main channel: ToDesk
+## 2 Main channel: ToDesk
 
 The subscription buys two features that matter here: a **privacy screen** (the physical monitor stays black while you are connected) and a **virtual display** (you still get a usable desktop with the lid closed). For "machine at home, person elsewhere", those are close to essential.
 
 The weakness is dependence on the vendor's relay: a bad network means a dropped session.
 
-## Backup: Tailscale + SSH
+## 3 Backup: Tailscale + SSH
 
-Tailscale puts the phone and the desktop on the same virtual network with stable IPs (`100.x.x.x`). Once the desktop runs an SSH server, any SSH client on the phone — Termius, for instance — can log in and run commands.
+Tailscale puts the phone and the desktop on the same virtual network with stable IPs (`100.x.x.x`). Once the desktop runs an SSH server, any SSH client on the phone — Termius, for instance — can log in and run commands (Tailscale, 2026).
 
 That path uses no third-party desktop protocol at all, needs almost no bandwidth, and the tunnel stays up in the background. The trade-off is no desktop, just a shell — which is all you need to check whether a job finished or restart a script.
 
-Installing OpenSSH Server on Windows has its own traps:
+Installing OpenSSH Server on Windows has its own traps (Microsoft, 2026a):
 
 1. It is an optional Windows feature and has to be installed first
 2. The service does **not** start automatically — `Set-Service sshd -StartupType Automatic` and then `Start-Service sshd`
 3. Port 22 has to be allowed through the firewall (the feature usually adds the rule; group policy can remove it)
 4. By default only **key-based logins for the administrators group** are accepted; password auth is commented out in `sshd_config` and has to be enabled deliberately
 
-## The actually hard part: keeping it awake
+## 4 The actually hard part: keeping it awake
 
-Installing the software is the easy bit. A laptop sleeps when you close the lid, and a sleeping machine answers nothing. What has to change is the whole power policy:
+Installing the software is the easy bit. A laptop sleeps when you close the lid, and a sleeping machine answers nothing. What has to change is the whole power policy (Microsoft, 2026b):
+
+**Table 1　Power and sleep settings that keep a closed laptop reachable**
 
 | Setting | Value | Why |
 |:--|:--|:--|
@@ -48,7 +57,7 @@ There is also the opposite requirement: **do not let the machine sleep while wor
 
 The easy mistake here is treating *process existence* as *activity*. A machine with editors and terminals open has seven or eight resident processes; counting them means the wake lock is never released. Measure **deltas** instead: more than 0.45 s of CPU time, or more than 5 MB of I/O, in a 15-second window. CPU alone misses I/O-bound work like downloads, which then gets killed mid-transfer.
 
-## The physical problem
+## 5 The physical problem
 
 Closing the lid puts the Wi-Fi antenna behind the chassis. Signal drops from full to two or three bars, and packet loss and latency to the router go up. No software fixes that — you either relocate the laptop or accept that the remote session gets choppy when the lid is shut.
 
@@ -60,6 +69,6 @@ Almost all of the complexity here is about *staying reachable*; installing the t
 
 ## References
 
+- Microsoft. (2026a). *OpenSSH for Windows overview*. https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview
+- Microsoft. (2026b). *Powercfg command-line options*. https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options
 - Tailscale. (2026). *Install Tailscale on Windows*. https://tailscale.com/docs/install/windows
-- Microsoft. (2026). *OpenSSH for Windows overview*. https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview
-- Microsoft. (2026). *Powercfg command-line options*. https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options

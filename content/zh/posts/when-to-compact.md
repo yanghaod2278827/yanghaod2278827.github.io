@@ -2,6 +2,7 @@
 title: 上下文用到一半就该压缩吗？我拿 90 天数据算了一遍
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
+lastmod: 2026-12-04
 tags: ["Claude Code", "上下文", "实测"]
 categories: ["工具"]
 cover:
@@ -12,11 +13,19 @@ cover:
 summary: 798 个会话、44,402 轮交互、90 天——延迟在 200K 处翻倍，而我过去 17 次压缩有 16 次发生在 545K 以上。
 ---
 
+> **摘要**：本文用 90 天、798 个会话、44,402 轮交互的转录数据检验「上下文用到一半就该压缩」这一体感。结果表明延迟并非在某点突变，而是随上下文连续爬升，中位延迟在 200K 处翻倍；300K 以上的轮次只占 41%，却吃掉了 65% 的等待时间。限定同一会话内对比后，≥300K 的中位延迟是 <150K 的 2.45 倍。压缩本身有效，17 次压缩后全部立即变快，问题只在时机：过去 16 次都发生在 545K 以上。据此把主动压缩阈值定在 300K、自动兜底定在 500K，并指出真正的触发条件应是任务是否完成，而非百分比。
+>
+> **关键词**：上下文窗口；压缩；延迟；Claude Code；实测
+
+## 1 引言
+
 我有个越来越强的体感：同一个会话开着开着，回复就变慢了，而且越到后面越容易答偏。
 
 我一直当成错觉。直到这次把 90 天的转录记录全扫了一遍：**798 个会话、44,402 轮交互**，每轮都带着真实的上下文 token 数和往返耗时。数据比体感更难看。
 
-## 延迟是连续爬升的
+## 2 延迟是连续爬升的
+
+**表 1　不同上下文区间的轮次、延迟与生成速度**
 
 | 上下文 | 轮次 | 中位延迟 | P90 | 生成速度 |
 |:--|---:|---:|---:|---:|
@@ -34,7 +43,7 @@ summary: 798 个会话、44,402 轮交互、90 天——延迟在 200K 处翻倍
 
 更集中地说：798 个会话里，等待最久的 10 个占了全部等待的 **54.5%**。问题不是"平均有点慢"，是少数几个巨型会话把时间全吃掉了。
 
-## 只有同一会话内对比才算数
+## 3 只有同一会话内对比才算数
 
 跨天比较会被服务端负载干扰。所以我只挑同时有"短上下文 ≥10 轮"和"长上下文 ≥10 轮"的会话，共 46 个。
 
@@ -42,13 +51,15 @@ summary: 798 个会话、44,402 轮交互、90 天——延迟在 200K 处翻倍
 
 任务没变、日期没变、模型没变，唯一的变量是窗口里堆了多少东西。
 
-## 我一直压得太晚
+## 4 我一直压得太晚
 
 过去 90 天我只压缩了 17 次，其中 **16 次发生在 545K 以上，13 次在 860K 以上**。压完剩多少？12–20K。
 
 也就是说，每次压缩都丢掉 98% 的内容。**"保留长会话是为了保住细节"是个错觉——细节早就丢了，只是丢得晚一点，还多付了几个小时的等待。**
 
 压缩本身有没有用？我对比了每次压缩前后各 25 轮：
+
+**表 2　压缩前后各 25 轮的延迟与上下文变化**
 
 | 压缩前 | 压缩后 | 上下文变化 |
 |---:|---:|:--|
@@ -60,17 +71,19 @@ summary: 798 个会话、44,402 轮交互、90 天——延迟在 200K 处翻倍
 
 17 次全部立即变快，没有例外。压缩是完全有效的，问题只在时机。
 
-## 那错误率呢
+## 5 那错误率呢
 
 我原本以为长上下文会让工具调用更容易出错。数据不支持：工具错误率从 3.0% 降到 2.5%，API 错误 86 条全部发生在 150K 以下——都是会话开头的过载或网络问题。
 
-但另一个信号在升：我在用户消息里统计"不对 / 搞错 / 重新做"这类纠错词，比例从 **0.1% 升到 1.8%**。样本只有 27 条，只能当方向性证据，但和官方对 context rot 的描述对得上：注意力被摊薄，旧的、无关的内容开始干扰当前任务。
+但另一个信号在升：我在用户消息里统计"不对 / 搞错 / 重新做"这类纠错词，比例从 **0.1% 升到 1.8%**。样本只有 27 条，只能当方向性证据，但和官方对 context rot 的描述对得上：注意力被摊薄，旧的、无关的内容开始干扰当前任务（Claude Code team, 2026; Hong 等, 2025）。
 
-还有一个更隐蔽的代价——**压缩发生在模型最不聪明的时刻**。Claude Code 团队的原文是：*"due to context rot, the model is at its least intelligent point when compacting."*
+还有一个更隐蔽的代价——**压缩发生在模型最不聪明的时刻**。Claude Code 团队的原文是：*"due to context rot, the model is at its least intelligent point when compacting."*（Claude Code team, 2026）
 
-## 所以压到多少
+## 6 所以压到多少
 
 我给自己的规则改成两档：
+
+**表 3　两档压缩阈值与对应动作**
 
 | 上下文 | 动作 |
 |:--|:--|
@@ -87,9 +100,9 @@ summary: 798 个会话、44,402 轮交互、90 天——延迟在 200K 处翻倍
 
 数据上，压到 500K 能省约 10% 的等待，压到 300K 能省约 30%。但数字不是最重要的部分。
 
-## 真正的触发条件不是百分比
+## 7 真正的触发条件不是百分比
 
-Claude Code 官方的经验法则是：**开始一个新任务，就开一个新会话**。
+Claude Code 官方的经验法则是：**开始一个新任务，就开一个新会话**（Claude Code team, 2026）。
 
 原因很简单：压缩是有损的，`/clear` 不是。压缩让模型替你决定什么重要；开新会话是你自己决定带什么走。我的 47 个会话跨度超过 24 小时，最长的 194 小时——这类多天项目，正确做法不是靠压缩续命，而是把进度写进文件，开新会话先读文件。
 
@@ -97,13 +110,13 @@ Claude Code 官方的经验法则是：**开始一个新任务，就开一个新
 
 顺带一提，成本不是压缩的理由。缓存命中率全程 99% 以上，100–150K 每轮 ¥0.007，700K 以上 ¥0.019，只差 2.7 倍。**你为长上下文付的主要是时间，不是钱。**
 
-## 判据
+## 8 判据
 
 200K 开始收尾，300K 主动压，500K 只作兜底。但真正该问的不是"用了几成"，而是"**当前这件事做完了没有**"。
 
 ## 参考文献
 
-- [1] CLAUDE CODE. Using Claude Code: session management and 1M context[EB/OL]. [2026-12-04]. [https://claude.com/blog/using-claude-code-session-management-and-1m-context](https://claude.com/blog/using-claude-code-session-management-and-1m-context).
-- [2] ANTHROPIC. Claude Code best practices[EB/OL]. [2026-12-04]. [https://code.claude.com/docs/en/best-practices](https://code.claude.com/docs/en/best-practices).
-- [3] LIU N F, LIN K, HEWITT J, et al. Lost in the middle: how language models use long contexts[J/OL]. Transactions of the Association for Computational Linguistics, 2024, 12: 157-173. [https://arxiv.org/abs/2307.03172](https://arxiv.org/abs/2307.03172).
-- [4] HONG K, TROYNIKOV A, HUBER J. Context rot: how increasing input tokens impacts LLM performance[R/OL]. Chroma, 2025. [https://research.trychroma.com/context-rot](https://research.trychroma.com/context-rot).
+- Anthropic. (2026). *Claude Code best practices*. https://code.claude.com/docs/en/best-practices
+- Claude Code team. (2026). *Using Claude Code: Session management and 1M context*. https://claude.com/blog/using-claude-code-session-management-and-1m-context
+- Hong, K., Troynikov, A., & Huber, J. (2025). *Context rot: How increasing input tokens impacts LLM performance*. Chroma. https://research.trychroma.com/context-rot
+- Liu, N. F., Lin, K., Hewitt, J., et al. (2024). *Lost in the middle: How language models use long contexts*. Transactions of the Association for Computational Linguistics, 12, 157–173. https://arxiv.org/abs/2307.03172
