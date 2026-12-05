@@ -8,6 +8,17 @@
   ],
   "items": [
     {
+      "title": "ewokos",
+      "film": "",
+      "text": "",
+      "link": "https://github.com/MisaZhu/ewokos",
+      "date": "2026-12-05 14:13",
+      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
+      "source": "github",
+      "source_label": "GitHub",
+      "count": 1
+    },
+    {
       "title": "claude-worklog-dida",
       "film": "",
       "text": "",
@@ -431,17 +442,6 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1wy421v7EN",
       "date": "2024-03-09 14:44",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
-      "count": 1
-    },
-    {
-      "title": "【延时摄影】黄昏转黑夜，日落与车流",
-      "film": "",
-      "text": "",
-      "link": "https://www.bilibili.com/video/BV1dN4y147CA",
-      "date": "2023-12-22 22:42",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
