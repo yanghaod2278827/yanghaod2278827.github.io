@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "sources": [
     "douban",
     "github",
@@ -46,17 +46,6 @@
       "text": "",
       "link": "https://github.com/yanghaod2278827/claude-worklog-dida/compare/848dfb4f4d...1d015458ab",
       "date": "2026-12-01 20:41",
-      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
-      "source": "github",
-      "source_label": "GitHub",
-      "count": 1
-    },
-    {
-      "title": "claude-worklog-dida",
-      "film": "",
-      "text": "",
-      "link": "https://github.com/yanghaod2278827/claude-worklog-dida/compare/26f5f59967...0000000000",
-      "date": "2026-11-30 16:07",
       "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
       "source": "github",
       "source_label": "GitHub",
@@ -442,6 +431,17 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1wy421v7EN",
       "date": "2024-03-09 14:44",
+      "image": "",
+      "source": "bilibili",
+      "source_label": "B站",
+      "count": 1
+    },
+    {
+      "title": "【延时摄影】黄昏转黑夜，日落与车流",
+      "film": "",
+      "text": "",
+      "link": "https://www.bilibili.com/video/BV1dN4y147CA",
+      "date": "2023-12-22 22:42",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
