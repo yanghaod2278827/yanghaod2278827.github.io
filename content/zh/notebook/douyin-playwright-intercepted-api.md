@@ -2,6 +2,7 @@
 title: 抖音抓取：让页面自己算签名，你只读它的响应
 slug: douyin-playwright-intercepted-api
 date: 2026-11-20
+lastmod: 2026-12-06
 tags: ["抖音", "Playwright", "抓取"]
 summary: 抖音接口带签名、RSSHub 路由又要 Chromium——换个思路：让页面自己发请求，我们只读响应。
 ---
@@ -53,5 +54,17 @@ cookie 过期后的症状是**静默返回 0 条**，不是报错——所以脚
 ## 顺带：屏蔽图片和字体
 
 `page.route` 把 `image` / `font` / `media` 全部 abort，既快又减少风控触发概率。作品数据在 XHR 里，跟这些资源无关。
+
+## 收藏列表：同一套思路的第二个接口
+
+同一招也能抓「我的收藏」，只是换三个参数：
+
+- 监听 `/aweme/v1/web/aweme/listcollection/`，不是 `/aweme/post/`
+- 标签页 URL 用 `showTab=favorite_collection`（不是 `collection`）；首屏不一定触发请求，先点一次「收藏」标签
+- 滚轮之前必须 `mouse.move(720, 500)`——光标停在 (0,0) 时 `mouse.wheel` 不落在滚动容器上，表现为「只有 38 条」，实际有 1,677 条
+
+cookie 那边还多一个坑：导出的 Netscape 文件里可能有 `name=douyin.com`、`value=None` 的坏行，`add_cookies` 会整批失败（`expected string, got object`），注入前先过滤掉。
+
+至于签名、登录态、屏蔽图片字体这三件事，和主页作品完全一样——**接口换了，借页面之手的思路没换**。
 
 这套思路适用于所有「页面自己会发一个带签名的接口」的站点：**别逆向签名，借页面的手**。

@@ -2,7 +2,7 @@
 title: 上下文用到一半就该压缩吗？我拿 90 天数据算了一遍
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-04
+lastmod: 2026-12-06
 tags: ["Claude Code", "上下文", "实测"]
 categories: ["工具"]
 cover:
@@ -113,6 +113,21 @@ Claude Code 官方的经验法则是：**开始一个新任务，就开一个新
 ## 8 判据
 
 200K 开始收尾，300K 主动压，500K 只作兜底。但真正该问的不是"用了几成"，而是"**当前这件事做完了没有**"。
+
+## 9 附：怎么读准当前上下文占用
+
+判断该不该压缩，前提是知道现在用了多少。别按轮数或转录文件大小估——转录文件是全量历史，压缩后体积不变，按它算会离谱。
+
+正确口径是读**最后一条 assistant 记录**的 `usage`：
+
+```python
+u = last_message["usage"]
+ctx = (u["input_tokens"]
+       + u["cache_creation_input_tokens"]
+       + u["cache_read_input_tokens"])
+```
+
+三个字段里 `cache_read_input_tokens` 通常是大头，漏掉它会把占用低估十几倍。状态栏的 `ctx xK/1M` 用的是同一口径；自己算时只取最后一条，不要累加历史。
 
 ## 参考文献
 

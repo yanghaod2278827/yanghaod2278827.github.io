@@ -2,6 +2,7 @@
 title: Scraping Douyin by letting the page sign its own requests
 slug: douyin-playwright-intercepted-api
 date: 2026-11-20
+lastmod: 2026-12-06
 tags: ["Douyin", "Playwright", "Scraping"]
 summary: Douyin signs its API and the RSSHub route needs Chromium; instead let the page issue the request and intercept the response.
 ---
@@ -50,5 +51,17 @@ Expiry is **silent**: you get zero items, not an exception. Make the script exit
 ## Also worth doing
 
 Abort `image` / `font` / `media` in `page.route`: faster, and fewer chances to trip bot detection. The data you want travels over XHR.
+
+## The favourites list: the same trick on a second endpoint
+
+The same approach grabs "my favourites"; only three things change:
+
+- Listen for `/aweme/v1/web/aweme/listcollection/`, not `/aweme/post/`
+- The tab URL uses `showTab=favorite_collection` (not `collection`); the first screen may not fire the request, so click the favourites tab once
+- Move the mouse before scrolling: `mouse.move(720, 500)` — with the cursor at (0, 0), `mouse.wheel` does not land on the scroll container and you see "only 38 items" instead of 1,677
+
+Cookies add one more trap: the exported Netscape file can contain malformed lines with `name=douyin.com` and `value=None`; `add_cookies` then fails for the whole batch (`expected string, got object`), so filter them out first.
+
+Signing, login state and aborting images/fonts are unchanged — **the endpoint differs, the borrowed-hands idea does not**.
 
 The pattern generalises to any site whose page issues a signed API call: **don't reverse the signature, borrow the page's hands.**

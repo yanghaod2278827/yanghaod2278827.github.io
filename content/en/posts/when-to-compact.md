@@ -2,7 +2,7 @@
 title: Should you compact at half the window? I measured 90 days of my own usage
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-04
+lastmod: 2026-12-06
 tags: ["Claude Code", "Context Window", "Measurements"]
 categories: ["Tools"]
 cover:
@@ -110,6 +110,21 @@ One more thing: cost is not a reason to compact. Cache hit rates stayed above 99
 ## 8 Rule of thumb
 
 Wrap up at 200K, compact at 300K, use 500K only as a safety net. But the question worth asking is not "what percentage am I at" — it is "**is this piece of work finished?**"
+
+## 9 Appendix: reading the current context size accurately
+
+To decide whether to compact, you first need to know how much is in the window. Do not estimate from turn count or transcript file size — the file is the full history and does not shrink after compaction.
+
+Read the `usage` of the **last assistant record**:
+
+```python
+u = last_message["usage"]
+ctx = (u["input_tokens"]
+       + u["cache_creation_input_tokens"]
+       + u["cache_read_input_tokens"])
+```
+
+`cache_read_input_tokens` is usually the bulk of it; leaving it out undercounts by an order of magnitude. The status line's `ctx xK/1M` uses the same definition. Take the last record only — never sum the history.
 
 ## References
 
