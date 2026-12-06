@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 09:16",
+ "updated": "2026-12-06 09:09",
  "weeks": [
   {
    "key": "prev",
@@ -43,30 +43,16 @@
        "kind": "tv"
       },
       {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
+       "cn": "我的有罪之人",
+       "title": "나의 유죄인간",
        "season": 1,
        "episode": 11,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "TVING"
        ],
-       "ep_name": "黄家攀亲 宝珠心生醋意",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-11-23",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 12,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠怒怼黄家刁难",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "ep_name": "难以割舍",
+       "url": "https://www.themoviedb.org/tv/303745?language=zh-CN",
        "date": "2026-11-23",
        "kind": "tv"
       },
@@ -275,6 +261,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-24",
+       "kind": "tv"
+      },
+      {
        "cn": "一杆入魂 第一季",
        "title": "Stick",
        "season": 2,
@@ -318,30 +318,16 @@
        "kind": "tv"
       },
       {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
+       "cn": "我的有罪之人",
+       "title": "나의 유죄인간",
        "season": 1,
-       "episode": 13,
-       "badge": "",
+       "episode": 12,
+       "badge": "季终",
        "platforms": [
-        "Rakuten Viki"
+        "TVING"
        ],
-       "ep_name": "宝珠求取盐号经营权",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-11-24",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 14,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "生辰宴宝珠偷吻醉酒谢砚",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "ep_name": "确定关系",
+       "url": "https://www.themoviedb.org/tv/303745?language=zh-CN",
        "date": "2026-11-24",
        "kind": "tv"
       },
@@ -566,6 +552,20 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-25",
+       "kind": "tv"
+      },
+      {
        "cn": "Small Town Trouble: Texas",
        "title": "Small Town Trouble: Texas",
        "season": 1,
@@ -637,30 +637,16 @@
        "kind": "tv"
       },
       {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 15,
+       "cn": "幸存者",
+       "title": "Survivor",
+       "season": 51,
+       "episode": 10,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Paramount+"
        ],
-       "ep_name": "宝珠盐号遭遇胁迫",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-11-25",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 16,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠巧做卤煮谋生",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "ep_name": "分拣野猪",
+       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
        "date": "2026-11-25",
        "kind": "tv"
       },
@@ -717,6 +703,20 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
        "cn": "刑侦12",
        "title": "12 12 12",
        "season": 1,
@@ -759,114 +759,114 @@
        "kind": "tv"
       },
       {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 17,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠夜探陆府取证",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-11-26",
-       "kind": "tv"
-      },
-      {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 1,
-       "badge": "新剧首播",
+       "badge": "新季开播",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 1 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "恐吓从善",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
       {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 2,
        "badge": "",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 2 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "凶手现身",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
       {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 3,
        "badge": "",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 3 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "重操旧业",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
       {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 4,
        "badge": "",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 4 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "暴风雨中的骑士",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
       {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 5,
        "badge": "",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 5 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "阳光走进家门",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
       {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 6,
        "badge": "",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 6 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "最后之舞",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
       {
-       "cn": "急症最前线",
-       "title": "Always on Call",
-       "season": 1,
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
        "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "拴着链子的怪胎",
+       "url": "https://movie.douban.com/subject/36587788/",
+       "date": "2026-11-26",
+       "kind": "tv"
+      },
+      {
+       "cn": "狩猎之妻",
+       "title": "The Hunting Wives",
+       "season": 2,
+       "episode": 8,
        "badge": "季终",
        "platforms": [
         "Netflix"
        ],
-       "ep_name": "第 7 集",
-       "url": "https://www.themoviedb.org/tv/338930?language=zh-CN",
+       "ep_name": "祝你好运，宝贝",
+       "url": "https://movie.douban.com/subject/36587788/",
        "date": "2026-11-26",
        "kind": "tv"
       },
@@ -1047,6 +1047,20 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
        "cn": "Expediente Linares",
        "title": "Expediente Linares",
        "season": 1,
@@ -1075,16 +1089,30 @@
        "kind": "tv"
       },
       {
-       "cn": "Lost10",
-       "title": "Lost10",
-       "season": 1,
-       "episode": 7,
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 3,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Hulu"
        ],
-       "ep_name": "第 7 集",
-       "url": "https://www.justwatch.com/us/tv-show/lost10",
+       "ep_name": "我学会了养僵尸",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
+       "date": "2026-11-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "造访众神的垃圾场",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
        "date": "2026-11-27",
        "kind": "tv"
       },
@@ -1113,34 +1141,6 @@
        ],
        "ep_name": "第 45 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
-       "date": "2026-11-27",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝可梦 地平线",
-       "title": "포켓몬스터: 리코와 로드의 모험",
-       "season": 1,
-       "episode": 159,
-       "badge": "",
-       "platforms": [
-        "Watcha"
-       ],
-       "ep_name": "乌鲁特和勾魂眼！比坚石更牢固的牵绊!!",
-       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
-       "date": "2026-11-27",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 18,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "账册阴谋浮出水面",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
        "date": "2026-11-27",
        "kind": "tv"
       },
@@ -1229,20 +1229,6 @@
        "url": "https://www.themoviedb.org/movie/1828828?language=zh-CN",
        "date": "2026-11-27",
        "kind": "movie"
-      },
-      {
-       "cn": "逝去的孩子",
-       "title": "The Child",
-       "season": 0,
-       "episode": 0,
-       "badge": "电影上线",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "",
-       "url": "https://www.themoviedb.org/movie/1506401?language=zh-CN",
-       "date": "2026-11-27",
-       "kind": "movie"
       }
      ]
     },
@@ -1253,30 +1239,16 @@
      "is_today": false,
      "items": [
       {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
        "season": 1,
-       "episode": 19,
+       "episode": 5,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Hulu"
        ],
-       "ep_name": "宝珠谢砚解开误会",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-11-28",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 20,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠决意随船出航",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
+       "ep_name": "第 5 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
        "date": "2026-11-28",
        "kind": "tv"
       },
@@ -1403,6 +1375,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-29",
+       "kind": "tv"
+      },
+      {
        "cn": "和没有信徒的女神大人一起攻略异世界",
        "title": "Full Clearing Another World Under a Goddess with Zero Believers",
        "season": 1,
@@ -1427,20 +1413,6 @@
        ],
        "ep_name": "第 5 集",
        "url": "https://movie.douban.com/subject/36243809/",
-       "date": "2026-11-29",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 21,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠女扮男装混上漕船",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
        "date": "2026-11-29",
        "kind": "tv"
       },
@@ -1532,6 +1504,22 @@
        "kind": "tv"
       },
       {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2026-11-29",
+       "kind": "tv"
+      },
+      {
        "cn": "龙珠超：比鲁斯",
        "title": "Dragon Ball Super: Beerus",
        "season": 1,
@@ -1578,6 +1566,104 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 6,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
@@ -1588,20 +1674,6 @@
        ],
        "ep_name": "第 46 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 22,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠落水谢砚悲痛",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
        "date": "2026-11-30",
        "kind": "tv"
       },
@@ -1642,6 +1714,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
        "cn": "一杆入魂 第一季",
        "title": "Stick",
        "season": 2,
@@ -1653,104 +1739,6 @@
        ],
        "ep_name": "不安心理",
        "url": "https://movie.douban.com/subject/36809268/",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 1,
-       "badge": "新剧首播",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "潜艇优先",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 2,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "顺着代码查",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 3,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "外面的世界",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 4,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "我们最具毁灭性的暴行",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 5,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "圣灵",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 6,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "记住这些话",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "三位一体：核灭边缘",
-       "title": "Trinity",
-       "season": 1,
-       "episode": 7,
-       "badge": "季终",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "重于国家",
-       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
       },
@@ -1797,62 +1785,6 @@
        "kind": "tv"
       },
       {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 23,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "传谢砚死讯 宝珠装疯",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 24,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "宝珠祠堂揪出内鬼",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 25,
-       "badge": "",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "谢砚对宝珠许下重诺",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝珠",
-       "title": "Taming the Husband",
-       "season": 1,
-       "episode": 26,
-       "badge": "季终",
-       "platforms": [
-        "Rakuten Viki"
-       ],
-       "ep_name": "谢砚奔赴屠铺寻妻金宝珠",
-       "url": "https://www.themoviedb.org/tv/318349?language=zh-CN",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
        "cn": "换母疑云",
        "title": "Phony",
        "season": 1,
@@ -1863,6 +1795,104 @@
        ],
        "ep_name": "你拥有美好的人生",
        "url": "https://movie.douban.com/subject/37090323/",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "潜艇优先",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "顺着代码查",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "外面的世界",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "我们最具毁灭性的暴行",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "圣灵",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "记住这些话",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "核潜密令",
+       "title": "Trinity",
+       "season": 1,
+       "episode": 7,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "重于国家",
+       "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
       },
@@ -1920,6 +1950,20 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
        "cn": "Small Town Trouble: Texas",
        "title": "Small Town Trouble: Texas",
        "season": 1,
@@ -1963,6 +2007,20 @@
        "kind": "tv"
       },
       {
+       "cn": "幸存者",
+       "title": "Survivor",
+       "season": 51,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "今天我的獠牙有点锋利",
+       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
        "cn": "第二次世界大战：深入敌后",
        "title": "World War II: Behind Enemy Lines",
        "season": 1,
@@ -1972,7 +2030,7 @@
         "Netflix"
        ],
        "ep_name": "诺曼底登陆日",
-       "url": "https://www.justwatch.com/us/tv-show/world-war-ii-behind-enemy-lines",
+       "url": "https://www.themoviedb.org/tv/343798?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -1986,7 +2044,7 @@
         "Netflix"
        ],
        "ep_name": "地狱公路",
-       "url": "https://www.justwatch.com/us/tv-show/world-war-ii-behind-enemy-lines",
+       "url": "https://www.themoviedb.org/tv/343798?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -2000,7 +2058,7 @@
         "Netflix"
        ],
        "ep_name": "突出部战役",
-       "url": "https://www.justwatch.com/us/tv-show/world-war-ii-behind-enemy-lines",
+       "url": "https://www.themoviedb.org/tv/343798?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -2014,7 +2072,7 @@
         "Netflix"
        ],
        "ep_name": "鹰巢",
-       "url": "https://www.justwatch.com/us/tv-show/world-war-ii-behind-enemy-lines",
+       "url": "https://www.themoviedb.org/tv/343798?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -2127,16 +2185,30 @@
        "kind": "tv"
       },
       {
-       "cn": "My Favorite Murder",
-       "title": "My Favorite Murder",
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
        "season": 1,
-       "episode": 1,
-       "badge": "新剧首播",
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
+       "cn": "乔治和曼迪的头婚生活",
+       "title": "Georgie & Mandy's First Marriage",
+       "season": 3,
+       "episode": 8,
+       "badge": "",
        "platforms": [
         "HBO Max"
        ],
-       "ep_name": "第 1 集",
-       "url": "https://www.justwatch.com/us/tv-show/my-favorite-murder-2026",
+       "ep_name": "第 8 集",
+       "url": "https://movie.douban.com/subject/36731415/",
        "date": "2026-12-03",
        "kind": "tv"
       },
@@ -2151,6 +2223,20 @@
        ],
        "ep_name": "一枪为财，两枪送终",
        "url": "https://www.themoviedb.org/tv/284763?language=zh-CN",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
+       "cn": "地下偶像杀人事件",
+       "title": "My Favorite Murder",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.themoviedb.org/tv/299671?language=zh-CN",
        "date": "2026-12-03",
        "kind": "tv"
       },
@@ -2211,7 +2297,7 @@
        "kind": "movie"
       },
       {
-       "cn": "My Crazy Feminist Girlfriend",
+       "cn": "疯了！我的女友是女性主义者",
        "title": "My Crazy Feminist Girlfriend",
        "season": 0,
        "episode": 0,
@@ -2220,7 +2306,7 @@
         "Netflix"
        ],
        "ep_name": "",
-       "url": "https://www.justwatch.com/us/movie/my-crazy-feminist-girlfriend",
+       "url": "https://www.themoviedb.org/movie/1591961?language=zh-CN",
        "date": "2026-12-03",
        "kind": "movie"
       }
@@ -2233,16 +2319,44 @@
      "is_today": false,
      "items": [
       {
-       "cn": "Lost10",
-       "title": "Lost10",
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
        "season": 1,
-       "episode": 8,
+       "episode": 11,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Hulu"
        ],
-       "ep_name": "第 8 集",
-       "url": "https://www.justwatch.com/us/tv-show/lost10",
+       "ep_name": "第 11 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "遇到水坝级大问题",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "与圣诞老人的邪恶双胞胎角力",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
        "date": "2026-12-04",
        "kind": "tv"
       },
@@ -2275,20 +2389,6 @@
        "kind": "tv"
       },
       {
-       "cn": "宝可梦 地平线",
-       "title": "포켓몬스터: 리코와 로드의 모험",
-       "season": 1,
-       "episode": 160,
-       "badge": "",
-       "platforms": [
-        "Watcha"
-       ],
-       "ep_name": "梦子和罗伊的歌",
-       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
        "cn": "桃源暗鬼",
        "title": "Tougen Anki",
        "season": 2,
@@ -2300,6 +2400,104 @@
        ],
        "ep_name": "第 10 集",
        "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "吸引",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "深情",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "眷恋",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "爱情",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "背叛",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "焦躁",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 7,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "反抗",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
        "date": "2026-12-04",
        "kind": "tv"
       },
@@ -2352,8 +2550,22 @@
      "date": "2026-12-05",
      "weekday": "周六",
      "weekday_en": "Sat",
-     "is_today": true,
+     "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 12 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-05",
+       "kind": "tv"
+      },
       {
        "cn": "文武",
        "title": "문무",
@@ -2379,7 +2591,7 @@
        "platforms": [
         "Rakuten Viki"
        ],
-       "ep_name": "第 3 集",
+       "ep_name": "纯爱＝蠢爱？",
        "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
        "date": "2026-12-05",
        "kind": "tv"
@@ -2432,8 +2644,22 @@
      "date": "2026-12-06",
      "weekday": "周日",
      "weekday_en": "Sun",
-     "is_today": false,
+     "is_today": true,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 13,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 13 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
       {
        "cn": "和没有信徒的女神大人一起攻略异世界",
        "title": "Full Clearing Another World Under a Goddess with Zero Believers",
@@ -2532,6 +2758,22 @@
        ],
        "ep_name": "第 6 集",
        "url": "https://movie.douban.com/subject/26361853/",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://movie.douban.com/subject/34834934/",
        "date": "2026-12-06",
        "kind": "tv"
       },
@@ -2841,6 +3083,20 @@
        "kind": "tv"
       },
       {
+       "cn": "幸存者",
+       "title": "Survivor",
+       "season": 51,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "我的时间到了",
+       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
        "cn": "黑暗机器",
        "title": "Dark Machine the Animation",
        "season": 1,
@@ -2935,16 +3191,16 @@
        "kind": "tv"
       },
       {
-       "cn": "My Favorite Murder",
-       "title": "My Favorite Murder",
-       "season": 1,
-       "episode": 2,
+       "cn": "乔治和曼迪的头婚生活",
+       "title": "Georgie & Mandy's First Marriage",
+       "season": 3,
+       "episode": 9,
        "badge": "",
        "platforms": [
         "HBO Max"
        ],
-       "ep_name": "第 2 集",
-       "url": "https://www.justwatch.com/us/tv-show/my-favorite-murder-2026",
+       "ep_name": "第 9 集",
+       "url": "https://movie.douban.com/subject/36731415/",
        "date": "2026-12-10",
        "kind": "tv"
       },
@@ -2959,6 +3215,20 @@
        ],
        "ep_name": "摸清底细",
        "url": "https://www.themoviedb.org/tv/284763?language=zh-CN",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "地下偶像杀人事件",
+       "title": "My Favorite Murder",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/299671?language=zh-CN",
        "date": "2026-12-10",
        "kind": "tv"
       },
@@ -2989,34 +3259,6 @@
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-10",
        "kind": "tv"
-      },
-      {
-       "cn": "鬼屋欢乐送",
-       "title": "Ghosts",
-       "season": 6,
-       "episode": 3,
-       "badge": "",
-       "platforms": [
-        "Paramount+"
-       ],
-       "ep_name": "第 3 集",
-       "url": "https://www.themoviedb.org/tv/126027?language=zh-CN",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "鬼屋欢乐送",
-       "title": "Ghosts",
-       "season": 6,
-       "episode": 4,
-       "badge": "",
-       "platforms": [
-        "Paramount+"
-       ],
-       "ep_name": "第 4 集",
-       "url": "https://www.themoviedb.org/tv/126027?language=zh-CN",
-       "date": "2026-12-10",
-       "kind": "tv"
       }
      ]
     },
@@ -3027,16 +3269,30 @@
      "is_today": false,
      "items": [
       {
-       "cn": "Lost10",
-       "title": "Lost10",
-       "season": 1,
-       "episode": 9,
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 7,
        "badge": "",
        "platforms": [
-        "Rakuten Viki"
+        "Hulu"
        ],
-       "ep_name": "第 9 集",
-       "url": "https://www.justwatch.com/us/tv-show/lost10",
+       "ep_name": "第 7 集",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 8,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
        "date": "2026-12-11",
        "kind": "tv"
       },
@@ -3069,20 +3325,6 @@
        "kind": "tv"
       },
       {
-       "cn": "宝可梦 地平线",
-       "title": "포켓몬스터: 리코와 로드의 모험",
-       "season": 1,
-       "episode": 161,
-       "badge": "",
-       "platforms": [
-        "Watcha"
-       ],
-       "ep_name": "梦中的百变怪乐园",
-       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
-       "date": "2026-12-11",
-       "kind": "tv"
-      },
-      {
        "cn": "桃源暗鬼",
        "title": "Tougen Anki",
        "season": 2,
@@ -3106,7 +3348,7 @@
        "platforms": [
         "Crunchyroll"
        ],
-       "ep_name": "第 59 集",
+       "ep_name": "宴会",
        "url": "https://www.themoviedb.org/tv/220542?language=zh-CN",
        "date": "2026-12-11",
        "kind": "tv"
@@ -3301,6 +3543,22 @@
        "kind": "tv"
       },
       {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
        "cn": "龙珠超：比鲁斯",
        "title": "Dragon Ball Super: Beerus",
        "season": 1,
@@ -3321,15 +3579,12 @@
   }
  ],
  "unresolved": [
-  "FROM",
-  "The Body",
-  "Black Doves",
-  "Yellowjackets",
+  "My Sibling's Romance",
   "로스트10",
-  "선물공룡 디보",
-  "나의 유죄인간",
   "The Art of Deception",
+  "Sacred Jewel",
   "Loveless Heroine",
+  "One for All, All for Murder",
   "The Story Untold",
   "하지 못한 말",
   "유일무이 로맨스",
