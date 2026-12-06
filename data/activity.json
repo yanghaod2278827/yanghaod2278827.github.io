@@ -52,17 +52,6 @@
       "count": 1
     },
     {
-      "title": "claude-statusline",
-      "film": "",
-      "text": "",
-      "link": "https://github.com/yanghaod2278827/claude-statusline/compare/d0b39c5b6c...0000000000",
-      "date": "2026-11-30 16:07",
-      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
-      "source": "github",
-      "source_label": "GitHub",
-      "count": 1
-    },
-    {
       "title": "接近终点 Sirât‎ (2025)",
       "film": "接近终点 Sirât‎ (2025)",
       "text": "2026 风格万相：有点意思，很特别的电影，将音乐和剧情融合的很自然，以公路片的形式讲述了一个反战的故事，表现形式很...",
@@ -442,6 +431,17 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1dN4y147CA",
       "date": "2023-12-22 22:42",
+      "image": "",
+      "source": "bilibili",
+      "source_label": "B站",
+      "count": 1
+    },
+    {
+      "title": "【延时摄影】华大窗外日落时分",
+      "film": "",
+      "text": "华侨大学窗外日落时分全景延时摄影",
+      "link": "https://www.bilibili.com/video/BV1AN4y187v7",
+      "date": "2023-12-18 22:32",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
