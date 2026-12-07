@@ -10,8 +10,12 @@ Cookie 不进仓库：读环境变量 `DOUYIN_COOKIES`（Netscape 格式文件�
 `~/douyin_cookies.txt`（浏览器扩展导出的 cookie.txt）。过期表现是抓不到
 post 响应，重新导出一次即可。
 
+**数量保护（2026-12-07）**：滚动偶尔提前结束，只抓到 21 条却覆盖掉之前的 56 条。
+现在新抓数低于上次的 70% 时重试一次；仍低就保留旧文件并以非零退出，不覆盖存档。
+`--force` 可绕过。
+
 用法：
-    python3 scripts/fetch_douyin.py [--sec-uid ...] [--out data/douyin.json]
+    python3 scripts/fetch_douyin.py [--sec-uid ...] [--out data/douyin.json] [--force]
 """
 import argparse
 import json
@@ -30,6 +34,8 @@ DEFAULT_SEC_UID = 'MS4wLjABAAAA23-trcRF6O0CgMplB8ae7Ryt2utjgKi1xcubyDvLir0'
 PAGE_URL = 'https://www.douyin.com/user/%s'
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
+MIN_KEEP_RATIO = 0.7
+MIN_BASE_COUNT = 10          # 旧文件少于 10 条时不做比较
 
 
 def cookie_path():
@@ -65,12 +71,8 @@ def load_cookies(path):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--sec-uid', default=DEFAULT_SEC_UID)
-    ap.add_argument('--out', default=OUT)
-    a = ap.parse_args()
-
+def capture(sec_uid):
+    """打开主页并拦截 post 响应，返回按时间倒序的条目列表。"""
     cookies = load_cookies(cookie_path())
 
     from playwright.sync_api import sync_playwright
@@ -93,7 +95,7 @@ def main():
         # 图片/字体/视频会拖慢加载，也会让抖音的风控更容易触发
         page.route('**/*', lambda r: r.abort()
                    if r.request.resource_type in ('image', 'font', 'media') else r.continue_())
-        page.goto(PAGE_URL % a.sec_uid, wait_until='domcontentloaded', timeout=60000)
+        page.goto(PAGE_URL % sec_uid, wait_until='domcontentloaded', timeout=60000)
         page.wait_for_timeout(9000)
         browser.close()
 
@@ -113,12 +115,47 @@ def main():
                 'digg': stats.get('digg_count') or 0,
                 'comment': stats.get('comment_count') or 0,
             })
+    items.sort(key=lambda x: x['date'], reverse=True)
+    return items
 
+
+def previous_count(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            d = json.load(f)
+        return int(d.get('count') or len(d.get('items') or []))
+    except Exception:
+        return 0
+
+
+def too_short(new_count, prev_count):
+    return prev_count >= MIN_BASE_COUNT and new_count < prev_count * MIN_KEEP_RATIO
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--sec-uid', default=DEFAULT_SEC_UID)
+    ap.add_argument('--out', default=OUT)
+    ap.add_argument('--force', action='store_true', help='忽略数量保护，直接覆盖')
+    a = ap.parse_args()
+
+    prev = previous_count(a.out)
+    items = capture(a.sec_uid)
     if not items:
         print('no posts captured (cookies expired or Douyin changed its page)')
         raise SystemExit(1)
 
-    items.sort(key=lambda x: x['date'], reverse=True)
+    if not a.force and too_short(len(items), prev):
+        print('only %d posts (previous %d), retrying once' % (len(items), prev))
+        time.sleep(5)
+        again = capture(a.sec_uid)
+        if len(again) > len(items):
+            items = again
+        if too_short(len(items), prev):
+            print('still %d < %d%% of previous %d; keep old file (use --force to overwrite)'
+                  % (len(items), int(MIN_KEEP_RATIO * 100), prev))
+            raise SystemExit(1)
+
     payload = {
         'updated': time.strftime('%Y-%m-%d'),
         'sec_uid': a.sec_uid,
