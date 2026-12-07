@@ -152,7 +152,7 @@ other = "Activity"
 other = "Charts"
 
 [chartsBio]
-other = "Trending · New on streamers"
+other = "Trending · New on streamers · Letterboxd scores"
 
 [chartsPlatform]
 other = "Trending on platforms"
@@ -165,6 +165,9 @@ other = "Douban favourites"
 
 [chartsDouban]
 other = "Douban"
+
+[chartsLetterboxd]
+other = "Letterboxd"
 
 [chartsCat_movie]
 other = "Movies"
@@ -188,7 +191,7 @@ other = "No data yet"
 other = "No chart data yet — run the media monitor script first."
 
 [chartsAbout]
-other = "Trending and newly added titles across {{ .n }} streaming platforms, plus Douban favourites — refreshed daily ({{ .date }})."
+other = "Trending and newly added titles across {{ .n }} streaming platforms, plus Douban favourites; film entries also carry Letterboxd scores (out of 5) — refreshed daily ({{ .date }})."
 
 [chartsSeeMore]
 other = "View media charts"

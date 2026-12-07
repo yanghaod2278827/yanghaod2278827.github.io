@@ -152,7 +152,7 @@ other = "动态"
 other = "榜单"
 
 [chartsBio]
-other = "平台热榜 · 最新上线"
+other = "平台热榜 · 最新上线 · Letterboxd 评分"
 
 [chartsPlatform]
 other = "平台热榜"
@@ -165,6 +165,9 @@ other = "豆瓣口碑榜"
 
 [chartsDouban]
 other = "豆瓣"
+
+[chartsLetterboxd]
+other = "Letterboxd"
 
 [chartsCat_movie]
 other = "电影"
@@ -188,7 +191,7 @@ other = "暂无数据"
 other = "还没有榜单数据，先跑一次影视热榜监控脚本。"
 
 [chartsAbout]
-other = "收录 {{ .n }} 个流媒体平台的热门与最新上线，以及豆瓣口碑榜；每日自动更新（{{ .date }}）。"
+other = "收录 {{ .n }} 个流媒体平台的热门与最新上线，以及豆瓣口碑榜；电影条目另附 Letterboxd 评分（5 分制）。每日自动更新（{{ .date }}）。"
 
 [chartsSeeMore]
 other = "查看影视榜单"

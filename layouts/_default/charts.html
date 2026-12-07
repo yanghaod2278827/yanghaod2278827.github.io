@@ -18,10 +18,11 @@
     <ol class="pm-chart-list">
       {{ range . }}
       <li>
+        {{ $it := . }}
         <span class="pm-chart-name">
           {{ if .cn }}{{ if .cn_url }}<a href="{{ .cn_url }}" target="_blank" rel="noopener">{{ .cn }}</a>{{ else }}<span>{{ .cn }}</span>{{ end }} <span class="pm-alt">{{ .title }}</span>{{ else }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ end }}
         </span>
-        <span class="pm-chart-meta">{{ with .imdb }}IMDb {{ . }}{{ end }}{{ if and .imdb .douban }} · {{ end }}{{ with .douban }}{{ i18n "chartsDouban" }} {{ . }}{{ end }}</span>
+        <span class="pm-chart-meta">{{ with $it.imdb }}IMDb {{ . }}{{ end }}{{ if and $it.imdb $it.douban }} · {{ end }}{{ with $it.douban }}{{ i18n "chartsDouban" }} {{ . }}{{ end }}{{ with $it.letterboxd }}{{ if or $it.imdb $it.douban }} · {{ end }}{{ i18n "chartsLetterboxd" }} {{ . }}/5{{ end }}</span>
       </li>
       {{ end }}
     </ol>
@@ -41,11 +42,12 @@
     <ul class="pm-chart-list">
       {{ range . }}
       <li>
+        {{ $it := . }}
         <span class="pm-chart-date">{{ .date }}</span>
         <span class="pm-chart-name">
           {{ if .cn }}{{ if .cn_url }}<a href="{{ .cn_url }}" target="_blank" rel="noopener">{{ .cn }}</a>{{ else }}<span>{{ .cn }}</span>{{ end }} <span class="pm-alt">{{ .title }}</span>{{ else }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ end }}
         </span>
-        <span class="pm-chart-meta">{{ with .imdb }}IMDb {{ . }}{{ end }}{{ if and .imdb .douban }} · {{ end }}{{ with .douban }}{{ i18n "chartsDouban" }} {{ . }}{{ end }}</span>
+        <span class="pm-chart-meta">{{ with $it.imdb }}IMDb {{ . }}{{ end }}{{ if and $it.imdb $it.douban }} · {{ end }}{{ with $it.douban }}{{ i18n "chartsDouban" }} {{ . }}{{ end }}{{ with $it.letterboxd }}{{ if or $it.imdb $it.douban }} · {{ end }}{{ i18n "chartsLetterboxd" }} {{ . }}/5{{ end }}</span>
       </li>
       {{ end }}
     </ul>
@@ -66,6 +68,7 @@
     <ul class="pm-chart-list">
       {{ range . }}
       <li>
+        {{ $it := . }}
         <span class="pm-chart-name"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></span>
         <span class="pm-chart-meta">{{ i18n "chartsDouban" }} {{ .rate }}{{ with .year }} · {{ . }}{{ end }}</span>
       </li>
