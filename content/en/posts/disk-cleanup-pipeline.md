@@ -2,6 +2,7 @@
 title: Disk cleanup is not about deleting the biggest files
 slug: disk-cleanup-pipeline
 date: 2026-12-08T16:30:00+08:00
+lastmod: 2026-12-08T17:40:00+08:00
 tags: ["Disk Management", "Python", "Video Transcoding", "Automation"]
 categories: ["Tools"]
 cover:
@@ -9,57 +10,169 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: With only a few hundred gigabytes left, the instinct is to delete the largest files; the real space hogs are caches, proxy files, uncompressed formats and high-bitrate video. This post turns one real cleanup into a four-step pipeline — profile, verify, convert, delete — with the checks and pitfalls behind each step.
+summary: With only a few hundred gigabytes left, the instinct is to delete the largest files; the real space hogs are caches, installers, proxy files, uncompressed formats and high-bitrate video. This post turns one real cleanup into five steps — profile, classify, verify, convert, delete — with a section per drive and the measured numbers, criteria, commands and six pitfalls behind each step.
 ---
 
-> **Abstract**: The hard part of disk cleanup is not deletion but deciding what is safe to delete. Starting from a measured cleanup of two drives, this post splits the work into four steps: profile the drive by directory and file type, verify duplicates with full-file hashes, perform lossless conversions with pixel-level and PCM checks, and only then delete from an explicit list. It also gives bitrate thresholds and sample-clip validation for video transcoding, and records five engineering pitfalls.
+> **Abstract**: The hard part of disk cleanup is not deletion but deciding what is safe to delete. Starting from a measured cleanup of two drives, this post splits the work into five steps: profile by directory and file type, classify candidates by reversibility, verify duplicates with full-file hashes, perform lossless conversions with pixel-level and PCM checks, and transcode only after threshold and sample validation. C: and D: needed entirely different treatments, and each gets its own section of items, criteria and measured payloads.
 >
 > **Keywords**: disk cleanup; duplicate files; lossless compression; HEVC; data verification
 
 ## 1 Introduction
 
-With 364 GB left on C: and 503 GB on D:, the first instinct is to delete the largest files. In practice those are often the ones that must stay: raw research data, travel footage, a reference library. Recoverable space hides elsewhere — caches, low-resolution proxies, uncompressed images and audio, installers for software already installed.
+With 364 GB left on C: and 503 GB on D:, the first instinct is to delete the largest files. In practice those are often the ones that must stay: raw research data, travel footage, a reference library. Recoverable space hides elsewhere — caches, low-resolution proxies, uncompressed images and audio, installation images for software already installed, games no longer played.
 
-This cleanup raised free space to 711 GB on C: and 889 GB on D: without deleting a single piece of raw research data. The key was not aggressive deletion but a fixed order: **profile first, verify second, convert third, delete last.**
+This cleanup raised free space to 711 GB on C: and 889 GB on D: without deleting a single piece of raw research data. The key was a fixed order: **profile, classify, verify, convert, delete last.** The steps cannot be skipped. Delete first and you remove what should have stayed; convert before verifying and the only copy that breaks is the one you no longer have.
 
 ## 2 Profile before deciding
 
-The first step is read-only: a recursive directory scan for the top-level distribution, then a full-drive profile by extension, file age, same-size candidates and largest files.
+### 2.1 Directory level: what occupies the drive
 
-**Table 1　Free space before and after**
+The first step is read-only: a recursive size scan for the top-level distribution, then a drill-down into the heavy directories.
 
-| Drive | Before | After | Main sources |
-|:--|--:|--:|:--|
-| C: | 364 GB | 711 GB | caches, archived installers, games |
-| D: | 503 GB | 889 GB | proxy files, lossless conversion, video transcoding |
+**Table 1　D: top-level usage (measured 2026-12-07)**
 
-The profile overturns intuition: C:'s largest items were 89 GB of chat attachments and a 64 GB page file, not one big file; D:'s were 32.6 GB of 720p proxies and 69 GB of uncompressed BMP. **Measure first, then decide which category to handle.**
+| Directory | Size | Contents |
+|:--|--:|:--|
+| `.Taskmodule` | 1.55 TB | Thesis data, references, equipment and application experiments |
+| `Multimedia` | 1.0 TB | 963 GB of images: travel 517, concerts 186, archive 94, Pocket3 80 |
+| `SOFTWARE` | 306 GB | Installers, portable and simulation software |
+| `Music` | 232 GB | Music and ripped CDs |
+| `Video` | 54 GB | Video material and pending transcripts |
+
+C: looks entirely different: there is no data directory that saves a large block if deleted.
+
+**Table 2　C: top-level usage (re-measured 2026-12-08)**
+
+| Location | Size | Handling |
+|:--|--:|:--|
+| `Users` | 441 GB | Keep: reference library, WSL and dev environment |
+| `Program Files` | 333 GB | Keep: ANSYS, MATLAB, Adobe, COMSOL themselves |
+| `xwechat_files` | 89 GB | Keep: chat history and attachments |
+| `Program Files (x86)` | 87 GB | Cleaned: Steam games removed |
+| `pagefile.sys` | 64 GB | Reconfigure: fixed 16 GB, effective after reboot |
+| `Windows` | 58 GB | Cleaned: kernel dumps and upgrade leftovers |
+| `ProgramData` | 38 GB | Partial: only explicit cache directories |
+| `System Volume Information` | 29 GB | Keep: restore points, capped at 30 GB |
+
+The two drives therefore need two treatments: D: has "too much content", handled in batches by file type; C: has "too much configuration and cache", handled item by item. **C: had no single big file to delete — its largest removable item was a 92.7 GB archive of installers.**
+
+### 2.2 File-type level: where uniform handling is possible
+
+The directory scan answers "which tree is large"; the extension profile answers "which class has a uniform treatment". A full-drive profile produces five tables: extensions, file age, same-size duplicate candidates, largest files, and directory distribution.
+
+The first candidates were 47,362 uncompressed BMP files (87 GB), 610 WAV files (42.7 GB), 32.6 GB of DJI `.LRF` proxies, and a set of high-bitrate lecture recordings. Each is "one class, one treatment" and therefore batchable. The thesis data directories had no uniform shape at all — the answer there was to leave them alone.
 
 ## 3 Three kinds of space, three risk levels
 
-Candidates fall into three groups by reversibility.
+**Table 3　Criteria and handling by class**
 
-**Lossless and recoverable**: duplicates, uncompressed BMP, WAV, and low-resolution proxies written by cameras. Content is unchanged after conversion or deduplication.
+| Class | Examples | Criterion | Reclaimed here |
+|:--|:--|:--|--:|
+| Lossless | BMP, WAV, true duplicates, camera proxies | byte-identical after conversion or dedup | ~162 GB |
+| Re-acquirable | install images, old installers, unplayed games | installed software unaffected; reinstall by download | ~227 GB |
+| Lossy conversion | high-bitrate recordings and lectures | threshold + sample + duration checks | 195.3 GiB |
+| System items | page file, kernel dump, upgrade leftovers | configuration change, effective after reboot | ~75 GB |
 
-**Re-acquirable**: installation images, old installers, subscribed Workshop content. Deleting them does not affect installed software, but reinstalling means downloading again.
+The point of classification is to assign a different level of verification to each class: lossless work must compare every file; re-acquirable work only needs confirmation that it is not currently needed; lossy work must pass threshold, sample and per-output checks.
 
-**Lossy conversion**: high-bitrate video to HEVC. The largest gain, and the one that needs the most validation.
+## 4 C: caches, installers and games
 
-## 4 Lossless conversion: verify, do not trust
+C: recovered 347 GB from four kinds of items, none of them a "data directory". Each item had its own criterion.
 
-"Lossless" cannot rest on a tool's claim; it must be checked file by file.
+**Table 4　C: cleanup list (executed 2026-12-07)**
 
-For BMP to PNG, every output is reopened and its pixel bytes compared with the original; the BMP is deleted only on an exact match, otherwise the original is kept. 33,111 files converted, recovering about 69 GB. For WAV to FLAC, both tracks are decoded after encoding and their PCM MD5 values compared; 610 files recovered about 42.7 GB.
+| Item | Path | Reclaimed | Criterion |
+|:--|:--|--:|:--|
+| Jianying cache | `AppData\Local\JianyingPro\User Data\Cache` | 56.8 GB | Cache only; draft projects untouched |
+| NetEase CloudMusic cache | `AppData\Local\Netease\CloudMusic\Cache` | 27.5 GB | Rebuildable; playlists and downloads excluded |
+| Installer archive | `C:\_归档_安装介质_20261124` | 92.7 GB | Every package corresponds to installed software |
+| Kernel reports | `C:\Windows\LiveKernelReports` | 14.8 GB | No open BSOD/driver investigation |
+| Upgrade leftovers | `C:\$GetCurrent` | 5.6 GB | Upgrade complete, rollback window passed |
+| Temp files | User Temp + Windows Temp | 6.9 GB | Locked files skipped and logged |
+| Games | League of Legends + five Steam titles | 134 GB | No longer played; official uninstallers |
+| Page file | `C:\pagefile.sys` | 48 GB pending | Fixed 16 GB, shrinks on reboot |
 
-Deduplication is stricter: equal size is only a candidate; a full-file MD5 must match. Of 50 GB of candidates, only 11 GB were real duplicates — fixed-length `.dwd` and `.tif` files often share a size but differ. For duplicates still referenced by a project, an NTFS hard link keeps both paths and stores the data once (Microsoft, 2024a).
+### 4.1 Caches: the largest and safest block
 
-## 5 Lossy transcoding: set a threshold, then sample
+Jianying's `Cache` directory alone held 56.8 GB (83 entries); NetEase CloudMusic 27.5 GB. Together 84.3 GB — the largest single class on C:.
 
-Transcoding gives the largest saving and is the easiest step to get wrong. The core rule: **only high-bitrate sources are worth transcoding.**
+Safety comes from the path: only the `Cache` subdirectory is removed. `Drafts` (editing projects), downloaded songs and user configuration are untouched. The cost is a slower first launch while caches rebuild. **The criterion is not "the whole app folder is disposable" but "can the program rebuild this subdirectory itself"** — that is what makes it a cache.
 
-In tests, 4–6 Mbps 1080p or VP9 sources produced files of equal or larger size after HEVC encoding; only H.264 above roughly 10 Mbps compressed reliably below half. Once the threshold is set, encode a five-minute clip, measure SSIM, and inspect frames for text legibility before batching.
+### 4.2 Installer archive: a 92.7 GB one-off
 
-**Table 2　Sample transcodes (CQ24)**
+`C:\_归档_安装介质_20261124` was an archive of installers collected during an earlier file-organization pass. The criterion is simple: is every package already installed at a version no older than the package?
+
+Once confirmed, the folder goes entirely; the only risk is reinstalling later. For common software that costs a download. For discontinued or hard-to-find versions, check first that the archive holds no unique copy. **Installers are not data but "re-acquirable" material whose cost is download time, not information.**
+
+### 4.3 Kernel dumps and upgrade leftovers: 20.4 GB
+
+`C:\Windows\LiveKernelReports` held 14.8 GB of dumps from driver/hardware faults; `C:\$GetCurrent` was a 5.6 GB leftover from a completed system upgrade.
+
+Both only matter for troubleshooting: without an open investigation into a crash, the reports can go; `$GetCurrent` is useless once the rollback window has passed. **The criterion is "will anyone still read it", not "is it a system file".**
+
+### 4.4 Temp: 6.9 GB and 73 files that would not go
+
+User Temp held 5.74 GB (1,637 entries removed, 53 locked), Windows Temp 1.19 GB (82 removed, 20 locked). The locked files were open in running processes.
+
+The policy was **no process killing and no forced deletion**: failures are skipped and logged, and retried next time. Ending a working program to recover a few hundred megabytes is a bad trade.
+
+### 4.5 Games: 134 GB, uninstalled rather than deleted
+
+League of Legends took 45 GB; WeGame's bundled NSIS uninstaller ran silently with `/S` and finished in about four minutes with exit code 0. Steam accounted for 89.2 GB:
+
+**Table 5　Steam uninstall detail**
+
+| Item | Size | Note |
+|:--|--:|:--|
+| Overwatch | 73.7 GB | Install directory + appmanifest |
+| Black Myth benchmark | 7.8 GB | Benchmark tool, not the full game |
+| Wallpaper Engine | 5.5 GB | Main library + workshop + second library |
+| Leftover folders | 2.2 GB | Detroit, ArtOfWar, an empty Wukong shell |
+| Total | 89.2 GB | Three-place leftover check afterwards |
+
+Deleting a Steam game's directory plus `appmanifest` matches the official uninstall. But removal is not the same as clean — Wallpaper Engine kept a service pointing at the deleted executable, and all three places must be checked (Section 7).
+
+### 4.6 Page file: 64 GB to 16 GB, effective on reboot
+
+The page file was C:'s largest single item: automatic management sized it at 64 GB (1× physical RAM) while actual use was 192 MB. Setting a fixed 16 GB takes effect immediately in configuration, but the file on disk shrinks only after a reboot, releasing about 48 GB (Microsoft, 2024c).
+
+16 GB is a deliberate margin: enough for sudden commits, far from permanently occupying 64 GB. The trade-off is that full kernel dumps become impossible; if a serious crash investigation comes up, raise it temporarily. To roll back, set `AutomaticManagedPagefile` to `True` and delete the `Win32_PageFileSetting` entry for C:.
+
+### 4.7 What was left alone, and why
+
+WeChat attachments 89 GB, the Zotero library 76 GB, the WSL virtual disk 72 GB, installed software 333 GB and restore points 29 GB all stayed.
+
+The criterion is that **deleting costs more than it saves**: chat history is unrecoverable, the reference library is active data, WSL is a working environment, reinstalling software takes hours, and restore points are the only way back if the system breaks. Cleanup targets regenerable space, not an empty disk.
+
+## 5 Lossless conversion: verify, do not trust
+
+### 5.1 BMP to PNG
+
+Every output is reopened and its pixel bytes compared with the original; the BMP is deleted only on an exact match, otherwise the original is kept and the failure logged. 33,111 files were converted, recovering about 69 GB.
+
+Failures must be visible, not silently skipped, and the walk must skip reparse points (see pitfall 1 in Section 8) or the same files are processed twice.
+
+### 5.2 WAV to FLAC
+
+After encoding, both tracks are decoded and their PCM MD5 values compared; only then is the WAV deleted. 610 files recovered about 42.7 GB. FLAC is lossless by design, but "by design" is not a measurement — sample formats, bit depths and channel counts vary, and the comparison is the only reliable criterion.
+
+### 5.3 Deduplication and hard links
+
+Equal size is only a candidate; a full-file MD5 must match. Of about 50 GB of candidates, only 11.1 GB were true duplicates — fixed-length `.dwd` and `.tif` files frequently share a size but differ. For duplicates still referenced by a project, an NTFS hard link keeps both paths while storing the data once (Microsoft, 2024a). Every deletion goes into a manifest with the original path and size, so any step can be rolled back.
+
+## 6 Lossy transcoding: set a threshold, then sample
+
+### 6.1 Threshold: only high-bitrate sources pay off
+
+In tests, 4–6 Mbps 1080p or VP9 sources produced files of equal or larger size after HEVC encoding. In a pilot on music videos, one source came out at 137% of its original size and a VP9 4K file at 115% — those two numbers cancelled the whole class.
+
+Conversely, H.264 above roughly 10 Mbps compressed reliably below half. The threshold is measured, not guessed: find where the trade turns negative, then set the batch scope.
+
+### 6.2 Sample: SSIM plus visual check
+
+Once the threshold is set, encode a five-minute clip, measure SSIM, and inspect frames for text legibility. For screen recordings with small, thin strokes, a high SSIM does not guarantee readability — the original and encoded frames must be compared side by side.
+
+**Table 6　Sample transcodes (CQ24, preset p4)**
 
 | Source | Bitrate | Output ratio | SSIM |
 |:--|--:|--:|--:|
@@ -67,31 +180,46 @@ In tests, 4–6 Mbps 1080p or VP9 sources produced files of equal or larger size
 | Course video, 1080p (MPEG-4) | 4.0 Mbps | 48% | 0.990 |
 | Lecture, 1080p | 12.9 Mbps | 36% | 0.996 |
 
-For text-heavy screen recordings, the quality concern can be answered directly: side-by-side frames from the original and the encode show Chinese characters, chart labels and legends remain legible (FFmpeg, 2024).
+### 6.3 Batch: verify every output, resume on interruption
 
-## 6 Five engineering pitfalls
+Batch encoding uses NVENC with `--cq 24 --preset p4`; concurrency follows VRAM (6 GB here, two streams is enough). Each output is checked three ways: duration within one second of the original, first and last 10 seconds decode cleanly, and size actually decreased. Only then is the original replaced.
 
-1. **Junctions double-count**: a walk follows them by default, counting files twice; skip reparse points.
-2. **Same size is not duplication**: full-file hashing is mandatory, especially for fixed-length data files.
-3. **Concurrent results return in submission order**: `ThreadPoolExecutor.map` records lag reality; free space is a better signal than record count (Python Software Foundation, 2024).
-4. **Case-insensitive extensions**: `.MP4` and `.mp4` are the same file, so comparisons need `os.path.normcase`; otherwise the source is mistaken for an existing target (Microsoft, 2024b).
-5. **PTS jumps in recorded `.ts` files**: concatenated segments can double the output duration; validation rejects them. Keep the original and add it to a skip list.
+Of 176 candidates, 171 succeeded, recovering 195.3 GiB. Two `.ts` files with PTS jumps were rejected by the duration check and kept; three files with uppercase extensions were re-run. The manifest records each item, so an interrupted run skips completed files instead of starting over.
 
 ## 7 Uninstalling is not deleting the folder
 
-Deleting a Steam game's install directory and `appmanifest` matches the official uninstall. But some software leaves a service and an uninstall registry entry: Wallpaper Engine kept a service pointing at a deleted executable, which had to be removed manually along with its binary and registry entry. For non-Steam software, use the vendor uninstaller — NSIS accepts `/S` — then clean the leftovers.
+For non-Steam software, use the vendor uninstaller — the League of Legends NSIS uninstaller accepts `/S` and removed 45 GB in about four minutes.
 
-## 8 Results
+But removal is not the same as clean. Wallpaper Engine left a service pointing at a deleted executable, a binary under `SysWOW64`, and an uninstall registry entry; all three had to be removed manually. The criterion is "all three checked" — service, `HKLM\...\Uninstall`, and leftover executables — not "the folder is gone".
 
-C: went from 364 GB to 711 GB, with about 48 GB more expected after the page file shrinks on reboot; D: went from 503 GB to 889 GB. No raw research data was deleted, and every deletion or replacement was logged.
+## 8 Six engineering pitfalls: symptom, cause, fix
 
-## 9 Criterion
+1. **Junctions double-count.** Symptom: two scans reported 64,037 files / 152 GB and 47,362 files / 87 GB. Cause: `os.walk` follows junctions by default, and five linked thesis directories counted the same files twice. Fix: prune reparse points during traversal.
+2. **Same size is not duplication.** Symptom: 50 GB of same-size candidates, 11.1 GB after full checking. Cause: fixed-length data files share sizes naturally. Fix: require a full-file hash before claiming a duplicate.
+3. **Concurrent records lag.** Symptom: files finish encoding but the manifest stays behind. Cause: `ThreadPoolExecutor.map` returns results in submission order. Fix: free space is a better progress signal, and the script resumes from the manifest (Python Software Foundation, 2024).
+4. **Case-insensitive extensions.** Symptom: a `.MP4` source was treated as an existing target and skipped. Cause: Windows is case-insensitive; string comparison is not. Fix: compare paths with `os.path.normcase` (Microsoft, 2024b).
+5. **PTS jumps in recorded `.ts` files.** Symptom: the encoded duration doubles. Cause: concatenated segments carry discontinuous timestamps. Fix: reject the file in the duration check, keep the original, and add it to a skip list.
+6. **The shell eats backslashes.** Symptom: paths and regexes in `python3 -c` silently change shape and `findall` returns zero, as if the data were missing. Cause: one extra layer of escaping. Fix: put any logic with paths or regexes in a `.py` file.
 
-**Measure before deleting; prefer lossless over lossy; sample before transcoding; keep a manifest before deleting.** The gain comes from classification, not from appetite.
+## 9 Results
+
+**Table 7　Free space before and after**
+
+| Drive | Before | After | Main sources |
+|:--|--:|--:|:--|
+| C: | 364 GB | 711 GB | caches 84, installers 92.7, games 134, system items 27 |
+| D: | 503 GB | 889 GB | proxies 32.6, dedup 11.1, WAV 42.7, BMP 69.2, transcode 195.3 GiB |
+
+C: still carries the 64 GB page file; a reboot releases about 48 GB more. A re-measure the next day showed 671 GB free: daily use keeps refilling caches and update files, so **cleanup is not a one-time fix — the gain only holds with periodic maintenance.** No raw research data was deleted, and every deletion or replacement was logged.
+
+## 10 Criterion
+
+**Measure before deleting; prefer lossless over lossy; sample before transcoding; keep a manifest before deleting.** The gain comes from classification and verification, not from appetite.
 
 ## References
 
 - FFmpeg. (2024). *FFmpeg codecs documentation: hevc_nvenc*. https://ffmpeg.org/ffmpeg-codecs.html
 - Microsoft. (2024a). *Hard links and junctions*. Windows Dev Docs. https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions
 - Microsoft. (2024b). *Naming files, paths, and namespaces*. Windows Dev Docs. https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
+- Microsoft. (2024c). *Introduction to the page file*. Windows Client Troubleshooting. https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file
 - Python Software Foundation. (2024). *concurrent.futures — Launching parallel tasks*. https://docs.python.org/3/library/concurrent.futures.html
