@@ -2,6 +2,7 @@
 title: Don't just wait for the completion notification
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
+lastmod: 2026-12-08T11:45:00+08:00
 tags: ["Claude Code", "Automation", "Long-running Tasks"]
 categories: ["Tools"]
 cover:
@@ -9,12 +10,12 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: Batch downloads, database writes and transcriptions can stall silently halfway through; waiting only for the completion notice postpones discovery to the very end.
+summary: Batch downloads, database writes and transcriptions can stall silently halfway through; waiting only for the completion notice postpones discovery to the very end. Add a heartbeat on top of per-batch progress, and silence itself becomes the alarm.
 ---
 
-> **Abstract**: Long-running tasks usually fail without an error — the process is alive, the log stops moving, and no new output appears. Waiting only for the completion notice maximises the delay before you find out. This article gives a default practice: after starting a background task, watch a key artefact or log line and report one line per batch; make the monitor cover failure paths; and note two tool limits — Git Bash has no `pgrep`, and `tail -f` never exits on its own.
+> **Abstract**: Long-running tasks usually fail without an error — the process is alive, the log stops moving, and no new output appears. Waiting only for the completion notice maximises the delay before you find out. This article gives a default practice: after starting a background task, watch a key artefact or log line and report one line per batch; when batches still leave long silences, add a heartbeat — the task writes a timestamp from inside its own loop, and the monitor checks how old it is; make the monitor cover failure paths; and note two tool limits — Git Bash has no `pgrep`, and `tail -f` never exits on its own.
 >
-> **Keywords**: long-running tasks; progress monitoring; silent failure; Git Bash; background processes
+> **Keywords**: long-running tasks; progress monitoring; heartbeat; silent failure; Git Bash; background processes
 
 ## 1 Introduction
 
@@ -48,7 +49,20 @@ batch 7/20 ok (350/350) 12:03
 
 One line is enough to tell "progressing" from "stalled". The task's own completion notification stays; the two do not conflict.
 
-## 5 Cover the failure paths
+## 5 Heartbeat: let silence raise the alarm
+
+Per-batch lines assume batches are short. A batch that takes twenty minutes leaves the same silence in between, and some jobs have no batches at all — one long query, one render, one loop over ten thousand records whose output appears only at the end. Artefacts then tell you "not finished", not "still moving".
+
+A heartbeat inverts the question: the task writes a timestamp at a fixed interval, and the monitor watches how old that timestamp is instead of counting output. If it exceeds a threshold, treat the task as stalled.
+
+Two constraints:
+
+1. **The heartbeat must be written by the loop doing the work.** A separate `while :; do date +%s > out/.heartbeat; sleep 30; done` process keeps ticking when the real loop is stuck, so it reports "alive" forever — the most common fake heartbeat.
+2. **Set the threshold to 2–3× the interval.** Leave room for slow requests, GC and disk jitter; alarm once and exit instead of repeating every round.
+
+A single long call you cannot split (one `ffmpeg` run, one solver) has nowhere to put a heartbeat; watch the tool's own progress output or whether the output file is still growing. There the heartbeat degrades to artefact growth, but at least silence stops passing for health.
+
+## 6 Cover the failure paths
 
 A monitor that only reports success is not a monitor. Cover at least three cases:
 
@@ -58,13 +72,13 @@ A monitor that only reports success is not a monitor. Cover at least three cases
 
 Any one of these should stop the run and report, rather than waiting for the timeout.
 
-## 6 Two tool limits
+## 7 Two tool limits
 
 **Git Bash has no `pgrep`** (Git for Windows, 2026). Use `ps -W`, or simply watch the artefact files — the latter is more reliable.
 
 **`tail -f` never exits.** Using it to wait for "one notification" hangs forever; a one-shot notification needs a background loop with a deadline.
 
-## 7 A reusable skeleton
+## 8 A reusable skeleton
 
 Artefact polling with a deadline:
 
@@ -79,9 +93,36 @@ done
 
 Three properties: a deadline (no infinite spinning), watching artefacts rather than processes, and exiting as soon as the condition is met.
 
-## 8 Rule of thumb
+The heartbeat version has two sides. The worker refreshes the timestamp inside its loop and drops a completion marker at the end:
 
-After starting a long task, ask: **if it stalled right now, how long until I noticed?** If the answer is "when the completion notice arrives", add a per-batch progress monitor.
+```bash
+date +%s > out/.heartbeat
+while read -r item; do
+  handle "$item"
+  date +%s > out/.heartbeat
+done < items.txt
+touch out/.done
+```
+
+The monitor only compares the heartbeat age, and exits normally when it sees the completion marker:
+
+```bash
+while :; do
+  [ -f out/.done ] && { echo DONE; exit 0; }
+  hb=$(cat out/.heartbeat 2>/dev/null) || hb=0
+  age=$(( $(date +%s) - hb ))
+  if [ "$age" -gt 180 ]; then
+    echo "STALL ${age}s"; exit 1
+  fi
+  sleep 30
+done
+```
+
+The heartbeat file is a few bytes, so overwriting it is cheap; a fast loop can also write every five seconds — it only answers "still moving", not "how far".
+
+## 9 Rule of thumb
+
+After starting a long task, ask: **if it stalled right now, how long until I noticed?** If the answer is "when the completion notice arrives", add a per-batch progress monitor; if the batches still leave long silences, have the task write a heartbeat from its own loop and the answer drops to one heartbeat interval.
 
 ## References
 
