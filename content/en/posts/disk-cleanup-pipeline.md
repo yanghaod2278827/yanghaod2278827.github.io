@@ -1,7 +1,7 @@
 ---
 title: Disk cleanup is not about deleting the biggest files
 slug: disk-cleanup-pipeline
-date: 2026-12-08T21:30:00+08:00
+date: 2026-12-08T16:30:00+08:00
 tags: ["Disk Management", "Python", "Video Transcoding", "Automation"]
 categories: ["Tools"]
 cover:

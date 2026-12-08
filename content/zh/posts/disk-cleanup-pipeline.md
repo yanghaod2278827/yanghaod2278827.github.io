@@ -1,7 +1,7 @@
 ---
 title: 磁盘清理不是删大文件：一套可复用的分析管线
 slug: disk-cleanup-pipeline
-date: 2026-12-08T21:30:00+08:00
+date: 2026-12-08T16:30:00+08:00
 tags: ["磁盘管理", "Python", "视频转码", "自动化"]
 categories: ["工具"]
 cover:
