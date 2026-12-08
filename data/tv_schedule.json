@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 09:19",
+ "updated": "2026-12-08 09:10",
  "weeks": [
   {
    "key": "prev",
@@ -25,90 +25,6 @@
        ],
        "ep_name": "第 7 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 1,
-       "badge": "新剧首播",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 1 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 2,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 2 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 3,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 3 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 4,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 4 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 5,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 5 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 6,
-       "badge": "季终",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 6 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
        "date": "2026-11-30",
        "kind": "tv"
       },
@@ -188,20 +104,6 @@
        ],
        "ep_name": "不安心理",
        "url": "https://movie.douban.com/subject/36809268/",
-       "date": "2026-12-01",
-       "kind": "tv"
-      },
-      {
-       "cn": "与星共舞",
-       "title": "Dancing with the Stars",
-       "season": 35,
-       "episode": 13,
-       "badge": "季终",
-       "platforms": [
-        "Disney+"
-       ],
-       "ep_name": "第 13 集",
-       "url": "https://www.themoviedb.org/tv/1508?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
       },
@@ -344,6 +246,35 @@
        "url": "https://www.themoviedb.org/tv/294607?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
+      },
+      {
+       "cn": "良药苦口",
+       "title": "Best Medicine",
+       "season": 2,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Hulu",
+        "Netflix"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/291084?language=zh-CN",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "Outer Banks: Fireplace",
+       "title": "Outer Banks: Fireplace",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "",
+       "url": "https://www.justwatch.com/us/movie/outer-banks-fireplace",
+       "date": "2026-12-01",
+       "kind": "movie"
       }
      ]
     },
@@ -398,6 +329,62 @@
        "kind": "tv"
       },
       {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 12 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
        "cn": "Small Town Trouble: Texas",
        "title": "Small Town Trouble: Texas",
        "season": 1,
@@ -436,21 +423,7 @@
         "Hulu"
        ],
        "ep_name": "第 7 集",
-       "url": "https://movie.douban.com/subject/35650735/",
-       "date": "2026-12-02",
-       "kind": "tv"
-      },
-      {
-       "cn": "幸存者",
-       "title": "Survivor",
-       "season": 51,
-       "episode": 11,
-       "badge": "",
-       "platforms": [
-        "Paramount+"
-       ],
-       "ep_name": "今天我的獠牙有点锋利",
-       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
+       "url": "https://www.themoviedb.org/tv/125935?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -656,7 +629,7 @@
         "HBO Max"
        ],
        "ep_name": "第 8 集",
-       "url": "https://movie.douban.com/subject/36731415/",
+       "url": "https://www.themoviedb.org/tv/243875?language=zh-CN",
        "date": "2026-12-03",
        "kind": "tv"
       },
@@ -726,7 +699,22 @@
         "Paramount+"
        ],
        "ep_name": "第 9 集",
-       "url": "https://movie.douban.com/subject/37017952/",
+       "url": "https://www.justwatch.com/us/tv-show/cupertino",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
+       "cn": "버추얼 토크쇼 V+ 음악중심",
+       "title": "버추얼 토크쇼 V+ 음악중심",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "TVING",
+        "Wavve"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/kr/TV-프로그램/beocueol-tokeusyo-v-plus-eumagjungsim",
        "date": "2026-12-03",
        "kind": "tv"
       },
@@ -866,16 +854,113 @@
       },
       {
        "cn": "桃源暗鬼",
-       "title": "Tougen Anki",
+       "title": "도원암귀",
        "season": 2,
        "episode": 10,
        "badge": "",
        "platforms": [
-        "Rakuten Viki",
         "Watcha"
        ],
        "ep_name": "第 10 集",
        "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "吸引",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "深情",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "眷恋",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "爱情",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "背叛",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "焦躁",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 7,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "反抗",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
        "date": "2026-12-04",
        "kind": "tv"
       },
@@ -989,6 +1074,20 @@
        "kind": "tv"
       },
       {
+       "cn": "有爱我们床上谈",
+       "title": "Story Starts from Bed",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "不在床上 怎么谈爱",
+       "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
+       "date": "2026-12-05",
+       "kind": "tv"
+      },
+      {
        "cn": "梦幻之境",
        "title": "Dreamland",
        "season": 1,
@@ -997,7 +1096,7 @@
        "platforms": [
         "Crunchyroll"
        ],
-       "ep_name": "第 8 集",
+       "ep_name": "大人组赛场",
        "url": "https://www.themoviedb.org/tv/204084?language=zh-CN",
        "date": "2026-12-05",
        "kind": "tv"
@@ -1163,7 +1262,23 @@
         "HBO Max"
        ],
        "ep_name": "第 6 集",
-       "url": "https://movie.douban.com/subject/26361853/",
+       "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://movie.douban.com/subject/34834934/",
        "date": "2026-12-06",
        "kind": "tv"
       },
@@ -1177,7 +1292,7 @@
         "Crunchyroll",
         "Watcha"
        ],
-       "ep_name": "第 9 集",
+       "ep_name": "激战的F",
        "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
        "date": "2026-12-06",
        "kind": "tv"
@@ -1197,14 +1312,14 @@
      "date": "2026-12-07",
      "weekday": "周一",
      "weekday_en": "Mon",
-     "is_today": true,
+     "is_today": false,
      "items": [
       {
        "cn": "Dil Ki Bewafaiyaan",
        "title": "Dil Ki Bewafaiyaan",
        "season": 1,
        "episode": 14,
-       "badge": "季终",
+       "badge": "",
        "platforms": [
         "Hulu"
        ],
@@ -1317,8 +1432,22 @@
      "date": "2026-12-08",
      "weekday": "周二",
      "weekday_en": "Tue",
-     "is_today": false,
+     "is_today": true,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 15,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 15 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
       {
        "cn": "一杆入魂 第一季",
        "title": "Stick",
@@ -1331,6 +1460,20 @@
        ],
        "ep_name": "柏忌夜",
        "url": "https://movie.douban.com/subject/36809268/",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
+      {
+       "cn": "信号",
+       "title": "Signal",
+       "season": 2,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "tvN"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.themoviedb.org/tv/64840",
        "date": "2026-12-08",
        "kind": "tv"
       },
@@ -1389,6 +1532,21 @@
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-08",
        "kind": "tv"
+      },
+      {
+       "cn": "良药苦口",
+       "title": "Best Medicine",
+       "season": 2,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Hulu",
+        "Netflix"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/291084?language=zh-CN",
+       "date": "2026-12-08",
+       "kind": "tv"
       }
      ]
     },
@@ -1425,6 +1583,62 @@
        ],
        "ep_name": "第 9 集",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 13,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 13 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 14,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 14 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 15,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 15 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 16,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 16 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
        "date": "2026-12-09",
        "kind": "tv"
       },
@@ -1467,21 +1681,7 @@
         "Hulu"
        ],
        "ep_name": "第 8 集",
-       "url": "https://movie.douban.com/subject/35650735/",
-       "date": "2026-12-09",
-       "kind": "tv"
-      },
-      {
-       "cn": "幸存者",
-       "title": "Survivor",
-       "season": 51,
-       "episode": 12,
-       "badge": "",
-       "platforms": [
-        "Paramount+"
-       ],
-       "ep_name": "我的时间到了",
-       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
+       "url": "https://www.themoviedb.org/tv/125935?language=zh-CN",
        "date": "2026-12-09",
        "kind": "tv"
       },
@@ -1589,7 +1789,7 @@
         "HBO Max"
        ],
        "ep_name": "第 9 集",
-       "url": "https://movie.douban.com/subject/36731415/",
+       "url": "https://www.themoviedb.org/tv/243875?language=zh-CN",
        "date": "2026-12-10",
        "kind": "tv"
       },
@@ -1743,12 +1943,11 @@
       },
       {
        "cn": "桃源暗鬼",
-       "title": "Tougen Anki",
+       "title": "도원암귀",
        "season": 2,
        "episode": 11,
        "badge": "",
        "platforms": [
-        "Rakuten Viki",
         "Watcha"
        ],
        "ep_name": "第 11 集",
@@ -1827,12 +2026,26 @@
        "cn": "有爱我们床上谈",
        "title": "Story Starts from Bed",
        "season": 1,
-       "episode": 4,
+       "episode": 5,
        "badge": "",
        "platforms": [
         "Rakuten Viki"
        ],
-       "ep_name": "不在床上 怎么谈爱",
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
+       "cn": "有爱我们床上谈",
+       "title": "Story Starts from Bed",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 6 集",
        "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
        "date": "2026-12-12",
        "kind": "tv"
@@ -1969,7 +2182,23 @@
         "HBO Max"
        ],
        "ep_name": "第 7 集",
-       "url": "https://movie.douban.com/subject/26361853/",
+       "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://movie.douban.com/subject/34834934/",
        "date": "2026-12-13",
        "kind": "tv"
       },
@@ -1983,7 +2212,7 @@
         "Crunchyroll",
         "Watcha"
        ],
-       "ep_name": "第 10 集",
+       "ep_name": "黄金的F",
        "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
        "date": "2026-12-13",
        "kind": "tv"
@@ -2009,12 +2238,12 @@
        "cn": "信号",
        "title": "Signal",
        "season": 2,
-       "episode": 3,
+       "episode": 4,
        "badge": "",
        "platforms": [
         "tvN"
        ],
-       "ep_name": "第 3 集",
+       "ep_name": "第 4 集",
        "url": "https://www.themoviedb.org/tv/64840",
        "date": "2026-12-14",
        "kind": "tv"
@@ -2116,12 +2345,12 @@
        "cn": "信号",
        "title": "Signal",
        "season": 2,
-       "episode": 4,
+       "episode": 5,
        "badge": "",
        "platforms": [
         "tvN"
        ],
-       "ep_name": "第 4 集",
+       "ep_name": "第 5 集",
        "url": "https://www.themoviedb.org/tv/64840",
        "date": "2026-12-15",
        "kind": "tv"
@@ -2207,6 +2436,62 @@
        "kind": "tv"
       },
       {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 17,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 17 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 18,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 18 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 19,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 19 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 20,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 20 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
        "cn": "Small Town Trouble: Texas",
        "title": "Small Town Trouble: Texas",
        "season": 1,
@@ -2231,20 +2516,6 @@
        ],
        "ep_name": "第 58 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
-       "date": "2026-12-16",
-       "kind": "tv"
-      },
-      {
-       "cn": "幸存者",
-       "title": "Survivor",
-       "season": 51,
-       "episode": 13,
-       "badge": "季终",
-       "platforms": [
-        "Paramount+"
-       ],
-       "ep_name": "第 13 集",
-       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
        "date": "2026-12-16",
        "kind": "tv"
       },
@@ -2408,12 +2679,11 @@
       },
       {
        "cn": "桃源暗鬼",
-       "title": "Tougen Anki",
+       "title": "도원암귀",
        "season": 2,
        "episode": 12,
        "badge": "",
        "platforms": [
-        "Rakuten Viki",
         "Watcha"
        ],
        "ep_name": "第 12 集",
@@ -2492,12 +2762,26 @@
        "cn": "有爱我们床上谈",
        "title": "Story Starts from Bed",
        "season": 1,
-       "episode": 5,
+       "episode": 7,
        "badge": "",
        "platforms": [
         "Rakuten Viki"
        ],
-       "ep_name": "第 5 集",
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
+       "date": "2026-12-19",
+       "kind": "tv"
+      },
+      {
+       "cn": "有爱我们床上谈",
+       "title": "Story Starts from Bed",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Rakuten Viki"
+       ],
+       "ep_name": "第 8 集",
        "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
        "date": "2026-12-19",
        "kind": "tv"
@@ -2634,7 +2918,23 @@
         "HBO Max"
        ],
        "ep_name": "第 8 集",
-       "url": "https://movie.douban.com/subject/26361853/",
+       "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://movie.douban.com/subject/34834934/",
        "date": "2026-12-20",
        "kind": "tv"
       },
@@ -2659,31 +2959,22 @@
   }
  ],
  "unresolved": [
-  "FROM",
-  "The Body",
-  "Black Doves",
-  "Yellowjackets",
-  "The Diplomat",
-  "Nobody Wants This",
-  "The Altruists",
-  "Best Medicine",
+  "The Story Untold",
   "My Sibling's Romance",
   "로스트10",
-  "햇빛속으로 ",
+  "대탈출",
   "The Art of Deception",
-  "Sacred Jewel",
+  "Sinui Guseul",
   "Loveless Heroine",
   "One for All, All for Murder",
-  "The Story Untold",
+  "너땜시 산다이",
   "하지 못한 말",
-  "유일무이 로맨스",
-  "밑도 끝도 없이, 너다",
-  "결이 다른 전쟁사",
-  "동절기",
+  "스피드퀸",
   "책책책! 책을 읽읍시다 리턴즈",
-  "산독기 프로젝트",
-  "미스틱: 내일의 스타를 조각하다",
+  "런 투게더",
+  "알수록 맛있는 입문학",
+  "어른왕자",
   "심기 : 더블 셔플",
-  "상공주"
+  "미스틱: 내일의 스타를 조각하다"
  ]
 }
