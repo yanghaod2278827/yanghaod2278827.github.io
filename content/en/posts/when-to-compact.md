@@ -2,7 +2,7 @@
 title: Should you compact at half the window? I measured 90 days of my own usage
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-06
+lastmod: 2026-12-09
 tags: ["Claude Code", "Context Window", "Measurements"]
 categories: ["Tools"]
 cover:
@@ -23,9 +23,42 @@ I had a feeling that long sessions get slower, and that the answers get worse ne
 
 Then I parsed 90 days of transcripts: **798 sessions, 44,402 turns**, each with its real context size and round-trip time. The data was worse than the feeling.
 
-## 2 Latency climbs continuously
+## 2 Four questions first
 
-**Table 1　Turns, latency and throughput by context range**
+A question like "when should I compact?" tempts you to start with a single chart. It is better to split it first.
+
+**Table 1　Four questions this post answers**
+
+| # | Question | Test | Answer |
+|:--|:--|:--|:--|
+| Q1 | Does latency jump at some point? | Median and P90 by bucket | No. It climbs continuously; the median doubles at 200K |
+| Q2 | Is the slowdown caused by context or by server load? | Within-session pairing | Above 300K is 2.45× below 150K |
+| Q3 | Does compaction help, and was I doing it late? | 25 turns before and after | All 17 events got faster; 16 happened above 545K |
+| Q4 | Where should the line be, and when should I act? | Thresholds and cost | Compact at 300K, keep 500K as a net; the real trigger is task boundaries |
+
+The first two ask whether the slowdown is real and whether context causes it. The last two ask whether compaction is worth it and when to do it. Section 10 gives the rule of thumb; section 11 lists where these conclusions stop applying.
+
+## 3 Definitions first
+
+- **Context occupancy**: the sum of `input + cache_creation + cache_read` on the last assistant message. Not the transcript file size, and not the turn count — the transcript is the full history and does not shrink after compaction.
+- **Latency**: round-trip time for one turn, from sending the message to receiving the complete reply, including queueing and generation. Not time to first token.
+- **Compaction**: handing the history to the model to summarize, then continuing in the same session. Lossy.
+- **New session**: `/clear` or a fresh session. You carry forward only what you have written to a file. Lossless relative to the history.
+
+Every number below uses these four definitions. Context occupancy takes one snippet:
+
+```python
+u = last_message["usage"]
+ctx = (u["input_tokens"]
+       + u["cache_creation_input_tokens"]
+       + u["cache_read_input_tokens"])
+```
+
+`cache_read_input_tokens` is usually the bulk of it; leaving it out undercounts by an order of magnitude. The status line's `ctx xK/1M` uses the same definition. Take the last record only — never sum the history.
+
+## 4 Latency climbs continuously
+
+**Table 2　Turns, latency and throughput by context range**
 
 | Context | Turns | Median | P90 | Throughput |
 |:--|---:|---:|---:|---:|
@@ -43,7 +76,7 @@ The median **doubles at 200K**. By 500–700K the P90 is 46 seconds and throughp
 
 It is even more concentrated than that: the 10 slowest sessions account for **54.5%** of all waiting. The problem is not "a bit slow on average"; it is a handful of monster sessions.
 
-## 3 Only within-session comparisons count
+## 5 Only within-session comparisons count
 
 Cross-day comparisons are contaminated by server load. So I restricted the comparison to sessions that had at least 10 turns below 150K **and** 10 turns above 300K: 46 sessions qualified.
 
@@ -51,7 +84,7 @@ Within the same session, the median latency above 300K was **2.45×** the median
 
 Same task, same day, same model. The only variable was how much was piled into the window.
 
-## 4 I was compacting far too late
+## 6 Compaction works; my timing did not
 
 In 90 days I compacted 17 times. **16 of them happened above 545K — 13 of those above 860K.** After compaction, what was left? 12–20K.
 
@@ -59,7 +92,7 @@ So each compaction threw away 98% of the content. **Keeping a long session "to p
 
 Does compaction actually help? I compared the 25 turns before and after each event:
 
-**Table 2　Latency and context before and after compaction (25 turns each)**
+**Table 3　Latency and context before and after compaction (25 turns each)**
 
 | Before | After | Context |
 |---:|---:|:--|
@@ -71,7 +104,7 @@ Does compaction actually help? I compared the 25 turns before and after each eve
 
 All 17 were immediately faster. No exceptions. Compaction works; my timing was wrong.
 
-## 5 What about errors?
+## 7 Error rates did not rise; correction phrases did
 
 I expected long contexts to make tool calls fail more often. The data says no: the tool error rate fell from 3.0% to 2.5%, and all 86 API errors happened below 150K — session-start overload and network issues, not context length.
 
@@ -79,11 +112,24 @@ But another signal rises. I counted correction phrases in my own messages ("no",
 
 There is a subtler cost too: **compaction happens when the model is at its least capable.** The Claude Code team puts it plainly: *"due to context rot, the model is at its least intelligent point when compacting."* (Claude Code team, 2026)
 
-## 6 So where should the line be?
+## 8 Four ways to survive a long project
 
-I now use two thresholds:
+Knowing that you should compact is not enough. You also have to answer why the other three options are worse. Here is what my data can actually separate:
 
-**Table 3　Two compaction thresholds and their actions**
+**Table 4　Four ways to handle a long-running session**
+
+| Option | What it keeps | Cost | When it fits |
+|:--|:--|:--|:--|
+| No compaction | The full history | Latency keeps rising (14.8s median at ≥700K), and attention spreads thin | Short tasks, or an unbroken chain of reasoning |
+| Compaction | The key thread, as summarized by the model | One lossy step (12–20K left in my runs), often at the model's least capable moment | The task is unfinished but the conversation must continue |
+| New session | Only the files you choose to read back | You must write the conclusions to disk first | Multi-day, multi-stage projects |
+| Files + new session | Every key conclusion, lossless | Manual curation | The default for long projects |
+
+For months I chose only between the first two rows. The last two are the answer for multi-day work, and the thresholds below only solve a problem inside the second row.
+
+## 9 My thresholds
+
+**Table 5　Two compaction thresholds and their actions**
 
 | Context | Action |
 |:--|:--|
@@ -95,36 +141,30 @@ I now use two thresholds:
 
 Concretely: I lowered the auto-compact window from 900000 to 500000 (the threshold is window − 13,000, so it fires around 487K), and I compact manually around 300K with an explicit hint about what to keep and what to drop.
 
+> Keep: current project paths, conclusions already reached, open tasks.
+> Drop: debugging detours, failed attempts, long tool output.
+
 The estimated saving is about 10% of waiting time at a 500K cap, and about 30% at 300K. But the number is not the important part.
 
-## 7 The real trigger is not a percentage
-
-The Claude Code team's rule of thumb: **start a new task, start a new session** (Claude Code team, 2026).
-
-The reason is simple. Compaction is lossy; `/clear` is not. Compaction lets the model decide what mattered. A new session lets you decide what to carry forward. I have 47 sessions spanning more than 24 hours, the longest 194 hours — for multi-day projects the answer is not to keep compacting, but to write the state into a file and start fresh from that file.
-
-Files are lossless. Summaries are not.
-
-One more thing: cost is not a reason to compact. Cache hit rates stayed above 99% all the way through; a turn at 100–150K cost ¥0.007 and one above 700K cost ¥0.019. A factor of 2.7. **What long contexts cost you is time, not money.**
-
-## 8 Rule of thumb
+## 10 Rule of thumb
 
 Wrap up at 200K, compact at 300K, use 500K only as a safety net. But the question worth asking is not "what percentage am I at" — it is "**is this piece of work finished?**"
 
-## 9 Appendix: reading the current context size accurately
+The Claude Code team's rule of thumb: **start a new task, start a new session** (Claude Code team, 2026). The reason is simple. Compaction is lossy; `/clear` is not. Compaction lets the model decide what mattered. A new session lets you decide what to carry forward. I have 47 sessions spanning more than 24 hours, the longest 194 hours — for multi-day projects the answer is not to keep compacting, but to write the state into a file and start fresh from that file.
 
-To decide whether to compact, you first need to know how much is in the window. Do not estimate from turn count or transcript file size — the file is the full history and does not shrink after compaction.
+**Files are lossless. Summaries are not.**
 
-Read the `usage` of the **last assistant record**:
+One more thing: cost is not a reason to compact. Cache hit rates stayed above 99% all the way through; a turn at 100–150K cost ¥0.007 and one above 700K cost ¥0.019. A factor of 2.7. **What long contexts cost you is time, not money.**
 
-```python
-u = last_message["usage"]
-ctx = (u["input_tokens"]
-       + u["cache_creation_input_tokens"]
-       + u["cache_read_input_tokens"])
-```
+## 11 Limits and open questions
 
-`cache_read_input_tokens` is usually the bulk of it; leaving it out undercounts by an order of magnitude. The status line's `ctx xK/1M` uses the same definition. Take the last record only — never sum the history.
+These conclusions have a clear scope. Using them outside it will mislead you:
+
+1. **One machine, one model.** The sample is 90 days of transcripts from one machine and one model with a 1M window. Change either and the 200K/300K turning points may move; they need to be re-measured.
+2. **Latency includes server-side queueing.** Cross-day numbers are not comparable. I controlled for confounding with within-session pairs (46 sessions), but there was no randomization and no repeated trial, so the causal claim is bounded.
+3. **I measured speed and tool errors, not answer quality.** There is no independent evaluation of whether compacted answers are better. "Faster after compaction" does not mean "more accurate after compaction."
+4. **The correction-phrase sample is 27 events.** It is directional evidence only, not enough to support a strong claim that long context makes people easier to mislead.
+5. **API calls and other clients are not covered.** The results hold for Claude Code sessions and should not be generalized to every LLM workflow.
 
 ## References
 
