@@ -52,17 +52,6 @@
       "count": 1
     },
     {
-      "title": "claude-worklog-dida",
-      "film": "",
-      "text": "",
-      "link": "https://github.com/yanghaod2278827/claude-worklog-dida/compare/1d015458ab...273139a115",
-      "date": "2026-12-04 18:46",
-      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
-      "source": "github",
-      "source_label": "GitHub",
-      "count": 1
-    },
-    {
       "title": "重新评价：接近终点",
       "film": "",
       "text": "补了 4 星；短评有改动",
@@ -431,6 +420,28 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1wy421v7EN",
       "date": "2024-03-09 14:44",
+      "image": "",
+      "source": "bilibili",
+      "source_label": "B站",
+      "count": 1
+    },
+    {
+      "title": "【延时摄影】黄昏转黑夜，日落与车流",
+      "film": "",
+      "text": "",
+      "link": "https://www.bilibili.com/video/BV1dN4y147CA",
+      "date": "2023-12-22 22:42",
+      "image": "",
+      "source": "bilibili",
+      "source_label": "B站",
+      "count": 1
+    },
+    {
+      "title": "【延时摄影】华大窗外日落时分",
+      "film": "",
+      "text": "华侨大学窗外日落时分全景延时摄影",
+      "link": "https://www.bilibili.com/video/BV1AN4y187v7",
+      "date": "2023-12-18 22:32",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
