@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 09:10",
+ "updated": "2026-12-09 09:11",
  "weeks": [
   {
    "key": "prev",
@@ -25,6 +25,90 @@
        ],
        "ep_name": "第 7 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "date": "2026-11-30",
+       "kind": "tv"
+      },
+      {
+       "cn": "Melbourne Mates",
+       "title": "Melbourne Mates",
+       "season": 1,
+       "episode": 6,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
        "date": "2026-11-30",
        "kind": "tv"
       },
@@ -145,7 +229,7 @@
         "Hulu"
        ],
        "ep_name": "你拥有美好的人生",
-       "url": "https://movie.douban.com/subject/37090323/",
+       "url": "https://www.themoviedb.org/tv/275139?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
       },
@@ -550,62 +634,6 @@
        "kind": "tv"
       },
       {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 5,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 5 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-03",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 6,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 6 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-03",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 7,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 7 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-03",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 8,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 8 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-03",
-       "kind": "tv"
-      },
-      {
        "cn": "Dil Ki Bewafaiyaan",
        "title": "Dil Ki Bewafaiyaan",
        "season": 1,
@@ -676,20 +704,6 @@
        "kind": "tv"
       },
       {
-       "cn": "妈妈发疯了",
-       "title": "Mission: Mompossible",
-       "season": 1,
-       "episode": 49,
-       "badge": "",
-       "platforms": [
-        "Kocowa"
-       ],
-       "ep_name": "第 49 集",
-       "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
-       "date": "2026-12-03",
-       "kind": "tv"
-      },
-      {
        "cn": "库比蒂诺",
        "title": "Cupertino",
        "season": 1,
@@ -699,7 +713,7 @@
         "Paramount+"
        ],
        "ep_name": "第 9 集",
-       "url": "https://www.justwatch.com/us/tv-show/cupertino",
+       "url": "https://movie.douban.com/subject/37017952/",
        "date": "2026-12-03",
        "kind": "tv"
       },
@@ -828,27 +842,27 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 50,
+       "episode": 49,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 50 集",
+       "ep_name": "第 49 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-04",
        "kind": "tv"
       },
       {
-       "cn": "宝可梦 地平线",
-       "title": "포켓몬스터: 리코와 로드의 모험",
+       "cn": "我独自生活",
+       "title": "I Live Alone",
        "season": 1,
-       "episode": 160,
+       "episode": 676,
        "badge": "",
        "platforms": [
-        "Watcha"
+        "Kocowa"
        ],
-       "ep_name": "梦子和罗伊的歌",
-       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
+       "ep_name": "第 676 集",
+       "url": "https://www.themoviedb.org/tv/65282?language=zh-CN",
        "date": "2026-12-04",
        "kind": "tv"
       },
@@ -863,104 +877,6 @@
        ],
        "ep_name": "第 10 集",
        "url": "https://www.themoviedb.org/tv/253811?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 1,
-       "badge": "新剧首播",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "吸引",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 2,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "深情",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 3,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "眷恋",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 4,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "爱情",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 5,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "背叛",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 6,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "焦躁",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
-       "date": "2026-12-04",
-       "kind": "tv"
-      },
-      {
-       "cn": "相爱的重量",
-       "title": "All The Love Our Hearts Carry",
-       "season": 1,
-       "episode": 7,
-       "badge": "季终",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "反抗",
-       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
        "date": "2026-12-04",
        "kind": "tv"
       },
@@ -1204,7 +1120,21 @@
         "Paramount+"
        ],
        "ep_name": "第 9 集",
-       "url": "https://movie.douban.com/subject/35932177/",
+       "url": "https://www.themoviedb.org/tv/211288?language=zh-CN",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
+       "cn": "拣选",
+       "title": "The Chosen",
+       "season": 6,
+       "episode": 6,
+       "badge": "季终",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://movie.douban.com/subject/35208615/",
        "date": "2026-12-06",
        "kind": "tv"
       },
@@ -1221,6 +1151,20 @@
        ],
        "ep_name": "第 8 集",
        "url": "https://www.themoviedb.org/tv/301354?language=zh-CN",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
+       "cn": "法警小队",
+       "title": "Marshals",
+       "season": 2,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://movie.douban.com/subject/37345229/",
        "date": "2026-12-06",
        "kind": "tv"
       },
@@ -1261,7 +1205,7 @@
        "platforms": [
         "HBO Max"
        ],
-       "ep_name": "第 6 集",
+       "ep_name": "众人焦点",
        "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
        "date": "2026-12-06",
        "kind": "tv"
@@ -1366,7 +1310,7 @@
         "Peacock"
        ],
        "ep_name": "第 5 集",
-       "url": "https://movie.douban.com/subject/36413488/",
+       "url": "https://www.themoviedb.org/tv/251941?language=zh-CN",
        "date": "2026-12-07",
        "kind": "tv"
       },
@@ -1374,12 +1318,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 51,
+       "episode": 50,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 51 集",
+       "ep_name": "第 50 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-07",
        "kind": "tv"
@@ -1432,7 +1376,7 @@
      "date": "2026-12-08",
      "weekday": "周二",
      "weekday_en": "Tue",
-     "is_today": true,
+     "is_today": false,
      "items": [
       {
        "cn": "Dil Ki Bewafaiyaan",
@@ -1445,6 +1389,62 @@
        ],
        "ep_name": "第 15 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
+      {
+       "cn": "The Elite: Army Rangers",
+       "title": "The Elite: Army Rangers",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/the-elite-army-rangers",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
+      {
+       "cn": "The Elite: Army Rangers",
+       "title": "The Elite: Army Rangers",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/the-elite-army-rangers",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
+      {
+       "cn": "The Elite: Army Rangers",
+       "title": "The Elite: Army Rangers",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/the-elite-army-rangers",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
+      {
+       "cn": "The Elite: Army Rangers",
+       "title": "The Elite: Army Rangers",
+       "season": 1,
+       "episode": 4,
+       "badge": "季终",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/the-elite-army-rangers",
        "date": "2026-12-08",
        "kind": "tv"
       },
@@ -1500,7 +1500,7 @@
        "platforms": [
         "Disney+"
        ],
-       "ep_name": "第 1 集",
+       "ep_name": "卫兵交接",
        "url": "https://movie.douban.com/subject/35169965/",
        "date": "2026-12-08",
        "kind": "tv"
@@ -1514,7 +1514,7 @@
        "platforms": [
         "Disney+"
        ],
-       "ep_name": "第 2 集",
+       "ep_name": "卷发女孩",
        "url": "https://movie.douban.com/subject/35169965/",
        "date": "2026-12-08",
        "kind": "tv"
@@ -1523,12 +1523,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 52,
+       "episode": 51,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 52 集",
+       "ep_name": "第 51 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-08",
        "kind": "tv"
@@ -1554,7 +1554,7 @@
      "date": "2026-12-09",
      "weekday": "周三",
      "weekday_en": "Wed",
-     "is_today": false,
+     "is_today": true,
      "items": [
       {
        "cn": "Andrew Tate: Toxic Empire",
@@ -1660,12 +1660,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 53,
+       "episode": 52,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 53 集",
+       "ep_name": "第 52 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-09",
        "kind": "tv"
@@ -1720,62 +1720,6 @@
        ],
        "ep_name": "第 10 集",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 9,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 9 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 10,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 10 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 11,
-       "badge": "",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 11 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "Dhai Chaal",
-       "title": "Dhai Chaal",
-       "season": 1,
-       "episode": 12,
-       "badge": "季终",
-       "platforms": [
-        "Hulu"
-       ],
-       "ep_name": "第 12 集",
-       "url": "https://www.justwatch.com/us/tv-show/dhai-chaal",
        "date": "2026-12-10",
        "kind": "tv"
       },
@@ -1839,12 +1783,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 54,
+       "episode": 53,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 54 集",
+       "ep_name": "第 53 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1917,27 +1861,27 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 55,
+       "episode": 54,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 55 集",
+       "ep_name": "第 54 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-11",
        "kind": "tv"
       },
       {
-       "cn": "宝可梦 地平线",
-       "title": "포켓몬스터: 리코와 로드의 모험",
+       "cn": "我独自生活",
+       "title": "I Live Alone",
        "season": 1,
-       "episode": 161,
-       "badge": "",
+       "episode": 677,
+       "badge": "季终",
        "platforms": [
-        "Watcha"
+        "Kocowa"
        ],
-       "ep_name": "梦中的百变怪乐园",
-       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
+       "ep_name": "第 677 集",
+       "url": "https://www.themoviedb.org/tv/65282?language=zh-CN",
        "date": "2026-12-11",
        "kind": "tv"
       },
@@ -2258,7 +2202,7 @@
         "Peacock"
        ],
        "ep_name": "第 6 集",
-       "url": "https://movie.douban.com/subject/36413488/",
+       "url": "https://www.themoviedb.org/tv/251941?language=zh-CN",
        "date": "2026-12-14",
        "kind": "tv"
       },
@@ -2266,12 +2210,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 56,
+       "episode": 55,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 56 集",
+       "ep_name": "第 55 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-14",
        "kind": "tv"
@@ -2401,12 +2345,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 57,
+       "episode": 56,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 57 集",
+       "ep_name": "第 56 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-15",
        "kind": "tv"
@@ -2509,12 +2453,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 58,
+       "episode": 57,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 58 集",
+       "ep_name": "第 57 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-16",
        "kind": "tv"
@@ -2603,12 +2547,12 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 59,
+       "episode": 58,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 59 集",
+       "ep_name": "第 58 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-17",
        "kind": "tv"
@@ -2653,27 +2597,13 @@
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
-       "episode": 60,
+       "episode": 59,
        "badge": "",
        "platforms": [
         "Kocowa"
        ],
-       "ep_name": "第 60 集",
+       "ep_name": "第 59 集",
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
-       "date": "2026-12-18",
-       "kind": "tv"
-      },
-      {
-       "cn": "宝可梦 地平线",
-       "title": "포켓몬스터: 리코와 로드의 모험",
-       "season": 1,
-       "episode": 162,
-       "badge": "季终",
-       "platforms": [
-        "Watcha"
-       ],
-       "ep_name": "娜薇是上升伏特攻击队一员",
-       "url": "https://www.themoviedb.org/tv/220150?language=zh-CN",
        "date": "2026-12-18",
        "kind": "tv"
       },
@@ -2963,8 +2893,11 @@
   "My Sibling's Romance",
   "로스트10",
   "대탈출",
+  "햇빛속으로 ",
+  "톰 소여의 모험",
   "The Art of Deception",
   "Sinui Guseul",
+  "Dhai Chaal",
   "Loveless Heroine",
   "One for All, All for Murder",
   "너땜시 산다이",
