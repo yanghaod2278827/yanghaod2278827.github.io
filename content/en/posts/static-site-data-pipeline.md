@@ -2,7 +2,7 @@
 title: Where a static site's data comes from
 slug: static-site-data-pipeline
 date: 2026-11-20
-lastmod: 2026-12-04
+lastmod: 2026-12-09
 tags: ["Hugo", "Automation", "Blogging"]
 categories: ["Meta"]
 cover:
@@ -73,6 +73,14 @@ Search has no backend: the build emits an extra `index.json` (title, summary, fi
 ---
 
 The design in one line: **scraping is offline, commits only happen on change, and the build stays purely static.** Any one of the three can fail without dragging the other two down.
+
+## 7 Limits and open questions
+
+1. **One machine plus a local RSSHub.** Activity sources depend on local Docker and port 12000; moving machines or going to the cloud means rebuilding that.
+2. **Freshness depends on the task actually running.** A page that looks normal is not proof of updates; the evidence is log timestamps and artefact mtimes. An expired cookie stops updates silently.
+3. **Analytics is the only build-time fetch.** It depends on GitHub Secrets and GoatCounter availability; on failure the old JSON is kept, so the data lags one build.
+4. **The self-feedback exclusion is a repository-level rule.** Any source that would generate new activity from this site's own commits must stay excluded, or the loop returns.
+5. **The search index holds only the first 800 characters.** The second half of long posts is unsearchable, and fuse.js behaviour at hundreds of posts is untested.
 
 ## References
 

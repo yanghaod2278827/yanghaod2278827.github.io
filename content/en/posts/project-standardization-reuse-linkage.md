@@ -2,7 +2,7 @@
 title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
-lastmod: 2026-12-04
+lastmod: 2026-12-09
 tags: ["Knowledge Management", "Automation", "Claude Code"]
 categories: ["Tools"]
 cover:
@@ -131,6 +131,16 @@ Anti-patterns are just as clear: init before there is anything to standardize; p
 Standardization makes a project inheritable; reuse makes the same work happen once; linkage connects projects through contracts rather than memory. `/init` and scaffolds only pay off after the structure is already clear in your head.
 
 The point is making the **next cold start cheap**. Project management is not about recording work; it is about driving the cost of re-understanding it toward zero.
+
+## 11 Limits and open questions
+
+The setup rests on narrower assumptions than the article suggests:
+
+1. **One person, one machine, plain files.** The five-part skeleton assumes a single maintainer, a local file system, and sessions that can read files. With a team, enforced CI, or multiple machines, the rules must become versioned configuration and code review.
+2. **The promotion rule is a heuristic.** "A second consumer appears and the interface is stable" has no numeric threshold; the rework risk of extracting early is still a judgment call.
+3. **The numbers drift.** 53 projects, 32 `CLAUDE.md` files, 200 memory files and 15 scheduled tasks are a snapshot from 2026-11-30, not constants.
+4. **Linkage assumes shared ownership.** File contracts require both sides to be able to edit files; across organizations or third-party repositories, only public APIs or mirrors work.
+5. **Long-term cost was not measured.** Standardization takes time; with few projects or one-off work, the skeleton can cost more than it saves.
 
 ## References
 

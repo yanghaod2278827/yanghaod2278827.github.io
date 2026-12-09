@@ -2,7 +2,7 @@
 title: Why AI web agents fail on the last mile
 slug: web-automation-interaction-graph
 date: 2026-11-30T11:40:00+08:00
-lastmod: 2026-12-04
+lastmod: 2026-12-09
 tags: ["AI Agents", "Web Automation", "Browser"]
 categories: ["Tools"]
 cover:
@@ -21,13 +21,35 @@ summary: When an agent drives a browser, the problem is usually blamed on the mo
 
 Making a program operate a web page is an old problem that LLMs have recently revived. Starting from one concrete research framework and my own failures on application forms, this article asks where the bottleneck actually sits.
 
-## 2 Three symptoms
+## 2 Four questions first
+
+Discussions of this topic tend to stall at "is the model good enough". Split the question first:
+
+**Table 1　Four questions this post answers**
+
+| # | Question | Test | Section |
+|:--|:--|:--|:--|
+| Q1 | Where do failures actually happen? | Share of retrieval vs execution errors | §3 |
+| Q2 | Can navigation be made simpler? | Build the graph offline, turn navigation into retrieval | §4 |
+| Q3 | What do the competing routes cost? | Search / structure / process evaluation | §5 |
+| Q4 | What rules transfer to my own work? | Four failures mapped to five rules | §6–§7 |
+
+The first two ask where the bottleneck is and how to route around it; the last two ask what others chose and what I can take away. The rule of thumb is in §8; scope is in §9.
+
+## 3 Three symptoms and two ledgers
 
 Whether it is a classic RPA script or an LLM agent, automating a web page tends to fail in one of three ways: **it cannot find** an element that is clearly on screen, **it clicks the wrong copy** of a same-named control, or **the save silently does not stick** — success toast, empty record.
 
 The intuitive explanation is "the model is not smart enough". The WebNavigator paper (Zhang et al., 2026) offers a different split: **separate finding the page from acting on it.**
 
-## 3 What the paper does
+Two definitions first:
+
+- **Navigation (retrieval)**: getting from the current page to the target page.
+- **Execution**: performing an action on the target page and confirming that state actually changed.
+
+Every failure share below is classified into these two buckets; readiness predicates and read-back verification both live in the execution bucket.
+
+## 4 What the paper does: build the graph offline
 
 The authors (Zhang et al., 2026) name the underlying condition *topological blindness*: the agent sees only the current screen and has no idea of the site's global structure, so it explores by trial and error.
 
@@ -35,11 +57,23 @@ Their fix is to crawl the site once and build an **interaction graph** — nodes
 
 The numbers are blunt: 72.9% success on multi-site tasks, and of the failures, **retrieval accounts for 12.4% while execution accounts for 58.7%** — the agent reached the right page and still filled it in wrong.
 
-## 4 Related work
+## 5 How the three routes compare
 
-The literature runs in three strands. **Benchmarks**: WebArena set the reproducible standard, WorkArena moved it into enterprise software (Drouin et al., 2024), and Online-Mind2Web then showed that offline scores overstate real capability across 136 live sites (Xue et al., 2025). **Navigation**: one camp searches online (MCTS, reflection), another externalizes site structure — WebWalker traverses multi-level subpages (Wu et al., 2025), WebNavigator builds an interaction graph. **Execution**: process-level studies, from hierarchical failure analysis to WebStep's semantic state tracking, converge on the same conclusion — low-level execution is the dominant bottleneck (Aghzal et al., 2026; Chung et al., 2026). WebNavigator sits on the "structure" side, and its self-reported execution share agrees with those independent evaluations.
+The literature runs in three strands: **online search**, **externalized structure**, and **process-level execution evaluation**. They are not substitutes; each answers a different question.
 
-## 5 My failures, mapped
+**Table 2　Trade-offs of the three routes**
+
+| Route (representative work) | What it solves | Cost / limit |
+|:--|:--|:--|
+| Online search (MCTS, reflection) | Adapts to unseen sites | Slow; offline scores overstate |
+| Structure (WebWalker, WebNavigator) | Navigation becomes retrieval | 2–317 min/site; redesigns need patching |
+| Process evaluation (hierarchical analysis, WebStep) | Locates the execution bottleneck | Diagnoses only; no policy |
+
+Benchmarks belong in the comparison too: WebArena set the reproducible standard, WorkArena moved it into enterprise software (Drouin et al., 2024), and Online-Mind2Web then showed across 136 live sites that offline scores overstate real capability — an "illusion of progress" (Xue et al., 2025).
+
+WebNavigator sits on the "structure" side, and its self-reported execution share agrees with independent process-level evaluations (Aghzal et al., 2026; Chung et al., 2026) — **low-level execution is the dominant bottleneck.** That also explains why simply switching to a bigger model often turns "cannot find" into "clicks the wrong thing".
+
+## 6 My failures, mapped
 
 Every pitfall I hit automating a large enterprise form fits a section of that paper.
 
@@ -51,7 +85,7 @@ Every pitfall I hit automating a large enterprise form fits a section of that pa
 
 **Drifting indices.** Adding one row invalidated every positional selector. The paper grounds elements by their XPath, and hashes structure so any DOM change is simply a new node.
 
-## 6 General rules
+## 7 Five transferable rules
 
 Independent of any particular site:
 
@@ -61,11 +95,19 @@ Independent of any particular site:
 4. **Block irreversible actions** — delete, submit, pay — during exploration, and require human confirmation at execution. This is the paper's block list and human-in-the-loop, in practice.
 5. **Build the map once, reuse it.** Graph construction takes 2–317 minutes per site but is deterministic and reusable. Worth it for recurring workflows, not for one-off tasks.
 
-## 7 Rule of thumb
+## 8 Rule of thumb
 
 **Define state first; never trust a save you have not read back.** The hard part of web automation is not navigation but execution, and execution is about readiness predicates and verification — not a bigger model.
 
-Two limits: pages rendered on canvas expose no parseable structure; and the graph tells you *where* to act, never *what* to enter — semantics remain human work.
+## 9 Limits and open questions
+
+The method has a clear failure zone:
+
+1. **Canvas-rendered pages expose no parseable structure.** Neither the interaction graph nor DOM predicates apply; the fallback is coordinate clicking or a vision model.
+2. **It solves "where to act", not "what to enter".** Field semantics — whether "direction" means a programme name or a research topic — remain human work.
+3. **The paper's numbers were not reproduced here.** 72.9%, 12.4% and 58.7% come from its evaluation environment; I only mapped my experience qualitatively and did not run the same benchmark.
+4. **Graph cost and freshness.** 2–317 minutes per site is not worth it for low-frequency tasks, and after a site redesign the old nodes and edges go stale and need patching.
+5. **Offline scores overstate real capability** (Xue et al., 2025). Validate on live sites before deployment; a benchmark score alone is not enough.
 
 ## References
 

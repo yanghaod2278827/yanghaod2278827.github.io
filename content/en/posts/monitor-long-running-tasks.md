@@ -2,7 +2,7 @@
 title: Don't just wait for the completion notification
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
-lastmod: 2026-12-08T11:45:00+08:00
+lastmod: 2026-12-09
 tags: ["Claude Code", "Automation", "Long-running Tasks"]
 categories: ["Tools"]
 cover:
@@ -123,6 +123,14 @@ The heartbeat file is a few bytes, so overwriting it is cheap; a fast loop can a
 ## 9 Rule of thumb
 
 After starting a long task, ask: **if it stalled right now, how long until I noticed?** If the answer is "when the completion notice arrives", add a per-batch progress monitor; if the batches still leave long silences, have the task write a heartbeat from its own loop and the answer drops to one heartbeat interval.
+
+## 10 Limits and open questions
+
+1. **Heartbeats need a loop.** A single `ffmpeg` call or solver run has nowhere to write one; fall back to the tool's own progress output or check whether the output file is still growing.
+2. **The threshold is empirical.** 180 seconds is 2–3× the heartbeat interval; slow requests, GC and disk stalls will cause false alarms. Confirm manually before killing anything.
+3. **The monitor itself needs a deadline.** `tail -f` and unbounded polling never exit; check for leftover processes after the script returns.
+4. **Cross-machine, container and scheduled-task cases are not covered.** PIDs and file-system namespaces differ; the heartbeat file must live on a path both sides can see.
+5. **A heartbeat proves movement, not correctness.** Output still needs downstream verification.
 
 ## References
 

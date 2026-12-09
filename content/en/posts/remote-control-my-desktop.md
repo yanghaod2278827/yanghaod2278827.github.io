@@ -2,7 +2,7 @@
 title: Remote-controlling my own desktop from a phone
 slug: remote-control-my-desktop
 date: 2026-11-20
-lastmod: 2026-12-04
+lastmod: 2026-12-09
 tags: ["Remote access", "Tailscale", "Tools"]
 categories: ["Tools"]
 cover:
@@ -66,6 +66,14 @@ Which is exactly why the second channel exists: when ToDesk drops, the lightweig
 ---
 
 Almost all of the complexity here is about *staying reachable*; installing the tools is a rounding error. Remote access is an operations problem, not a software one.
+
+## 6 Limits and open questions
+
+1. **Security boundary.** SSH should be exposed only inside the Tailscale network; never map port 22 directly to the public internet. Strength depends on the account and key.
+2. **Vendor dependency.** ToDesk's privacy screen and virtual display depend on its servers and a paid plan; if the service is down, only the SSH command channel remains.
+3. **A physical limit software cannot fix.** Closing the lid blocks the Wi-Fi antenna; a weak signal makes remote sessions lag.
+4. **The steps are Windows 11-specific.** Power and SSH configuration differ on Linux and macOS; do not copy them blindly.
+5. **Long unattended operation is unverified.** Whether Tailscale and SSH recover after system updates or driver reboots still needs periodic checks.
 
 ## References
 
