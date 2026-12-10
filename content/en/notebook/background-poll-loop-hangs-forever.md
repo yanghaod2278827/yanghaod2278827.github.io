@@ -2,6 +2,7 @@
 title: A background poll loop that spun for two hours and forty-five minutes
 slug: background-poll-loop-hangs-forever
 date: 2026-11-20
+lastmod: 2026-12-10
 tags: ["Automation"]
 summary: An until/while + sleep loop waiting on a product file never errors and never burns CPU — but one rename later the condition can never be true again, and only enumerating process command lines will show it.
 ---
@@ -65,4 +66,4 @@ Long-running "services" leak the same way: a solver left resident holds a licens
 
 > A background job is only safe when you can state **when it must end**.
 
-"Until the condition holds" is not an answer — conditions can be permanently false. A hard bound, a signal that does not depend on naming, and an end-of-task process sweep: all three, or it is not really launched safely.
+"Until the condition holds" is not an answer — conditions can be permanently false. A hard bound, a signal that does not depend on naming, and an end-of-task process sweep: all three, or it is not really launched safely. The positive version — per-batch progress plus a heartbeat — is in [don't just wait for the completion notification](/en/posts/2026/12/monitor-long-running-tasks/).

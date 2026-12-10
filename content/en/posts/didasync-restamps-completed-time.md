@@ -2,6 +2,7 @@
 title: Why a months-old to-do showed up as completed today
 slug: didasync-restamps-completed-time
 date: 2026-12-06T12:00:00+08:00
+lastmod: 2026-12-10
 tags: ["Knowledge Management"]
 categories: ["Tools"]
 cover:
@@ -36,7 +37,7 @@ It appeared on two consecutive days, which rules out a one-off write error and p
 
 First, local automation. Across every Claude transcript, the task id appears only inside **read-only query results**; no `batch_update_tasks` or `update_task` call ever carries it. The logging pipeline did not touch it.
 
-Second, model fabrication. The pipeline's prompt forbids citing items the scripts did not compute, and the anomalous id matches the Dida365 server — it is not generated text.
+Second, model fabrication. [The pipeline](/en/posts/2026/11/claude-worklog-dida/)'s prompt forbids citing items the scripts did not compute, and the anomalous id matches the Dida365 server — it is not generated text.
 
 That leaves the one process still running: Obsidian's sync plugin.
 

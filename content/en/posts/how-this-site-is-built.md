@@ -2,7 +2,7 @@
 title: How this site is built
 slug: how-this-site-is-built
 date: 2026-10-30
-lastmod: 2026-12-04
+lastmod: 2026-12-10
 tags: ["Site Building"]
 categories: ["Meta"]
 cover:
@@ -47,7 +47,7 @@ The theme is **vendored into the repo** (`themes/PaperMod/`, not a submodule): C
 | Media charts | written daily by the `影视热榜监控` project into `data/media_charts.json` |
 | Pageviews, top pages | CI calls the GoatCounter API at build time (read-only token) into `data/analytics.json` |
 
-None of them are typed in by hand. The scraped JSON is committed, so the build reads it directly — **a failed fetch never breaks the build**, the numbers just stay at their last value.
+None of them are typed in by hand. The scraped JSON is committed, so the build reads it directly — **a failed fetch never breaks the build**, the numbers just stay at their last value. The whole pipeline — fetch cadence, failure policy and the feedback loop — is in [where a static site's data comes from](/en/posts/2026/11/static-site-data-pipeline/); rating-scale handling is in [Douban 10, IMDb 10, Letterboxd 5](/en/posts/2026/12/media-rating-scales/).
 
 ## 5 Content layout
 

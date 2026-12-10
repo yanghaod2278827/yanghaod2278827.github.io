@@ -19,7 +19,7 @@ summary: "Douban exposes no edit history: changing a rating or review updates no
 
 ## 1 Introduction
 
-I [sync my Douban watch history](/en/posts/2026/11/static-site-data-pipeline/) to my personal site. One day the activity page showed "re-rated: a film" — a film I had marked in 2018 and had not rewatched recently.
+I [sync my Douban watch history](/en/posts/2026/11/static-site-data-pipeline/) to my personal site. One day the [activity page](/en/activity/) showed "re-rated: a film" — a film I had marked in 2018 and had not rewatched recently.
 
 The problem: Douban exposes no edit history. Changing a rating or a review creates no new broadcast, and the API's time field does not move. The main list fetched by time covers only the latest 45 items, so a decade-old entry is never in the window.
 

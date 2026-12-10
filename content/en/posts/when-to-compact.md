@@ -2,7 +2,7 @@
 title: Should you compact at half the window? I measured 90 days of my own usage
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["Claude Code", "Data Verification"]
 categories: ["Tools"]
 cover:
@@ -54,7 +54,7 @@ ctx = (u["input_tokens"]
        + u["cache_read_input_tokens"])
 ```
 
-`cache_read_input_tokens` is usually the bulk of it; leaving it out undercounts by an order of magnitude. The status line's `ctx xK/1M` uses the same definition. Take the last record only — never sum the history.
+`cache_read_input_tokens` is usually the bulk of it; leaving it out undercounts by an order of magnitude. The [status line](/en/posts/2026/10/why-i-wrote-a-statusline/)'s `ctx xK/1M` uses the same definition. Take the last record only — never sum the history.
 
 ## 4 Latency climbs continuously
 

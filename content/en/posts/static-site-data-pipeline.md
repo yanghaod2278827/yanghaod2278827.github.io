@@ -23,7 +23,7 @@ This continues [the post about how the site is built](/en/posts/2026/10/how-this
 
 ## 2 Seven sources, seven kinds of pain
 
-**GitHub (easy).** Stars and project cards come from the GitHub API. The only wrinkle is that `api.github.com` is TLS-intercepted on this machine and Python's certificate bundle rejects it, so the script falls back to the `gh` CLI when urllib raises a certificate error.
+**GitHub (easy).** Stars and project cards come from the GitHub API. The only wrinkle is that `api.github.com` is TLS-intercepted on this machine and Python's certificate bundle rejects it, so the script falls back to the `gh` CLI when urllib raises a certificate error (details in [this note](/en/notebook/urllib-gh-api-fallback/)).
 
 **Douban (medium, needs a cookie).** Watch history is scraped from `movie.douban.com/people/<id>/collect` with a logged-in session. Two traps:
 
@@ -32,7 +32,7 @@ This continues [the post about how the site is built](/en/posts/2026/10/how-this
 
 Edits to an old rating or review never enter a time-window fetch; the detection method is in [how the site notices an edit to a ten-year-old review](/en/posts/2026/12/douban-edit-detection/).
 
-**Activity (the annoying one).** Douban status, GitHub events and Bilibili uploads have no RSS, so a self-hosted [RSSHub](https://docs.rsshub.app/) (one Docker container, host `127.0.0.1:12000` → container 1200; it used to be 1200 until a Windows reserved port range swallowed it in November 2026) turns them into JSON. The public instance answers 403, so self-hosting is not optional (RSSHub, 2026).
+**Activity (the annoying one).** Douban status, GitHub events and Bilibili uploads have no RSS, so a self-hosted [RSSHub](https://docs.rsshub.app/) (one Docker container, host `127.0.0.1:12000` → container 1200; it used to be 1200 until a Windows reserved port range swallowed it in November 2026) turns them into JSON. The public instance answers 403, so self-hosting is not optional (RSSHub, 2026). The Douban status route only accepts a numeric uid; see [this note](/en/notebook/rsshub-douban-numeric-uid/).
 
 **Douyin (the worst one).** The RSSHub route needs Chromium, which the standard image does not ship, and the endpoint is signed anyway. The way through is to let the page issue its own requests: Playwright opens the profile and intercepts the XHR responses, leaving signing and cookies to the page (Microsoft, 2026). The details are in [this note](/en/notebook/douyin-playwright-intercepted-api/).
 

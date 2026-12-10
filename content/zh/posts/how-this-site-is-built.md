@@ -2,7 +2,7 @@
 title: 这个站点是怎么搭的
 slug: how-this-site-is-built
 date: 2026-10-30
-lastmod: 2026-12-04
+lastmod: 2026-12-10
 tags: ["建站"]
 categories: ["建站"]
 cover:
@@ -47,7 +47,7 @@ summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库�
 | 影视榜单 | 由 `影视热榜监控` 项目每日写入 `data/media_charts.json` |
 | 浏览量、热门页面 | 构建时由 CI 调 GoatCounter API（只读 token），写 `data/analytics.json` |
 
-页面上的数字没有一个是我手填的。抓下来的 JSON 提交进仓库，站点构建时直接读——**抓取失败也不会让构建挂掉**，只是数字停留在上一次。
+页面上的数字没有一个是我手填的。抓下来的 JSON 提交进仓库，站点构建时直接读——**抓取失败也不会让构建挂掉**，只是数字停留在上一次。整条管线的抓取频率、失败策略与自激循环，见[静态站点的数据从哪来](/posts/2026/11/static-site-data-pipeline/)；影视评分的量纲处理见[豆瓣 10 分、IMDb 10 分、Letterboxd 5 分](/posts/2026/12/media-rating-scales/)。
 
 ## 5 内容结构
 

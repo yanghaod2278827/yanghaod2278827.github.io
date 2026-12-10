@@ -2,7 +2,7 @@
 title: 长任务不要只等完成通知
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["Claude Code", "自动化"]
 categories: ["工具"]
 cover:
@@ -76,7 +76,7 @@ batch 7/20 ok (350/350) 12:03
 
 **Git Bash 没有 `pgrep`**（Git for Windows, 2026）。进程判断用 `ps -W`，或者干脆盯产物文件——后者更稳。
 
-**`tail -f` 不会自己退出**。用它做「只报一次」的等待会永远挂住；单次通知应该用带截止时间的后台循环。
+**`tail -f` 不会自己退出**。用它做「只报一次」的等待会永远挂住；单次通知应该用带截止时间的后台循环。真实事故见[后台轮询会安静地空转两个多小时](/notebook/background-poll-loop-hangs-forever/)。
 
 ## 8 一个可复用的骨架
 

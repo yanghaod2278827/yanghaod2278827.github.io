@@ -2,7 +2,7 @@
 title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
@@ -93,7 +93,7 @@ Three rules: the index is generated from ground truth; runs are idempotent; heal
 
 ## 8 When to /init
 
-`/init`-style tools (project-rule initialization, scaffolds, templates) exist to freeze a structure you have already thought through. Their value depends on thinking first (Anthropic, 2026).
+[`/init`](/en/posts/2026/12/init-and-cwd-tracking/)-style tools (project-rule initialization, scaffolds, templates) exist to freeze a structure you have already thought through. Their value depends on thinking first (Anthropic, 2026).
 
 **Project before global.** Almost all new knowledge in a session belongs to a specific project — data sources, script chains, platform pitfalls. It belongs in that project's `CLAUDE.md`, which is loaded precisely when you `cd` in. The global file is injected into every session; stuffing project details there taxes every conversation. So the order is: update the project rules, then ask whether the knowledge is reusable across projects, and only then promote it — otherwise leave at most a pointer.
 

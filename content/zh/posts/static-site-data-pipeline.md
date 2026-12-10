@@ -23,7 +23,7 @@ summary: 页面上那些数字没有一个是手填的：七类数据、一条�
 
 ## 2 七类数据，各有各的麻烦
 
-**GitHub（容易）**：Stars 和项目卡片来自 GitHub API。唯一要处理的是本机 `api.github.com` 被 HTTPS 中间人劫持、Python 的证书库不认——脚本里做了降级：urllib 报证书错误就自动改走 `gh api`。
+**GitHub（容易）**：Stars 和项目卡片来自 GitHub API。唯一要处理的是本机 `api.github.com` 被 HTTPS 中间人劫持、Python 的证书库不认——脚本里做了降级：urllib 报证书错误就自动改走 `gh api`（细节见[这篇笔记](/notebook/urllib-gh-api-fallback/)）。
 
 **豆瓣（中等，要 cookie）**：观影记录要带登录态抓 `movie.douban.com/people/<id>/collect`。这里有两个坑：
 
@@ -32,7 +32,7 @@ summary: 页面上那些数字没有一个是手填的：七类数据、一条�
 
 旧条目改分/改短评不会被时间窗口发现，检测办法见[改了十年前的豆瓣短评](/posts/2026/12/douban-edit-detection/)。
 
-**动态（麻烦，要一个服务）**：豆瓣广播、GitHub 活动、B站投稿这些没有 RSS 的地方，靠[自建 RSSHub](https://docs.rsshub.app/)（Docker 一个容器，宿主 `127.0.0.1:12000` → 容器 1200；原来映射 1200，2026-11 被 Windows 的保留端口段吞掉后改的）转成 JSON 再抓。公共实例直接 403，必须自建（RSSHub, 2026）。
+**动态（麻烦，要一个服务）**：豆瓣广播、GitHub 活动、B站投稿这些没有 RSS 的地方，靠[自建 RSSHub](https://docs.rsshub.app/)（Docker 一个容器，宿主 `127.0.0.1:12000` → 容器 1200；原来映射 1200，2026-11 被 Windows 的保留端口段吞掉后改的）转成 JSON 再抓。公共实例直接 403，必须自建（RSSHub, 2026）。豆瓣广播路由只认数字 uid，取 id 的办法见[这篇笔记](/notebook/rsshub-douban-numeric-uid/)。
 
 **抖音（最麻烦，要借页面）**：RSSHub 那条路由要求先跑 Chromium，标准镜像里没有；接口本身还带签名。最后走的路子是「让页面自己发请求」——Playwright 打开主页，拦它自己的 XHR 响应，签名和 cookie 都由页面处理（Microsoft, 2026）。细节写在这篇[笔记](/notebook/douyin-playwright-intercepted-api/)里。
 

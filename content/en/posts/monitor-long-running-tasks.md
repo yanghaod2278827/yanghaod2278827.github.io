@@ -2,7 +2,7 @@
 title: Don't just wait for the completion notification
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["Claude Code", "Automation"]
 categories: ["Tools"]
 cover:
@@ -76,7 +76,7 @@ Any one of these should stop the run and report, rather than waiting for the tim
 
 **Git Bash has no `pgrep`** (Git for Windows, 2026). Use `ps -W`, or simply watch the artefact files — the latter is more reliable.
 
-**`tail -f` never exits.** Using it to wait for "one notification" hangs forever; a one-shot notification needs a background loop with a deadline.
+**`tail -f` never exits.** Using it to wait for "one notification" hangs forever; a one-shot notification needs a background loop with a deadline. A real incident is in [a background poll loop that spun for two hours](/en/notebook/background-poll-loop-hangs-forever/).
 
 ## 8 A reusable skeleton
 

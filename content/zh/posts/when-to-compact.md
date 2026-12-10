@@ -2,7 +2,7 @@
 title: 上下文用到一半就该压缩吗？我拿 90 天数据算了一遍
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["Claude Code", "数据核验"]
 categories: ["工具"]
 cover:
@@ -54,7 +54,7 @@ ctx = (u["input_tokens"]
        + u["cache_read_input_tokens"])
 ```
 
-`cache_read_input_tokens` 通常是大头，漏掉它会把占用低估十几倍。状态栏的 `ctx xK/1M` 用的是同一口径；自己算时只取最后一条，不要累加历史。
+`cache_read_input_tokens` 通常是大头，漏掉它会把占用低估十几倍。[状态栏](/posts/2026/10/why-i-wrote-a-statusline/)的 `ctx xK/1M` 用的是同一口径；自己算时只取最后一条，不要累加历史。
 
 ## 4 延迟是连续爬升的
 

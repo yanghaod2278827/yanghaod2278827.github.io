@@ -19,7 +19,7 @@ summary: The charts page shows Douban, IMDb and Letterboxd scores side by side, 
 
 ## 1 Introduction
 
-On the charts page, one film can show three numbers side by side: Douban 8.2, IMDb 7.9, Letterboxd 4.1. The first two are out of 10; the last is out of 5. Without labels, a reader either treats 4.1 as "low" or averages all three into a number that means nothing.
+On the [charts page](/en/charts/), one film can show three numbers side by side: Douban 8.2, IMDb 7.9, Letterboxd 4.1. The first two are out of 10; the last is out of 5. Without labels, a reader either treats 4.1 as "low" or averages all three into a number that means nothing.
 
 The problem is not the numbers. It is treating different scales as one ruler.
 
