@@ -52,7 +52,7 @@ The current flow:
 2. If absent, search TMDB by title + year, accepting only a title match or a unique result.
 3. For Letterboxd, request `https://letterboxd.com/tmdb/<id>/` (302 to `/film/<slug>/`) and parse `aggregateRating.ratingValue / ratingCount` from the JSON-LD.
 
-Two cache layers: ratings for 7 days, TMDB ids for 30 days. Daily runs do not hammer Letterboxd, and one 404 does not erase an existing rating.
+Two cache layers: ratings for 7 days, TMDB ids for 30 days. Daily runs do not hammer Letterboxd, and one 404 does not erase an existing rating. The fetch chain and its failure policy are in [where a static site's data comes from](/en/posts/2026/11/static-site-data-pipeline/); this article only covers aligning and displaying what has already been fetched.
 
 ## 5 Missing values: blank, not zero
 

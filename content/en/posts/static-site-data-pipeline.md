@@ -2,7 +2,7 @@
 title: Where a static site's data comes from
 slug: static-site-data-pipeline
 date: 2026-11-20
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["Site Building", "Automation"]
 categories: ["Meta"]
 cover:
@@ -30,13 +30,15 @@ This continues [the post about how the site is built](/en/posts/2026/10/how-this
 - Douban is touchy about rapid pagination — I have seen it return a login shell and zero items. The scraper is throttled to at most once every four hours.
 - Posters **cannot be hot-linked**: `img*.doubanio.com` answers `418 I'm a teapot` directly, and with a referer it returns about 1 KB of anti-leech HTML. They are now downloaded into the repo (about 25 KB each, 270×390) and referenced locally; a monogram tile is only the fallback when a poster is missing.
 
+Edits to an old rating or review never enter a time-window fetch; the detection method is in [how the site notices an edit to a ten-year-old review](/en/posts/2026/12/douban-edit-detection/).
+
 **Activity (the annoying one).** Douban status, GitHub events and Bilibili uploads have no RSS, so a self-hosted [RSSHub](https://docs.rsshub.app/) (one Docker container, host `127.0.0.1:12000` → container 1200; it used to be 1200 until a Windows reserved port range swallowed it in November 2026) turns them into JSON. The public instance answers 403, so self-hosting is not optional (RSSHub, 2026).
 
 **Douyin (the worst one).** The RSSHub route needs Chromium, which the standard image does not ship, and the endpoint is signed anyway. The way through is to let the page issue its own requests: Playwright opens the profile and intercepts the XHR responses, leaving signing and cookies to the page (Microsoft, 2026). The details are in [this note](/en/notebook/douyin-playwright-intercepted-api/).
 
 **Publications (the easiest one).** ORCID exposes a public JSON endpoint — one request keyed by ORCID iD returns titles, journals, years and DOIs. No cookie, no browser. Only published entries with a DOI are kept, so anything under review stays out.
 
-**Media charts (medium, a separate project).** Trending and newly added titles across five streaming platforms plus a Douban ranking are fetched daily by the `影视热榜监控` project into `data/media_charts.json`. The site only consumes that JSON.
+**Media charts (medium, a separate project).** Trending and newly added titles across five streaming platforms plus a Douban ranking are fetched daily by the `影视热榜监控` project into `data/media_charts.json`. The site only consumes that JSON. How the three rating scales and their missing values are handled is in [Douban 10, IMDb 10, Letterboxd 5](/en/posts/2026/12/media-rating-scales/).
 
 **Visit statistics (easy, but the one thing fetched at build time).** [GoatCounter](https://www.goatcounter.com/)'s aggregate API — 30-day pageviews, daily trend, top pages. CI fetches it once per build using a read-only token from repository secrets; no cookies, no personal data. The per-post view counts at the bottom of each article come from the same file (GoatCounter, 2026).
 

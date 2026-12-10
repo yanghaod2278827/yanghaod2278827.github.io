@@ -2,7 +2,7 @@
 title: 静态站点的数据从哪来
 slug: static-site-data-pipeline
 date: 2026-11-20
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 tags: ["建站", "自动化"]
 categories: ["建站"]
 cover:
@@ -30,13 +30,15 @@ summary: 页面上那些数字没有一个是手填的：七类数据、一条�
 - 豆瓣对连续翻页很敏感，实测过整页返回登录壳、抓到 0 条。所以抓取加了 4 小时节流，两次之间不重复翻
 - 海报**不能热链**：`img*.doubanio.com` 直连返回 `418 I'm a teapot`，带 referer 也只给约 1KB 的反盗链页面。现在改成由脚本下载到仓库（约 25 KB/张，270×390），页面引用本地文件——缺图时才回退首字母方块
 
+旧条目改分/改短评不会被时间窗口发现，检测办法见[改了十年前的豆瓣短评](/posts/2026/12/douban-edit-detection/)。
+
 **动态（麻烦，要一个服务）**：豆瓣广播、GitHub 活动、B站投稿这些没有 RSS 的地方，靠[自建 RSSHub](https://docs.rsshub.app/)（Docker 一个容器，宿主 `127.0.0.1:12000` → 容器 1200；原来映射 1200，2026-11 被 Windows 的保留端口段吞掉后改的）转成 JSON 再抓。公共实例直接 403，必须自建（RSSHub, 2026）。
 
 **抖音（最麻烦，要借页面）**：RSSHub 那条路由要求先跑 Chromium，标准镜像里没有；接口本身还带签名。最后走的路子是「让页面自己发请求」——Playwright 打开主页，拦它自己的 XHR 响应，签名和 cookie 都由页面处理（Microsoft, 2026）。细节写在这篇[笔记](/notebook/douyin-playwright-intercepted-api/)里。
 
 **论文（反而是最省事的）**：ORCID 提供公开的 JSON 接口，按 ORCID iD 拉一次就有标题、期刊、年份和 DOI，不需要 cookie 也不要浏览器。只取有 DOI 的正式发表条目，投稿中的不会出现。
 
-**影视榜单（中等，另开一个项目）**：五个流媒体平台的热门/最新加上豆瓣口碑榜，由 `影视热榜监控` 项目每天抓取、写进 `data/media_charts.json`；本站只消费这份 JSON，不自己爬。
+**影视榜单（中等，另开一个项目）**：五个流媒体平台的热门/最新加上豆瓣口碑榜，由 `影视热榜监控` 项目每天抓取、写进 `data/media_charts.json`；本站只消费这份 JSON，不自己爬。三套评分的量纲与缺失值怎么处理，见[豆瓣 10 分、IMDb 10 分、Letterboxd 5 分](/posts/2026/12/media-rating-scales/)。
 
 **访问统计（容易，但唯一在构建时抓）**：[GoatCounter](https://www.goatcounter.com/) 的聚合接口——近 30 天浏览量、每日趋势、热门页面。CI 构建时用仓库 Secrets 里的只读 token 抓一次；没有 cookie，也不采集个人信息。每篇文章底部的浏览量也来自这份数据（GoatCounter, 2026）。
 

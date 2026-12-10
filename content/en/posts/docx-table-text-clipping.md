@@ -2,6 +2,7 @@
 title: "Where the text went: three silent truncations in Word tables"
 slug: docx-table-text-clipping
 date: 2026-12-07T10:40:00+08:00
+lastmod: 2026-12-10
 tags: ["Documents"]
 categories: ["Tools"]
 cover:
@@ -19,6 +20,8 @@ summary: Text stops mid-sentence in the PDF, or every line loses its first chara
 ## 1 Introduction
 
 Form-style documents fail in a characteristic way: the content is there, but the exported PDF is missing a chunk, or every line has lost its first character. Nothing reports an error, and Word shows no warning. It looks like a layout problem; in fact three different OOXML properties are at work.
+
+If even a one-line docx will not open, the problem is not clipping — check [Word hangs on a large document](/en/posts/2026/12/word-com-hang-diagnosis/) first.
 
 ## 2 Symptom one: text stops mid-sentence
 

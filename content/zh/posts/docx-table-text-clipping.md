@@ -2,6 +2,7 @@
 title: Word 表格里的字去哪了：三个静默截断
 slug: docx-table-text-clipping
 date: 2026-12-07T10:40:00+08:00
+lastmod: 2026-12-10
 tags: ["文档"]
 categories: ["工具"]
 cover:
@@ -19,6 +20,8 @@ summary: PDF 里文字戛然而止、每行第一个字被吃掉——三个 OOX
 ## 1 引言
 
 表单类文档最容易出的一类问题：内容明明写进去了，导出 PDF 却少了一截，或者每行开头少一个字。没有报错，Word 也不提示，看起来像「排版问题」，实际是三个不同的 OOXML 属性在起作用。
+
+如果连只有一行文字的 docx 也打不开，那不是截断问题，先查[Word 打开大文档就卡死](/posts/2026/12/word-com-hang-diagnosis/)。
 
 ## 2 现象一：PDF 里文字戛然而止
 

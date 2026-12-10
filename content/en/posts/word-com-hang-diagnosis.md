@@ -21,7 +21,7 @@ summary: When Word COM automation hangs, the document is the easiest suspect and
 
 While rebuilding a 279-page thesis, Word automation hung four times in a row: the process was alive, CPU stopped climbing, `Documents.Open` never returned, and `OMaths.Add` blocked forever. A docx containing a single line, "hello", would not open either.
 
-That ruled out the document and pointed at Word's environment. Three independent causes eventually emerged, and the order in which to check them matters more than any single fix.
+That ruled out the document and pointed at Word's environment. Three independent causes eventually emerged, and the order in which to check them matters more than any single fix. Layout clipping inside a document is a different class of problem; see [where the text in a Word table goes](/en/posts/2026/12/docx-table-text-clipping/).
 
 ## 2 Four questions first
 
