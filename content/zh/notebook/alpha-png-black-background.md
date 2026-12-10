@@ -2,7 +2,7 @@
 title: 透明背景不是黑底，是转换时填进去的
 slug: alpha-png-black-background
 date: 2026-11-25
-tags: ["Pillow", "图像处理", "排版"]
+tags: ["文档"]
 summary: 带 alpha 的图用 convert('RGB') 一转，透明区就变成 0——插进 Word 是一片纯黑。正确做法是先铺白底，再按 alpha 合成。
 ---
 

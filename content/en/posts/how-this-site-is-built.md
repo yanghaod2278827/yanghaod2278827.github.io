@@ -3,7 +3,7 @@ title: How this site is built
 slug: how-this-site-is-built
 date: 2026-10-30
 lastmod: 2026-12-04
-tags: ["Hugo", "Blogging"]
+tags: ["Site Building"]
 categories: ["Meta"]
 cover:
   image: /images/covers/en/how-this-site-is-built.png

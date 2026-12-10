@@ -3,7 +3,7 @@ title: Why portrait phone videos still lie down after conversion
 slug: phone-video-rotation-and-verify
 date: 2026-11-20
 lastmod: 2026-12-04
-tags: ["ffmpeg", "Video", "Tools"]
+tags: ["Media"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/phone-video-rotation-and-verify.png

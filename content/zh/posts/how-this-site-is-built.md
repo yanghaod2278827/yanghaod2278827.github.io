@@ -3,7 +3,7 @@ title: 这个站点是怎么搭的
 slug: how-this-site-is-built
 date: 2026-10-30
 lastmod: 2026-12-04
-tags: ["Hugo", "建站"]
+tags: ["建站"]
 categories: ["建站"]
 cover:
   image: /images/covers/zh/how-this-site-is-built.png

@@ -2,7 +2,7 @@
 title: The black background was filled in during conversion, not by the transparency
 slug: alpha-png-black-background
 date: 2026-11-25
-tags: ["Pillow", "Image Processing", "Typesetting"]
+tags: ["Documents"]
 summary: Converting an RGBA image with convert('RGB') drops alpha and leaves the zeros underneath — which lands in Word as a solid black block. Composite onto white first.
 ---
 

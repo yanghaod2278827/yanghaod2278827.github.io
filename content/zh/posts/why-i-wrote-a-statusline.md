@@ -3,7 +3,7 @@ title: 为什么我给 Claude Code 写了一个状态栏
 slug: why-i-wrote-a-statusline
 date: 2026-10-30
 lastmod: 2026-12-04
-tags: ["Claude Code", "工具", "成本"]
+tags: ["Claude Code"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/why-i-wrote-a-statusline.png

@@ -2,7 +2,7 @@
 title: Where does /init actually run?
 slug: init-and-cwd-tracking
 date: 2026-12-07T10:30:00+08:00
-tags: ["Claude Code", "Working Directory", "Tools"]
+tags: ["Claude Code"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/init-and-cwd-tracking.png

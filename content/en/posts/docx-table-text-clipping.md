@@ -2,7 +2,7 @@
 title: "Where the text went: three silent truncations in Word tables"
 slug: docx-table-text-clipping
 date: 2026-12-07T10:40:00+08:00
-tags: ["Word", "python-docx", "Documents"]
+tags: ["Documents"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/docx-table-text-clipping.png

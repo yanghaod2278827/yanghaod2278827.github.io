@@ -2,7 +2,7 @@
 title: TOML 的数组表会偷偷吞掉后面的键
 slug: toml-array-table-swallows-keys
 date: 2026-11-20
-tags: ["Hugo", "TOML", "配置"]
+tags: ["建站"]
 summary: TOML 的 [[数组表]] 一出现，后面的裸键就归它了——配置静默变空、页面少一块，构建却全绿。
 ---
 

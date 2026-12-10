@@ -2,7 +2,7 @@
 title: Python 抓 GitHub API，证书验证失败时退回 gh
 slug: urllib-gh-api-fallback
 date: 2026-11-13
-tags: ["Python", "网络", "GitHub"]
+tags: ["网页抓取"]
 summary: FastGithub 做 TLS 终止后 Python 的 certifi 不认它的证书；只在证书类错误上降级到 gh api，别关掉验证。
 ---
 

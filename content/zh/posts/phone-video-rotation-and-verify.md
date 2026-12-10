@@ -3,7 +3,7 @@ title: 手机竖拍的视频，为什么转了还是躺着
 slug: phone-video-rotation-and-verify
 date: 2026-11-20
 lastmod: 2026-12-04
-tags: ["ffmpeg", "视频", "工具"]
+tags: ["媒体处理"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/phone-video-rotation-and-verify.png

@@ -3,7 +3,7 @@ title: 静态站点的数据从哪来
 slug: static-site-data-pipeline
 date: 2026-11-20
 lastmod: 2026-12-09
-tags: ["Hugo", "自动化", "建站"]
+tags: ["建站", "自动化"]
 categories: ["建站"]
 cover:
   image: /images/covers/zh/static-site-data-pipeline.png

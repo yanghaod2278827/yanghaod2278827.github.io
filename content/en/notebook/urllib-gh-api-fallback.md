@@ -2,7 +2,7 @@
 title: Fetching the GitHub API from Python, with a fallback to gh
 slug: urllib-gh-api-fallback
 date: 2026-11-13
-tags: ["Python", "Networking", "GitHub"]
+tags: ["Web Scraping"]
 summary: FastGithub terminates TLS in the middle, Python's certifi bundle rejects its certificate, and the safe fix is a fallback to gh api on certificate errors only — not disabling verification.
 ---
 

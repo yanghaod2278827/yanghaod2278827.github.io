@@ -2,7 +2,7 @@
 title: Why a months-old to-do showed up as completed today
 slug: didasync-restamps-completed-time
 date: 2026-12-06T12:00:00+08:00
-tags: ["Obsidian", "Dida365", "Debugging"]
+tags: ["Knowledge Management"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/didasync-restamps-completed-time.png

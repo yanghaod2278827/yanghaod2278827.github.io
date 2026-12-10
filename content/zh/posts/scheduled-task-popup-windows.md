@@ -3,7 +3,7 @@ title: 计划任务为什么总在登录后弹窗
 slug: scheduled-task-popup-windows
 date: 2026-11-25
 lastmod: 2026-12-04
-tags: ["Windows", "计划任务", "终端"]
+tags: ["Windows"]
 categories: ["Windows"]
 cover:
   image: /images/covers/zh/scheduled-task-popup-windows.png

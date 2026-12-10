@@ -3,7 +3,7 @@ title: Turning a day's work into completed tasks, automatically
 slug: claude-worklog-dida
 date: 2026-11-13
 lastmod: 2026-12-04
-tags: ["Claude Code", "Tools", "Automation"]
+tags: ["Claude Code", "Automation"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/claude-worklog-dida.png

@@ -2,7 +2,7 @@
 title: 用 Playwright 测主题切换，别在 init script 里清 localStorage
 slug: playwright-theme-test-localstorage
 date: 2026-11-20
-tags: ["Playwright", "测试", "前端"]
+tags: ["建站"]
 summary: add_init_script 每次导航都会执行，会把「刷新后主题仍然保持」的断言误判成失效。
 ---
 

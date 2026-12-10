@@ -3,7 +3,7 @@ title: 项目不是文件夹堆：规范化、复用、联动，以及 /init 的
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
 lastmod: 2026-12-09
-tags: ["知识管理", "自动化", "Claude Code"]
+tags: ["知识管理", "自动化"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/project-standardization-reuse-linkage.png

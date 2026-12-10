@@ -2,7 +2,7 @@
 title: Word 表格里的字去哪了：三个静默截断
 slug: docx-table-text-clipping
 date: 2026-12-07T10:40:00+08:00
-tags: ["Word", "python-docx", "文档"]
+tags: ["文档"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/docx-table-text-clipping.png

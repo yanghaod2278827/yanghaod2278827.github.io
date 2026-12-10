@@ -3,7 +3,7 @@ title: 上下文用到一半就该压缩吗？我拿 90 天数据算了一遍
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
 lastmod: 2026-12-09
-tags: ["Claude Code", "上下文", "实测"]
+tags: ["Claude Code", "数据核验"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/when-to-compact.png

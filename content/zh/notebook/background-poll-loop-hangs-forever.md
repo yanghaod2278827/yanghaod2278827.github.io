@@ -2,7 +2,7 @@
 title: 后台轮询会安静地空转两个多小时
 slug: background-poll-loop-hangs-forever
 date: 2026-11-20
-tags: ["Shell", "后台任务", "踩坑"]
+tags: ["自动化"]
 summary: 用 until/while + sleep 在后台等一个产物，之后的任何一次改名都会让条件永远不成立；进程不报错、不吃 CPU，只有主动枚举命令行才能发现。
 ---
 

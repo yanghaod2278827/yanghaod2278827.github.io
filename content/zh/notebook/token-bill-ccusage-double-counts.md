@@ -2,7 +2,7 @@
 title: Claude Code 的 token 账单：ccusage 能多数 2.4 倍
 slug: token-bill-ccusage-double-counts
 date: 2026-11-20
-tags: ["Claude Code", "用量统计", "成本"]
+tags: ["Claude Code"]
 summary: Claude Code 把同一个 response 按 content block 分行写入转录，每行 usage 完全相同；ccusage 靠 requestId 去重而转录里没有这个字段，于是 token 虚高约 2.4 倍，美元价也套不上第三方 provider。
 ---
 

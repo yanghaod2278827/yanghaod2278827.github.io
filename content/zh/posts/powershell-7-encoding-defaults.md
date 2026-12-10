@@ -3,7 +3,7 @@ title: pwsh 7 换了默认编码，不只是换了名字
 slug: powershell-7-encoding-defaults
 date: 2026-11-25
 lastmod: 2026-12-04
-tags: ["PowerShell", "Windows", "编码"]
+tags: ["Windows"]
 categories: ["Windows"]
 cover:
   image: /images/covers/zh/powershell-7-encoding-defaults.png

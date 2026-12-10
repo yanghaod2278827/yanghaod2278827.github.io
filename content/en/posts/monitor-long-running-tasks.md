@@ -3,7 +3,7 @@ title: Don't just wait for the completion notification
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
 lastmod: 2026-12-09
-tags: ["Claude Code", "Automation", "Long-running Tasks"]
+tags: ["Claude Code", "Automation"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/monitor-long-running-tasks.png

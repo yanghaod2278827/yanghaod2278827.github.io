@@ -2,7 +2,7 @@
 title: Testing theme persistence? Don't clear localStorage in an init script
 slug: playwright-theme-test-localstorage
 date: 2026-11-20
-tags: ["Playwright", "Testing", "Frontend"]
+tags: ["Site Building"]
 summary: add_init_script runs before every navigation, which turns a "theme persists after reload" assertion into a false negative.
 ---
 

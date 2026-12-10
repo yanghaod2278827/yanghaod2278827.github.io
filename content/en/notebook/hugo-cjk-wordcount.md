@@ -2,7 +2,7 @@
 title: Without hasCJKLanguage, every Chinese post reads as 1 minute
 slug: hugo-cjk-wordcount
 date: 2026-11-20
-tags: ["Hugo", "Chinese", "Site"]
+tags: ["Site Building"]
 summary: Hugo counts words by whitespace, so 1700 Chinese characters count as 95 words and reading time always reads one minute.
 ---
 

@@ -2,7 +2,7 @@
 title: ASR hotwords skew numbers — 80 and 20 are one context away
 slug: asr-hotwords-skew-numbers
 date: 2026-11-20
-tags: ["ASR", "Audio", "Verification"]
+tags: ["Media", "Data Verification"]
 summary: Hotword-biased transcription reads fluently and never errors, yet amounts, years and quotas get pulled toward neighbouring entries in the hotword list. Any number you plan to act on needs a no-hotword rerun plus a second, structurally different engine.
 ---
 

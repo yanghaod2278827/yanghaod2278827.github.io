@@ -3,7 +3,7 @@ title: Where a static site's data comes from
 slug: static-site-data-pipeline
 date: 2026-11-20
 lastmod: 2026-12-09
-tags: ["Hugo", "Automation", "Blogging"]
+tags: ["Site Building", "Automation"]
 categories: ["Meta"]
 cover:
   image: /images/covers/en/static-site-data-pipeline.png

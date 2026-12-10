@@ -2,7 +2,7 @@
 title: "/init 到底在哪个目录跑？"
 slug: init-and-cwd-tracking
 date: 2026-12-07T10:30:00+08:00
-tags: ["Claude Code", "工作目录", "工具"]
+tags: ["Claude Code"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/init-and-cwd-tracking.png

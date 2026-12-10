@@ -2,7 +2,7 @@
 title: Your Claude Code token bill — ccusage can overcount 2.4×
 slug: token-bill-ccusage-double-counts
 date: 2026-11-20
-tags: ["Claude Code", "Usage Stats", "Cost"]
+tags: ["Claude Code"]
 summary: Claude Code writes one response as several transcript lines (one per content block) with identical usage fields. ccusage dedupes on message.id + requestId, requestId is absent, so tokens inflate roughly 2.4× and the USD column uses prices that do not apply to third-party providers.
 ---
 

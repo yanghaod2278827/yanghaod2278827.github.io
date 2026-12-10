@@ -3,7 +3,7 @@ title: pwsh 7 changed the default encodings, not just the name
 slug: powershell-7-encoding-defaults
 date: 2026-11-25
 lastmod: 2026-12-04
-tags: ["PowerShell", "Windows", "Encoding"]
+tags: ["Windows"]
 categories: ["Windows"]
 cover:
   image: /images/covers/en/powershell-7-encoding-defaults.png

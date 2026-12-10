@@ -3,7 +3,7 @@ title: Should you compact at half the window? I measured 90 days of my own usage
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
 lastmod: 2026-12-09
-tags: ["Claude Code", "Context Window", "Measurements"]
+tags: ["Claude Code", "Data Verification"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/when-to-compact.png

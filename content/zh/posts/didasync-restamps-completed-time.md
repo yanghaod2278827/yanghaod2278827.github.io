@@ -2,7 +2,7 @@
 title: 几个月前的待办，怎么被记成了今天完成
 slug: didasync-restamps-completed-time
 date: 2026-12-06T12:00:00+08:00
-tags: ["Obsidian", "滴答清单", "调试"]
+tags: ["知识管理"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/didasync-restamps-completed-time.png

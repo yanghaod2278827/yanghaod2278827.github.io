@@ -3,7 +3,7 @@ title: Scraping Douyin by letting the page sign its own requests
 slug: douyin-playwright-intercepted-api
 date: 2026-11-20
 lastmod: 2026-12-06
-tags: ["Douyin", "Playwright", "Scraping"]
+tags: ["Web Scraping"]
 summary: Douyin signs its API and the RSSHub route needs Chromium; instead let the page issue the request and intercept the response.
 ---
 

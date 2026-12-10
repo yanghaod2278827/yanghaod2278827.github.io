@@ -3,7 +3,7 @@ title: 长任务不要只等完成通知
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
 lastmod: 2026-12-09
-tags: ["Claude Code", "自动化", "长任务"]
+tags: ["Claude Code", "自动化"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/monitor-long-running-tasks.png

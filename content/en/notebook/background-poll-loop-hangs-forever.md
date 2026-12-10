@@ -2,7 +2,7 @@
 title: A background poll loop that spun for two hours and forty-five minutes
 slug: background-poll-loop-hangs-forever
 date: 2026-11-20
-tags: ["Shell", "Background Jobs", "Pitfalls"]
+tags: ["Automation"]
 summary: An until/while + sleep loop waiting on a product file never errors and never burns CPU — but one rename later the condition can never be true again, and only enumerating process command lines will show it.
 ---
 

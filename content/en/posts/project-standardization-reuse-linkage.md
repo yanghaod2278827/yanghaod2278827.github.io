@@ -3,7 +3,7 @@ title: Projects are not folder piles — standardization, reuse, linkage, and wh
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
 lastmod: 2026-12-09
-tags: ["Knowledge Management", "Automation", "Claude Code"]
+tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/project-standardization-reuse-linkage.png

@@ -3,7 +3,7 @@ title: Remote-controlling my own desktop from a phone
 slug: remote-control-my-desktop
 date: 2026-11-20
 lastmod: 2026-12-09
-tags: ["Remote access", "Tailscale", "Tools"]
+tags: ["Tools"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/remote-control-my-desktop.png

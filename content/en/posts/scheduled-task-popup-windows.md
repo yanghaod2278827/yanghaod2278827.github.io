@@ -3,7 +3,7 @@ title: Why scheduled tasks pop up terminals at logon
 slug: scheduled-task-popup-windows
 date: 2026-11-25
 lastmod: 2026-12-04
-tags: ["Windows", "Scheduled Tasks", "Terminal"]
+tags: ["Windows"]
 categories: ["Windows"]
 cover:
   image: /images/covers/en/scheduled-task-popup-windows.png

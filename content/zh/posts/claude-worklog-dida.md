@@ -3,7 +3,7 @@ title: 把一天的工作，自动变成已完成的任务
 slug: claude-worklog-dida
 date: 2026-11-13
 lastmod: 2026-12-04
-tags: ["Claude Code", "工具", "自动化"]
+tags: ["Claude Code", "自动化"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/claude-worklog-dida.png

@@ -2,7 +2,7 @@
 title: gallery-dl 的两种静默失败：全空与挂死
 slug: gallery-dl-silent-failures
 date: 2026-12-06T12:10:00+08:00
-tags: ["gallery-dl", "抓取", "静默失败"]
+tags: ["网页抓取", "数据核验"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/gallery-dl-silent-failures.png

@@ -2,7 +2,7 @@
 title: "gallery-dl's two silent failures: empty and hung"
 slug: gallery-dl-silent-failures
 date: 2026-12-06T12:10:00+08:00
-tags: ["gallery-dl", "Scraping", "Silent Failure"]
+tags: ["Web Scraping", "Data Verification"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/gallery-dl-silent-failures.png

@@ -3,7 +3,7 @@ title: 用手机远程控制自己的电脑
 slug: remote-control-my-desktop
 date: 2026-11-20
 lastmod: 2026-12-09
-tags: ["远程控制", "Tailscale", "工具"]
+tags: ["工具"]
 categories: ["工具"]
 cover:
   image: /images/covers/zh/remote-control-my-desktop.png

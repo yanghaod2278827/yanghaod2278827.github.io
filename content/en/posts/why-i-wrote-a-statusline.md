@@ -3,7 +3,7 @@ title: Why I wrote a status line for Claude Code
 slug: why-i-wrote-a-statusline
 date: 2026-10-30
 lastmod: 2026-12-04
-tags: ["Claude Code", "Tools", "Cost"]
+tags: ["Claude Code"]
 categories: ["Tools"]
 cover:
   image: /images/covers/en/why-i-wrote-a-statusline.png
