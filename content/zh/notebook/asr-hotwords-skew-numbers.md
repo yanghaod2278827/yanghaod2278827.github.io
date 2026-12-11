@@ -39,7 +39,7 @@ ffmpeg -ss 00:12:30 -to 00:12:58 -i audio.wav clip.wav
 python transcribe.py clip.wav --no-hotwords
 ```
 
-再换一个**异构引擎**跑同一段（比如 Qwen3-ASR 对 SenseVoice，或对 Paraformer）。异构的意思是模型架构和解码策略不同，不是同一个模型的两个尺寸。
+再换一个**异构引擎**跑同一段（比如 Qwen3-ASR 对 SenseVoice，或对 Paraformer）。异构的意思是模型架构和解码策略不同，不是同一个模型的两个尺寸。哪个引擎擅长哪一段、怎么按阶段分工，见 [ASR 没有"最好"的引擎](/posts/2026/12/asr-multi-engine-division/)。
 
 **只采信两个引擎一致的结果**；不一致的标"存疑"，不要二选一硬猜——两边各错一次的概率不低，但你至少知道这里不能下结论。
 

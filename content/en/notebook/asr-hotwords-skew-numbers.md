@@ -39,7 +39,7 @@ ffmpeg -ss 00:12:30 -to 00:12:58 -i audio.wav clip.wav
 python transcribe.py clip.wav --no-hotwords
 ```
 
-Then run the same clip through a **structurally different** engine — Qwen3-ASR versus SenseVoice, or Paraformer. Different architecture and decoding, not the same model at another size.
+Then run the same clip through a **structurally different** engine — Qwen3-ASR versus SenseVoice, or Paraformer. Different architecture and decoding, not the same model at another size. Which engine is best at which stage, and how to chain them, is covered in [There is no best ASR engine](/en/posts/2026/12/asr-multi-engine-division/).
 
 **Trust only what both engines agree on.** When they disagree, mark the number "unresolved" instead of picking the one you like better — they can both be wrong in different ways, but at least you now know this is not a fact yet.
 
