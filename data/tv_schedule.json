@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 09:09",
+ "updated": "2026-12-12 09:10",
  "weeks": [
   {
    "key": "prev",
@@ -15,86 +15,16 @@
      "is_today": false,
      "items": [
       {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
        "season": 1,
-       "episode": 1,
-       "badge": "新剧首播",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 1 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 2,
+       "episode": 7,
        "badge": "",
        "platforms": [
-        "Netflix"
+        "Hulu"
        ],
-       "ep_name": "第 2 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 3,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 3 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 4,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 4 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 5,
-       "badge": "",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 5 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
-       "date": "2026-11-30",
-       "kind": "tv"
-      },
-      {
-       "cn": "Melbourne Mates",
-       "title": "Melbourne Mates",
-       "season": 1,
-       "episode": 6,
-       "badge": "季终",
-       "platforms": [
-        "Netflix"
-       ],
-       "ep_name": "第 6 集",
-       "url": "https://www.justwatch.com/us/tv-show/melbourne-mates",
+       "ep_name": "第 7 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
        "date": "2026-11-30",
        "kind": "tv"
       },
@@ -149,6 +79,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
        "cn": "一杆入魂 第一季",
        "title": "Stick",
        "season": 2,
@@ -160,6 +104,20 @@
        ],
        "ep_name": "不安心理",
        "url": "https://movie.douban.com/subject/36809268/",
+       "date": "2026-12-01",
+       "kind": "tv"
+      },
+      {
+       "cn": "与星共舞",
+       "title": "Dancing with the Stars",
+       "season": 35,
+       "episode": 13,
+       "badge": "季终",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "第 13 集",
+       "url": "https://www.themoviedb.org/tv/1508?language=zh-CN",
        "date": "2026-12-01",
        "kind": "tv"
       },
@@ -357,16 +315,44 @@
        "kind": "tv"
       },
       {
-       "cn": "Small Town Trouble: Texas",
-       "title": "Small Town Trouble: Texas",
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
        "season": 1,
-       "episode": 3,
+       "episode": 9,
        "badge": "",
        "platforms": [
-        "Peacock"
+        "Hulu"
        ],
-       "ep_name": "第 3 集",
-       "url": "https://www.justwatch.com/us/tv-show/secrets-lies-texas-wives",
+       "ep_name": "第 9 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "大逃脱",
+       "title": "대탈출",
+       "season": 6,
+       "episode": 1,
+       "badge": "新季开播",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "人偶怪谈1",
+       "url": "https://www.themoviedb.org/tv/80585?language=zh-CN",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "大逃脱",
+       "title": "대탈출",
+       "season": 6,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "人偶怪谈2",
+       "url": "https://www.themoviedb.org/tv/80585?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -396,6 +382,20 @@
        ],
        "ep_name": "第 7 集",
        "url": "https://www.themoviedb.org/tv/125935?language=zh-CN",
+       "date": "2026-12-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "幸存者",
+       "title": "Survivor",
+       "season": 51,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "今天我的獠牙有点锋利",
+       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
        "date": "2026-12-02",
        "kind": "tv"
       },
@@ -456,20 +456,6 @@
        "kind": "tv"
       },
       {
-       "cn": "黑暗机器",
-       "title": "Dark Machine the Animation",
-       "season": 1,
-       "episode": 8,
-       "badge": "",
-       "platforms": [
-        "Crunchyroll"
-       ],
-       "ep_name": "第 8 集",
-       "url": "https://www.themoviedb.org/tv/306565?language=zh-CN",
-       "date": "2026-12-02",
-       "kind": "tv"
-      },
-      {
        "cn": "Christmas with Snoop",
        "title": "Christmas with Snoop",
        "season": 0,
@@ -518,6 +504,20 @@
        ],
        "ep_name": "第 8 集",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-03",
+       "kind": "tv"
+      },
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
        "date": "2026-12-03",
        "kind": "tv"
       },
@@ -629,6 +629,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
        "cn": "Percy Jackson and the Olympians",
        "title": "Percy Jackson and the Olympians",
        "season": 3,
@@ -729,6 +743,104 @@
        "kind": "tv"
       },
       {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "吸引",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "深情",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "眷恋",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "爱情",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "背叛",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "焦躁",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
+       "cn": "相爱的重量",
+       "title": "All The Love Our Hearts Carry",
+       "season": 1,
+       "episode": 7,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "反抗",
+       "url": "https://www.themoviedb.org/tv/233732?language=zh-CN",
+       "date": "2026-12-04",
+       "kind": "tv"
+      },
+      {
        "cn": "药屋少女的呢喃",
        "title": "Kusuriya no hitorigoto",
        "season": 1,
@@ -793,6 +905,20 @@
      "weekday_en": "Sat",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 12 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-05",
+       "kind": "tv"
+      },
       {
        "cn": "好搭档",
        "title": "Good Partner",
@@ -916,6 +1042,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 13,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 13 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-06",
+       "kind": "tv"
+      },
+      {
        "cn": "和没有信徒的女神大人一起攻略异世界",
        "title": "Full Clearing Another World Under a Goddess with Zero Believers",
        "season": 1,
@@ -955,20 +1095,6 @@
        ],
        "ep_name": "第 9 集",
        "url": "https://www.themoviedb.org/tv/211288?language=zh-CN",
-       "date": "2026-12-06",
-       "kind": "tv"
-      },
-      {
-       "cn": "拣选",
-       "title": "The Chosen",
-       "season": 6,
-       "episode": 6,
-       "badge": "季终",
-       "platforms": [
-        "Prime Video"
-       ],
-       "ep_name": "第 6 集",
-       "url": "https://movie.douban.com/subject/35208615/",
        "date": "2026-12-06",
        "kind": "tv"
       },
@@ -1062,7 +1188,7 @@
       },
       {
        "cn": "龙珠超：比鲁斯",
-       "title": "드래곤볼 슈퍼: 비루스",
+       "title": "Dragon Ball Super: Beerus",
        "season": 1,
        "episode": 9,
        "badge": "",
@@ -1074,6 +1200,20 @@
        "url": "https://www.themoviedb.org/tv/312359?language=zh-CN",
        "date": "2026-12-06",
        "kind": "tv"
+      },
+      {
+       "cn": "Avengers vs Doctor Doom",
+       "title": "Avengers vs Doctor Doom",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "",
+       "url": "https://www.justwatch.com/us/movie/avengers-vs-doctor-doom",
+       "date": "2026-12-06",
+       "kind": "movie"
       }
      ]
     }
@@ -1092,6 +1232,20 @@
      "weekday_en": "Mon",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 14,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 14 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-07",
+       "kind": "tv"
+      },
       {
        "cn": "信号",
        "title": "시그널",
@@ -1216,6 +1370,20 @@
      "weekday_en": "Tue",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 15,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 15 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-08",
+       "kind": "tv"
+      },
       {
        "cn": "Men v Food",
        "title": "Men v Food",
@@ -1429,16 +1597,44 @@
        "kind": "tv"
       },
       {
-       "cn": "Small Town Trouble: Texas",
-       "title": "Small Town Trouble: Texas",
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
        "season": 1,
-       "episode": 4,
+       "episode": 16,
        "badge": "",
        "platforms": [
-        "Peacock"
+        "Hulu"
        ],
-       "ep_name": "第 4 集",
-       "url": "https://www.justwatch.com/us/tv-show/secrets-lies-texas-wives",
+       "ep_name": "第 16 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "大逃脱",
+       "title": "대탈출",
+       "season": 6,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "高额打工怪谈1",
+       "url": "https://www.themoviedb.org/tv/80585?language=zh-CN",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "大逃脱",
+       "title": "대탈출",
+       "season": 6,
+       "episode": 4,
+       "badge": "季终",
+       "platforms": [
+        "Wavve"
+       ],
+       "ep_name": "高额打工怪谈2",
+       "url": "https://www.themoviedb.org/tv/80585?language=zh-CN",
        "date": "2026-12-09",
        "kind": "tv"
       },
@@ -1472,16 +1668,16 @@
        "kind": "tv"
       },
       {
-       "cn": "黑暗机器",
-       "title": "Dark Machine the Animation",
-       "season": 1,
-       "episode": 9,
+       "cn": "幸存者",
+       "title": "Survivor",
+       "season": 51,
+       "episode": 12,
        "badge": "",
        "platforms": [
-        "Crunchyroll"
+        "Paramount+"
        ],
-       "ep_name": "第 9 集",
-       "url": "https://www.themoviedb.org/tv/306565?language=zh-CN",
+       "ep_name": "我的时间到了",
+       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
        "date": "2026-12-09",
        "kind": "tv"
       }
@@ -1510,6 +1706,48 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 17,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 17 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "Timberlake",
+       "title": "Timberlake",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "大贾斯汀，小贾斯汀",
+       "url": "https://www.justwatch.com/us/tv-show/timberlake",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "Timberlake",
+       "title": "Timberlake",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "情有可原",
+       "url": "https://www.justwatch.com/us/tv-show/timberlake",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
        "cn": "Who the Hell Is Hamish?",
        "title": "Who the Hell Is Hamish?",
        "season": 1,
@@ -1518,7 +1756,7 @@
        "platforms": [
         "Paramount+"
        ],
-       "ep_name": "第 1 集",
+       "ep_name": "哈米什，他是来帮忙的！",
        "url": "https://www.justwatch.com/us/tv-show/who-the-hell-is-hamish",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1532,7 +1770,7 @@
        "platforms": [
         "Paramount+"
        ],
-       "ep_name": "第 2 集",
+       "ep_name": "H-Bomb",
        "url": "https://www.justwatch.com/us/tv-show/who-the-hell-is-hamish",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1546,7 +1784,7 @@
        "platforms": [
         "Paramount+"
        ],
-       "ep_name": "第 3 集",
+       "ep_name": "天才雷普利·麦克拉伦",
        "url": "https://www.justwatch.com/us/tv-show/who-the-hell-is-hamish",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1560,7 +1798,7 @@
        "platforms": [
         "Paramount+"
        ],
-       "ep_name": "第 4 集",
+       "ep_name": "马克斯·特维塔究竟是谁？",
        "url": "https://www.justwatch.com/us/tv-show/who-the-hell-is-hamish",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1574,7 +1812,7 @@
        "platforms": [
         "Paramount+"
        ],
-       "ep_name": "第 5 集",
+       "ep_name": "我们得谈谈哈米什",
        "url": "https://www.justwatch.com/us/tv-show/who-the-hell-is-hamish",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1588,7 +1826,7 @@
        "platforms": [
         "Paramount+"
        ],
-       "ep_name": "第 6 集",
+       "ep_name": "控方诉麦克拉伦",
        "url": "https://www.justwatch.com/us/tv-show/who-the-hell-is-hamish",
        "date": "2026-12-10",
        "kind": "tv"
@@ -1648,6 +1886,20 @@
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-10",
        "kind": "tv"
+      },
+      {
+       "cn": "The Game Awards 2026",
+       "title": "The Game Awards 2026",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "",
+       "url": "https://www.justwatch.com/us/movie/the-game-awards-2026",
+       "date": "2026-12-10",
+       "kind": "movie"
       }
      ]
     },
@@ -1655,8 +1907,260 @@
      "date": "2026-12-11",
      "weekday": "周五",
      "weekday_en": "Fri",
-     "is_today": true,
+     "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 18,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 18 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 11,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 11 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 12 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 13,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 13 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 14,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 14 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 15,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 15 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 16,
+       "badge": "",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 16 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Garfield",
+       "title": "Garfield",
+       "season": 1,
+       "episode": 17,
+       "badge": "季终",
+       "platforms": [
+        "Paramount+"
+       ],
+       "ep_name": "第 17 集",
+       "url": "https://www.justwatch.com/us/tv-show/garfield",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
       {
        "cn": "Percy Jackson and the Olympians",
        "title": "Percy Jackson and the Olympians",
@@ -1667,7 +2171,7 @@
         "Hulu",
         "Netflix"
        ],
-       "ep_name": "第 7 集",
+       "ep_name": "承受极大诅咒重担",
        "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
        "date": "2026-12-11",
        "kind": "tv"
@@ -1682,7 +2186,7 @@
         "Hulu",
         "Netflix"
        ],
-       "ep_name": "第 8 集",
+       "ep_name": "众神投票决定生死",
        "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
        "date": "2026-12-11",
        "kind": "tv"
@@ -1799,6 +2303,34 @@
        "url": "https://movie.douban.com/subject/26894483/",
        "date": "2026-12-11",
        "kind": "tv"
+      },
+      {
+       "cn": "Recep Ivedik 8: On Tab",
+       "title": "Recep Ivedik 8: On Tab",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "",
+       "url": "https://www.justwatch.com/us/movie/recep-ivedik-8-on-tab",
+       "date": "2026-12-11",
+       "kind": "movie"
+      },
+      {
+       "cn": "the eternal sunshine diaries: the making of the tour",
+       "title": "the eternal sunshine diaries: the making of the tour",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Peacock"
+       ],
+       "ep_name": "",
+       "url": "https://www.justwatch.com/us/movie/the-eternal-sunshine-diaries-the-making-of-the-tour",
+       "date": "2026-12-11",
+       "kind": "movie"
       }
      ]
     },
@@ -1806,8 +2338,22 @@
      "date": "2026-12-12",
      "weekday": "周六",
      "weekday_en": "Sat",
-     "is_today": false,
+     "is_today": true,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 19,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 19 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
       {
        "cn": "好搭档",
        "title": "Good Partner",
@@ -2020,7 +2566,7 @@
       },
       {
        "cn": "龙珠超：比鲁斯",
-       "title": "드래곤볼 슈퍼: 비루스",
+       "title": "Dragon Ball Super: Beerus",
        "season": 1,
        "episode": 10,
        "badge": "",
@@ -2272,20 +2818,6 @@
        "kind": "tv"
       },
       {
-       "cn": "Small Town Trouble: Texas",
-       "title": "Small Town Trouble: Texas",
-       "season": 1,
-       "episode": 5,
-       "badge": "",
-       "platforms": [
-        "Peacock"
-       ],
-       "ep_name": "第 5 集",
-       "url": "https://www.justwatch.com/us/tv-show/secrets-lies-texas-wives",
-       "date": "2026-12-16",
-       "kind": "tv"
-      },
-      {
        "cn": "妈妈发疯了",
        "title": "Mission: Mompossible",
        "season": 1,
@@ -2300,16 +2832,16 @@
        "kind": "tv"
       },
       {
-       "cn": "黑暗机器",
-       "title": "Dark Machine the Animation",
-       "season": 1,
-       "episode": 10,
-       "badge": "",
+       "cn": "幸存者",
+       "title": "Survivor",
+       "season": 51,
+       "episode": 13,
+       "badge": "季终",
        "platforms": [
-        "Crunchyroll"
+        "Paramount+"
        ],
-       "ep_name": "第 10 集",
-       "url": "https://www.themoviedb.org/tv/306565?language=zh-CN",
+       "ep_name": "王冠之重",
+       "url": "https://www.themoviedb.org/tv/14658?language=zh-CN",
        "date": "2026-12-16",
        "kind": "tv"
       }
@@ -2334,6 +2866,20 @@
        ],
        "ep_name": "第 12 集",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "Timberlake",
+       "title": "Timberlake",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "丛林之王",
+       "url": "https://www.justwatch.com/us/tv-show/timberlake",
        "date": "2026-12-17",
        "kind": "tv"
       },
@@ -2734,7 +3280,7 @@
       },
       {
        "cn": "龙珠超：比鲁斯",
-       "title": "드래곤볼 슈퍼: 비루스",
+       "title": "Dragon Ball Super: Beerus",
        "season": 1,
        "episode": 11,
        "badge": "",
@@ -2758,16 +3304,17 @@
   "로스트10",
   "The Art of Deception",
   "Sinui Guseul",
+  "Dhai Chaal",
   "Loveless Heroine",
   "One for All, All for Murder",
   "너땜시 산다이",
   "하지 못한 말",
-  "스피드퀸",
   "책책책! 책을 읽읍시다 리턴즈",
   "런 투게더",
   "알수록 맛있는 입문학",
   "어른왕자",
   "심기 : 더블 셔플",
+  "스피드퀸",
   "미스틱: 내일의 스타를 조각하다"
  ]
 }
