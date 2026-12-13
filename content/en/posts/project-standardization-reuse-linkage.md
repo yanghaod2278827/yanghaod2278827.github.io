@@ -2,7 +2,7 @@
 title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
-lastmod: 2026-12-10
+lastmod: 2026-12-13
 tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
@@ -140,7 +140,7 @@ The setup rests on narrower assumptions than the article suggests:
 2. **The promotion rule is a heuristic.** "A second consumer appears and the interface is stable" has no numeric threshold; the rework risk of extracting early is still a judgment call.
 3. **The numbers drift.** 53 projects, 32 `CLAUDE.md` files, 200 memory files and 15 scheduled tasks are a snapshot from 2026-11-30, not constants.
 4. **Linkage assumes shared ownership.** File contracts require both sides to be able to edit files; across organizations or third-party repositories, only public APIs or mirrors work.
-5. **Long-term cost was not measured.** Standardization takes time; with few projects or one-off work, the skeleton can cost more than it saves.
+5. **Long-term cost was not measured.** Standardization takes time; with few projects or one-off work, the skeleton can cost more than it saves. A later observational study of 828 local sessions measures what this regime does to AI tasks themselves: see [What AI project management does to AI tasks](/en/posts/2026/12/ai-project-management-effect/).
 
 ## References
 
