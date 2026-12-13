@@ -12,7 +12,7 @@ cover:
 summary: A 32-day observational study of 828 local Claude Code sessions, asking how rules, memory, verification gates and scheduled automation change the shape, failure modes and performance of AI tasks.
 ---
 
-> **Abstract**: Individual users do not run a PMO for their AI assistants, yet they already practise project management: rule files, cross-session memory, verification scripts and scheduled jobs. Using 828 Claude Code sessions recorded on one machine over 32 days, this article measures task scale, project attribution, script reuse and cost, then decomposes management into four layers: rules, memory, verification and automation. The observed effect is not a smarter model but a different task: work moves from one-shot Q&A to multi-session engineering, failures move from visible mistakes to silent stalls, and the performance bottleneck moves from prompts to context and task boundaries. Every number carries its definition and a reproduction command, and the limits of observational evidence are stated explicitly.
+> **Abstract**: Individual users do not run a PMO for their AI assistants, yet they already practise project management: rule files, cross-session memory, verification scripts and scheduled jobs. Using 828 Claude Code sessions recorded on one machine over 32 days, this article measures task scale, project attribution, script reuse and cost, then decomposes management into standardization actions and four layers: rules, memory, verification and automation. The observed effect is not a smarter model but a different task: work moves from one-shot Q&A to multi-session engineering, failures move from visible mistakes to silent stalls, and the performance bottleneck moves from prompts to context and task boundaries. Every number carries its definition and a reproduction command, and the limits of observational evidence are stated explicitly.
 >
 > **Keywords**: AI tasks; project management; context management; automation; silent failure
 
@@ -108,9 +108,30 @@ The more important finding is the other side: **nearly 80% of sessions never lan
 
 **3.2 Cost.** The 32 days cost **¥732.8** (Nov ¥443.4, Dec ¥289.4), **55.2% at weekday peak rates**; that is ¥22.9 per day, ¥0.89 per session, ¥0.15 per user input. Each assistant turn reads about **285K cached tokens** (14.10B ÷ 49,490), meaning most work happens above 200K context. Section 5 turns that into a problem.
 
-## 4 What the four layers actually do
+## 4 What project management actually does: an action inventory and four layers
 
-**Table 5　Implementation and evidence for the four layers**
+**4.1 Standardization actions: management is a set of checkable actions, not four nouns.** Management sounds like four abstract nouns, but on this machine it is a set of actions that land on files and commands. Table 5 lists the actions, Table 6 groups them into four layers, and the detailed practices (five-part skeleton, reuse ladder, file contracts) are in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/); here I record only the observable traces they left.
+
+**Table 5　Standardization actions currently in force (measured 2026-12-13)**
+
+| Action | Layer | Local trace |
+|:---|:---|:---|
+| Flat project tree + one entry each | Structure | 55 projects; one start-menu entry per project |
+| Five-part skeleton | Rules / verification | 35 project `CLAUDE.md`; 17 self-check scripts |
+| Naming convention | Rules | Papers numbered `id-object-topic`; all 22 article slugs in English |
+| Scripts live with their project | Structure | Project `scripts/`; 198 unowned scripts in `~/scripts/` |
+| Dry-run + manifest | Verification / rollback | Batch operations preview by default; 8 `*.tsv` manifests |
+| Delete via recycle bin | Verification | `futils.recycle()` wrapper; mistakes are recoverable |
+| One self-check command | Verification | `healthcheck` / `selftest` / `check_*` / `audit` |
+| Data contract | Linkage | Fixed `data/*.json` fields; failures keep old values and exit non-zero |
+| Memory write-back | Memory | 226 entries classified feedback / project / reference |
+| Idempotence and throttling | Automation | 16 jobs; locks, `IgnoreNew`, script-level throttles |
+| Single source of truth | Reuse | Stable one-off scripts are not migrated; the reference workspace only inspects |
+| Session boundary | Rules | New task, new session; 200K performance / 500K safety lines |
+
+Three of these actions matter most for a single AI task: a self-check command turns "done" into an exit code; naming and placement let the next session find a script by path; manifests and the recycle bin make batch operations reversible. The rest mainly lower long-term maintenance cost rather than changing any one task.
+
+**Table 6　Implementation and evidence for the four layers**
 
 | Layer | Local implementation (scale) | Effect on tasks | Evidence |
 |:---|:---|:---|:---|
@@ -119,19 +140,19 @@ The more important finding is the other side: **nearly 80% of sessions never lan
 | Verification | Self-check and audit scripts, 17 | Turn "done" into an executable verdict | Document audit: 351 calls / 19 sessions |
 | Automation | Scheduled jobs, 16 | Unattended execution | 163 entries/week; a 5-day outage |
 
-**4.1 Rules: externalise what the next session must know.** Rule files are not documentation for humans; they are context injected into every session. The global file has 436 lines; 35 project files total 6,554 lines, averaging 187 per project. Parnas (1972) framed modular decomposition as deciding which decisions to hide; project boundaries do the same here. Project rules hold only that project's definitions and criteria, shared rules move up to the global layer, and project rules win on conflict.
+**4.2 Rules: externalise what the next session must know.** Rule files are not documentation for humans; they are context injected into every session. The global file has 436 lines; 35 project files total 6,554 lines, averaging 187 per project. Parnas (1972) framed modular decomposition as deciding which decisions to hide; project boundaries do the same here. Project rules hold only that project's definitions and criteria, shared rules move up to the global layer, and project rules win on conflict.
 
 The only measurable signal points in one direction: sessions started inside project folders are much deeper. The eight `personal-site` sessions carried 401 user inputs (50.1 each); the four reference-library sessions carried 129 (32.3); the 770 sessions started from the home folder averaged 5.2. The difference is large, but the samples are eight and four, and project sessions also correspond to heavier tasks. **Depth cannot be attributed to rules.** What can be said is that rules make such depth possible: a new session does not have to be re-taught what the project is.
 
-**4.2 Memory: an error ledger.** Of 226 entries, 86 are feedback (corrections and preferences), 53 project state, 86 references, 1 workflow. By `metadata.modified`, October added 76, November 73, and the first 13 days of December 42. Feedback entries are an **error ledger**: each corresponds to a real rework or correction, recorded so the next attempt checks before acting.
+**4.3 Memory: an error ledger.** Of 226 entries, 86 are feedback (corrections and preferences), 53 project state, 86 references, 1 workflow. By `metadata.modified`, October added 76, November 73, and the first 13 days of December 42. Feedback entries are an **error ledger**: each corresponds to a real rework or correction, recorded so the next attempt checks before acting.
 
 This is the mechanism worth emphasising: memory does not change model capability; it changes the **default action**, from "do it" to "check whether this went wrong before". Bainbridge (1983) observed that automation removes the operator's routine involvement and calls the human back only at the anomaly. Memory does the reverse: it puts anomaly experience at the start of the next task.
 
-**4.3 Verification: replace "I think it is done" with "the command exited 0".** The machine has 17 `healthcheck` / `selftest` / `check_*` / `audit` scripts covering the site, the reference library, the AI environment, file organisation and Word delivery. The clearest reuse evidence is the Word delivery audit `docx_pdf_text_audit.py`: **351 calls across 19 distinct sessions**. A check invoked repeatedly is no longer a task script; it is part of the delivery process.
+**4.4 Verification: replace "I think it is done" with "the command exited 0".** The machine has 17 `healthcheck` / `selftest` / `check_*` / `audit` scripts covering the site, the reference library, the AI environment, file organisation and Word delivery. The clearest reuse evidence is the Word delivery audit `docx_pdf_text_audit.py`: **351 calls across 19 distinct sessions**. A check invoked repeatedly is no longer a task script; it is part of the delivery process.
 
 The layer's job is to **turn negative claims into executable checks**. "No text was lost", "no black backgrounds", "every link resolves" cannot be established by eyeballing a sample; they require a full scan and an exit code. The price is coverage: 17 scripts for 55 projects is about 30%. Projects without a check still rely on a human noticing failure.
 
-**4.4 Automation: unattended, and unwatched.** Sixteen jobs cover site-data sync, diary archiving, project statistics, open-source and model tracking, and weekly maintenance. The effect is visible in one series: after automation went live, weeks 45–49 produced **144–165 countable entries per week** (165, 144, 165, 164, 163); weeks 40–44 produced 43, 80, 71, 61 and 103. This is first of all an **observability** gain — tasks are split, timed and written to a diary — not evidence that workload doubled.
+**4.5 Automation: unattended, and unwatched.** Sixteen jobs cover site-data sync, diary archiving, project statistics, open-source and model tracking, and weekly maintenance. The effect is visible in one series: after automation went live, weeks 45–49 produced **144–165 countable entries per week** (165, 144, 165, 164, 163); weeks 40–44 produced 43, 80, 71, 61 and 103. This is first of all an **observability** gain — tasks are split, timed and written to a diary — not evidence that workload doubled.
 
 The price is a new failure mode. From 2026-11-25 to 11-30, a home-directory cleanup recycled the Douban cookie, and the RSSHub host port fell inside a Windows reserved range. Two silent faults stacked, and the movie page stopped updating for **five days**. The page "looked fine"; only `rc=1` and `carry over` in the log gave it away. This is Bainbridge's (1983) irony: once routine operation is delegated, the human loses the routine cues that would reveal failure. The levels-of-automation model of Parasuraman et al. (2000) makes the same point — high automation without matching monitoring is more fragile than partial automation. For long jobs, the cheapest remedy is a progress signal rather than reading logs afterwards; see [Do not just wait for a long task to finish](/en/posts/2026/12/monitor-long-running-tasks/).
 
@@ -139,7 +160,7 @@ The price is a new failure mode. From 2026-11-25 to 11-30, a home-directory clea
 
 **5.1 Performance: context is the largest management lever.** A 2026-12-04 article on this site, [When should you compact?](/en/posts/2026/12/when-to-compact/), used 798 sessions and 44,402 turns over 90 days to estimate the curve. Three rows matter here.
 
-**Table 6　Context, latency and correction rate (90 days, measured locally)**
+**Table 7　Context, latency and correction rate (90 days, measured locally)**
 
 | Context | Median latency | User correction rate |
 |:---|--:|--:|
@@ -152,9 +173,9 @@ The within-session paired comparison is stronger: in 46 sessions that contain bo
 
 The implication for management is direct: **the highest-leverage action is not prompt wording but task boundaries**. Starting a new session for a new task, compacting at task boundaries, and writing intermediate artifacts to files instead of leaving them in the conversation are all project management, not prompt engineering. Anthropic (2025b), Liu et al. (2023) and Hong et al. (2025) converge from engineering and empirical sides: longer context spreads attention, and degradation is continuous rather than a cliff. Sixteen of the 17 compactions on this machine happened above 545K (13 above 860K), leaving only 12–20K behind — the old "keep the long session" habit compacted at the moment the model was least able to summarise well.
 
-**5.2 Reuse: scripts are management sediment.** Table 7 lists the most-reused scripts. The criterion is not total calls but **distinct sessions**: high calls with few sessions is a one-off batch; high calls across many sessions is an institution.
+**5.2 Reuse: scripts are management sediment.** Table 8 lists the most-reused scripts. The criterion is not total calls but **distinct sessions**: high calls with few sessions is a one-off batch; high calls across many sessions is an institution.
 
-**Table 7　Cross-session script reuse (top 6)**
+**Table 8　Cross-session script reuse (top 6)**
 
 | Script | Calls | Sessions |
 |:---|--:|--:|
@@ -173,7 +194,7 @@ Contrast `export_pdf_temp_20261030.py`: 254 calls but only 4 sessions — one la
 
 ## 6 Three management intensities
 
-**Table 8　Three management intensities (local observation, not a controlled experiment)**
+**Table 9　Three management intensities (local observation, not a controlled experiment)**
 
 | Dimension | A: no project layer | B: rules + memory | C: plus verification + automation |
 |:---|:---|:---|:---|
@@ -183,7 +204,7 @@ Contrast `export_pdf_temp_20261030.py`: 254 calls but only 4 sessions — one la
 | Maintenance cost | Low | Medium | High: rule drift, zombie jobs, expired credentials |
 | New failure mode | Forgetting, duplication | Retrieval misses, stale rules | Silent automation stalls, dependency complexity |
 
-Combining Table 8 with the previous sections yields a modest conclusion: the return on management is **not monotonic**. The concrete A-to-B practices — standardization, the reuse ladder and file contracts — are described in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/). A to B mainly buys "inheritable"; B to C mainly buys "unattended". C simultaneously introduces maintenance burden and new failure modes. Sculley et al. (2015) called the analogous accumulation in ML systems hidden technical debt — data dependencies, glue code, pipeline configuration. The rules, memories and job definitions here are the same kind of debt with a different object.
+Combining Table 9 with the previous sections yields a modest conclusion: the return on management is **not monotonic**. The concrete A-to-B practices — standardization, the reuse ladder and file contracts — are described in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/). A to B mainly buys "inheritable"; B to C mainly buys "unattended". C simultaneously introduces maintenance burden and new failure modes. Sculley et al. (2015) called the analogous accumulation in ML systems hidden technical debt — data dependencies, glue code, pipeline configuration. The rules, memories and job definitions here are the same kind of debt with a different object.
 
 Observational data cannot prove causation, but it can yield testable predictions. If the mechanism is real, three should hold in later data:
 
