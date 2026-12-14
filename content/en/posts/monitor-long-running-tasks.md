@@ -2,7 +2,7 @@
 title: Don't just wait for the completion notification
 slug: monitor-long-running-tasks
 date: 2026-12-07T10:50:00+08:00
-lastmod: 2026-12-10
+lastmod: 2026-12-14
 tags: ["Claude Code", "Automation"]
 categories: ["Tools"]
 cover:
@@ -22,6 +22,8 @@ summary: Batch downloads, database writes and transcriptions can stall silently 
 Batch database writes, batch downloads, transcription, rendering, bulk API queries — they share one property: they take a long time. And a long time is enough time to break halfway.
 
 The usual failure is not a crash but a stall: the process is alive, the CPU is idle, and no new output appears. If you only wait for the completion notice, you learn about it at the very end.
+
+A concrete case is the [contact-angle measurement pipeline](/en/posts/2026/12/contact-angle-fit-is-not-measurement/): a full-archive batch over 309 videos and about 1.22 million frames once degraded to "21 videos in 13 minutes" because of random seeking. Nothing errored; the progress simply stopped moving—exactly the situation this article is about.
 
 ## 2 The cost of waiting for the completion notice
 
