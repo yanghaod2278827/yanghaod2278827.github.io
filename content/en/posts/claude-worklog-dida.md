@@ -2,7 +2,7 @@
 title: Turning a day's work into completed tasks, automatically
 slug: claude-worklog-dida
 date: 2026-11-13
-lastmod: 2026-12-10
+lastmod: 2026-12-15
 tags: ["Claude Code", "Automation"]
 categories: ["Tools"]
 cover:
@@ -33,6 +33,8 @@ So [claude-worklog-dida](https://github.com/yanghaod2278827/claude-worklog-dida)
 
 Cross the two, and a task gets a plausible start and end time. File evidence is also tagged `[human]` or `[likely automated]` — files a script rewrote in bulk shouldn't count as work I did.
 
+Bulk changes, however, are not always noise. When I reorganised the whole D: drive on 2026-12-15 — renaming sixteen top-level folders and batch-updating path references in 1,772 text files — every write landed in the same second across dozens of directories, so the old rule marked all of it as automated output and the reorganisation left almost no trace in the evidence; the archive kept only a small-scope "normalize thesis folder" record. `fs_evidence.py` now emits a dedicated "batch-write notice" (file count, directory count, common extensions and filenames), and the prompt decides: when the session shows the user explicitly asked for the bulk reorganisation, that notice is the scale evidence for the work, and separate scopes must become separate tasks. A root directory's mtime change is kept as directory-change evidence as well.
+
 ## 3 The orchestrator makes no judgements
 
 The pipeline runs hourly: scheduler → extract transcripts + scan files → one `claude -p` call → write back to Dida365's "completed" list (Dida365, 2026) → sync into that day's Obsidian diary block.
@@ -45,7 +47,7 @@ Reverse sync exists too: if I hand-write "checked yesterday's experimental data 
 
 In the Sunday weekly summary, every statistic — how many tasks were completed, the mix of categories, the longest stretch of continuous work — is computed by `weekly_extract.py` straight from the evidence. The model only writes prose. I learned this the hard way: asking a model to "summarise this week's data" produces numbers that look reasonable but don't match the records. The prompt now states explicitly: you may only cite numbers the script computed.
 
-A run with activity costs about ¥0.15–0.5; a weekly summary about ¥0.23. Idle hours exit after the filesystem scan without calling the model.
+A run with activity costs about ¥0.15–1.0 depending on the day's file evidence; a weekly summary about ¥0.23. Idle hours exit after the filesystem scan without calling the model.
 
 ## 5 Records can be rewritten by other clients
 
