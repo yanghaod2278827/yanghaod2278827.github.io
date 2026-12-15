@@ -51,14 +51,12 @@ Four biases must be stated. One user, one Windows machine, one model (`deepseek-
 
 ## 3 What the classifier actually carried
 
-**Table 2　Which tool calls pass through the classifier (34 days)**
-
-| Tool | Calls | Classified | Share |
-|:--|--:|--:|--:|
-| Bash | 31,197 | 28,271 | 90.6% |
-| Edit | 6,053 | 3,026 | 50.0% |
-| Write | 3,590 | 1,845 | 51.4% |
-| Other tools | 13,045 | 427 | 3.3% |
+<figure>
+<img src="/images/posts/local-classifier-necessity/en/fig1-classifier-by-tool.png" alt="Share of calls passing the classifier for Bash, Edit, Write and other tools">
+<figcaption>Figure 1　Share of tool calls that pass through the classifier (34 days)
+<p>Calls / classified calls: Bash 31,197 / 28,271; Edit 6,053 / 3,026; Write 3,590 / 1,845; other tools 13,045 / 427. Definitions as in Section 2.2.</p>
+</figcaption>
+</figure>
 
 The classifier made **33,569 decisions**, **62.6%** of all permission decisions, across **226 sessions on all 34 days**, averaging about 987 per day. The tool mix is concentrated: Bash accounts for 28,271 (84.2%), Edit and Write for 4,871 together (14.5%), and Monitor, web search and fetch, the ticketing tools and everything else for 427 (1.3%). The 90.6% classification rate on Bash shows that, in this workflow, the classifier is not an occasional safety prompt but the routine doorway for the command line.
 
@@ -73,7 +71,7 @@ Thirty-six real blocks are only 0.11% of classifier decisions. The number looks 
 
 Remove the built-in classifier and three substitutes remain: let the server review and accept denials when no verdict arrives, fall back to manual approval, or skip the check entirely. Each breaks at least one of efficiency, continuity and autonomy.
 
-**Table 3　Four permission paths compared**
+**Table 2　Four permission paths compared**
 
 | Path | Who decides | On no verdict | Unattended | Usable here |
 |:--|:--|:--|:--|:--|
@@ -88,19 +86,18 @@ The damage goes beyond interactive sessions. From 2.1.337, a `claude -p` or SDK 
 
 **4.2 Manual approval: autonomy collapses into confirmation.** Returning to the default mode puts a human click on every action the classifier used to decide. At the observed rate that means about 987 confirmations a day, and the classifier is just as active at night: 17.0% of decisions fall between 22:00 and 08:00, and 7.7% between 00:00 and 08:00.
 
-**Table 4　Classifier decisions by time of day (UTC+8)**
-
-| Period | Decisions | Share |
-|:--|--:|--:|
-| 08:00–22:00 | 27,876 | 83.0% |
-| 22:00–08:00 | 5,693 | 17.0% |
-| of which 00:00–08:00 | 2,587 | 7.7% |
+<figure>
+<img src="/images/posts/local-classifier-necessity/en/fig2-hourly-decisions.png" alt="Classifier decisions by hour of day (UTC+8)">
+<figcaption>Figure 2　Classifier decisions by hour of day (UTC+8, n = 33,569)
+<p>08:00–22:00 accounts for 27,876 decisions (83.0%); 22:00–08:00 for 5,693 (17.0%), of which 00:00–08:00 accounts for 2,587 (7.7%).</p>
+</figcaption>
+</figure>
 
 If those 5,693 night-time decisions required someone at the keyboard, long-running tasks would stop wherever a prompt appeared. Approval fatigue is one of the stated reasons auto mode exists (Anthropic, 2026b), and human-factors research has long treated excessive routine confirmation as a source of automation breakdown (Parasuraman & Riley, 1997). In efficiency terms, one human confirmation costs far more than the classifier's 1.7–4.3 s; in continuity terms, work cannot proceed while nobody is there.
 
 **4.3 Bypass: efficiency and autonomy survive, the gate does not.** `bypassPermissions` runs every action directly without a classifier and does allow unattended work. The price is that none of the 36 real blocks would have happened: a live credential in a command line, an execution-policy override, weakened certificate verification—all would pass. The documentation restricts this mode to isolated containers and virtual machines (Anthropic, 2026f). A `-p` probe on 2026-11-09 also found that, in auto mode, `permissions.deny` rules themselves are not enforced (it read a probe file matching `**/secrets/**`). The classifier is the decision-maker that actually works in this defence; it is not an optional extra.
 
-**Table 5　Three local records of the classifier unavailable or about to be (2026)**
+**Table 3　Three local records of the classifier unavailable or about to be (2026)**
 
 | Date | Trigger | Observable behaviour | Response |
 |:--|:--|:--|:--|
