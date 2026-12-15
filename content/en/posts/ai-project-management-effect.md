@@ -2,6 +2,7 @@
 title: "What AI project management does to AI tasks: evidence from 828 local sessions"
 slug: ai-project-management-effect
 date: 2026-12-13T21:10:00+08:00
+lastmod: 2026-12-15
 tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
@@ -204,7 +205,7 @@ Contrast `export_pdf_temp_20261030.py`: 254 calls but only 4 sessions — one la
 | Maintenance cost | Low | Medium | High: rule drift, zombie jobs, expired credentials |
 | New failure mode | Forgetting, duplication | Retrieval misses, stale rules | Silent automation stalls, dependency complexity |
 
-Combining Table 9 with the previous sections yields a modest conclusion: the return on management is **not monotonic**. The concrete A-to-B practices — standardization, the reuse ladder and file contracts — are described in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/). A to B mainly buys "inheritable"; B to C mainly buys "unattended". C simultaneously introduces maintenance burden and new failure modes. Sculley et al. (2015) called the analogous accumulation in ML systems hidden technical debt — data dependencies, glue code, pipeline configuration. The rules, memories and job definitions here are the same kind of debt with a different object.
+Combining Table 9 with the previous sections yields a modest conclusion: the return on management is **not monotonic**. The concrete A-to-B practices — standardization, the reuse ladder and file contracts — are described in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/). A to B mainly buys "inheritable"; B to C mainly buys "unattended". C simultaneously introduces maintenance burden and new failure modes. "Unattended" also rests on an implicit precondition: when nobody is there to answer, the permission gate must be able to return a verdict on its own — measured on this machine over 34 days and 33,569 classifier decisions in [Why auto mode needs a local classifier](/en/posts/2026/12/local-classifier-necessity/). Sculley et al. (2015) called the analogous accumulation in ML systems hidden technical debt — data dependencies, glue code, pipeline configuration. The rules, memories and job definitions here are the same kind of debt with a different object.
 
 Observational data cannot prove causation, but it can yield testable predictions. If the mechanism is real, three should hold in later data:
 
