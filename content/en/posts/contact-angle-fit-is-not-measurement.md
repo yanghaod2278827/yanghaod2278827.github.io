@@ -127,6 +127,13 @@ Doing level 2 first admits the worst cases, because a better-fitting false targe
 
 Segment-head trimming has a median of 14 frames (about 0.7 s).
 
+<figure>
+<img src="/images/posts/contact-angle-fit-is-not-measurement/en/fig1-failure-modes.png" alt="Failure modes observed across the archive and segments flagged">
+<figcaption>Figure 1　Segments flagged by failure mode (309 videos)
+<p>Confidence scale anomaly was 7–9 segments, plotted as 8; segment-head settling (244) is trimmed after per-frame validation, not a rejected bad segment. Detectors are in Table 3.</p>
+</figcaption>
+</figure>
+
 Baseline offset is a sensitive lever: **2 px is worth about 2.7°**. This is not a few bad frames; **every frame is offset**. Neither the fit residual nor the per-frame anomaly screen can catch it, so it needs a separate column in the aggregation layer.
 
 ### 5.3 Absolute thresholds, not percentiles

@@ -124,6 +124,13 @@ C: recovered 347 GB from four kinds of items, none of them a "data directory". E
 | Games | League of Legends + five Steam titles | 134 GB | No longer played; official uninstallers |
 | Page file | `C:\pagefile.sys` | 48 GB pending | Fixed 16 GB, shrinks on reboot |
 
+<figure>
+<img src="/images/posts/disk-cleanup-pipeline/en/fig1-c-reclaim.png" alt="Space reclaimed by item on C: Jianying, NetEase, installers, kernel dumps, upgrade residue, temp files and games">
+<figcaption>Figure 1　Space reclaimed by item on C: (executed 2026-12-07, GB)
+<p>Games (134 GB) covers League of Legends plus five Steam titles (detail in Table 6); the 48 GB pending from the page file takes effect after reboot and is excluded. Paths and criteria are in Table 5.</p>
+</figcaption>
+</figure>
+
 ### 5.1 Caches: the largest and safest block
 
 Jianying's `Cache` directory alone held 56.8 GB (83 entries); NetEase CloudMusic 27.5 GB. Together 84.3 GB — the largest single class on C:.

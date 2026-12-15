@@ -86,6 +86,13 @@ That is 25.9 sessions per day on average (median 26, maximum 40). Each session a
 
 Bash, Read, Edit and Write together account for **90.9%**. That is both a strength and a limit: the main battlefield is the command line and the file system, and any task not expressible in those two actions falls outside this dataset.
 
+<figure>
+<img src="/images/posts/ai-project-management-effect/en/fig1-tool-share.png" alt="Share of tool calls for Bash, Read, Edit, Write and two TickTick tools">
+<figcaption>Figure 1　Share of tool calls (top 6 of 50,042)
+<p>Bash and Read account for 73.4%, and the top four tools for 90.9%. Other common tools: ToolSearch 879 (1.8%), TickTick batch add 344 (0.7%), ask user 214 (0.4%), Monitor 154 (0.3%). Full list in Table 3.</p>
+</figcaption>
+</figure>
+
 **3.1 Project attribution: only one session in five lands in a project.** Of 828 sessions, **168 (20.3%)** touched a `~/Projects/<project>` path through tool input; **54** touched two or more projects, with a maximum of 12 in one session. **38 of 55 projects** were touched. The top ten:
 
 **Table 4　Projects touched by sessions (top 10)**

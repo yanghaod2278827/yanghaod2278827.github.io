@@ -70,6 +70,13 @@ ctx = (u["input_tokens"]
 | 500–700K | 5,336 | 10.1s | 46.5s | 59 |
 | ≥700K | 3,048 | 14.8s | 66.1s | 38 |
 
+<figure>
+<img src="/images/posts/when-to-compact/en/fig1-latency-by-context.png" alt="Latency rises with context size: median and P90 latency">
+<figcaption>Figure 1　Latency against context size (last 90 days)
+<p>The x-axis uses the midpoint of each range in Table 2 (50K for below 100K, 800K for 700K and above); for the 100–200K row, median and P90 are taken as the midpoints 3.5 s and 14 s.</p>
+</figcaption>
+</figure>
+
 The median **doubles at 200K**. By 500–700K the P90 is 46 seconds and throughput is a third of what it was.
 
 41% of my turns ran above 300K, and those turns consumed **65% of all waiting time** — 145.7 hours over three months.

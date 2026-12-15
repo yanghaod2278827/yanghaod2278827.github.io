@@ -83,6 +83,13 @@ summary: 选型常被问成"哪个 ASR 引擎最准"，但准确、速度、术�
 | Qwen3-ASR-1.7B | 1679 | 2.38 | **10** | 6 | 96 s | 有 |
 | Fun-ASR-Nano（已弃） | 1668 | 2.1 | 1 | 7 | ~35 s | 无 |
 
+<figure>
+<img src="/images/posts/asr-multi-engine-division/zh/fig1-transcription-time.png" alt="四个引擎在同一段 5 分钟难录音上的转写耗时">
+<figcaption>图 1　同一段 5 分钟难录音的四引擎转写耗时（2026-10-08）
+<p>SenseVoiceSmall 3 s、Paraformer-large 4 s、Qwen3-ASR-1.7B 96 s、Fun-ASR-Nano（已弃）约 35 s；术语指标见表 3。</p>
+</figcaption>
+</figure>
+
 看这张表的方式不是找总分第一，而是看**每一列的首名都不是同一个引擎**：速度是 SenseVoice，错认最少是 Paraformer，术语正确最多是 Qwen3。Fun-ASR-Nano 的权重已在 2026-10-08 删除，这一行只作记录。
 
 **表 4　24 分钟汇报录音上的复测（2026-10-22，0–300 s 片段）**

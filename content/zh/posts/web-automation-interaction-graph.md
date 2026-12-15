@@ -138,6 +138,13 @@ WebNavigator 在 WebArena 多站任务上报告 72.9% 成功率，并把失败�
 | 选择器准确率 | 75.82–96.72% | 从候选里选，明显更稳 |
 | 建图成本 | 2.1–316.8 分钟/站点 | 一次性投入，可复用 |
 
+<figure>
+<img src="/images/posts/web-automation-interaction-graph/zh/fig1-failure-decomposition.png" alt="WebNavigator 失败任务的四类来源占比">
+<figcaption>图 1　WebNavigator 失败任务的来源分解（X. Zhang 等, 2026）
+<p>执行失败占 58.7%，检索/导航失败 12.4%，标注/环境错误 19.8%（非 agent 可控），步数耗尽 9.1%。同批指标见表 3。</p>
+</figcaption>
+</figure>
+
 两个读数值得强调。第一，**导航已经不是主要矛盾**：检索失败只占 12.4%，而建图把导航变成确定性问题。第二，**执行失败的绝对占比接近六成**，且与独立的过程级评测一致（Aghzal 等, 2026; Chung 等, 2026）——这不是单一团队的偶然观测。
 
 ## 7 结果二：本地案例的八类执行失败

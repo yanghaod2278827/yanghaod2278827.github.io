@@ -83,6 +83,13 @@ The comparison holds only under these definitions:
 | Qwen3-ASR-1.7B | 1679 | 2.38 | **10** | 6 | 96 s | yes |
 | Fun-ASR-Nano (retired) | 1668 | 2.1 | 1 | 7 | ~35 s | no |
 
+<figure>
+<img src="/images/posts/asr-multi-engine-division/en/fig1-transcription-time.png" alt="Transcription time of four engines on the same five-minute recording">
+<figcaption>Figure 1　Transcription time of four engines on the same five-minute recording (2026-10-08)
+<p>SenseVoiceSmall 3 s, Paraformer-large 4 s, Qwen3-ASR-1.7B 96 s, and Fun-ASR-Nano (retired) about 35 s. Term metrics are in Table 3.</p>
+</figcaption>
+</figure>
+
 The point of this table is not an overall winner. It is that **the leader in every column is a different engine**: speed belongs to SenseVoice, fewest term errors to Paraformer, most correct terms to Qwen3. Fun-ASR-Nano's weights were deleted in October 2026; its row is kept only as a record.
 
 **Table 4　Re-run on a 24-minute report recording (2026-10-22, 0–300 s excerpt)**
