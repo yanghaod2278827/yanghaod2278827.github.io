@@ -10,12 +10,12 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: "798 sessions, 44,402 turns, 90 days. Latency doubles at 200K — and 16 of my 17 compactions happened above 545K. A longer window adds a second finding: the rate of slowdown depends on the task."
+summary: "798 sessions, 44,402 turns, 90 days. Latency doubles at 200K — and 16 of my 17 compactions happened above 545K. A longer window first split the slowdown rate by task; then showed that was a disguise: six in ten turns carried images in context, and image-carrying turns are twice as slow at the same token count."
 ---
 
-> **Abstract**: This article tests the feeling that a long session should be compacted at half the window, using local transcripts. The original analysis covered 90 days to 2026-12-04 — 798 sessions and 44,402 turns. Latency does not jump at one point; it climbs continuously, doubling at 200K. Turns above 300K are 41% of the total but consume 65% of all waiting time. Compaction itself works, yet 16 of my 17 events happened above 545K. Extending the window to 2026-12-16 (the 35 days still on disk: 856 sessions, 53,759 turns) showed that the slowdown rate is also task-dependent. Writing and editing tasks add 2.83 s of median latency per 100K tokens; coding and operations tasks add 0.86 s. Within the same writing session, the median at 300–500K is 2.97× the median below 150K. Under the new threshold, all 32 automatic compactions fell between 466K and 475K, while all 11 manual compactions occurred in writing sessions, at a median of 368K. The rule is therefore now tiered by task type rather than fixed at 300K.
+> **Abstract**: This article tests the feeling that a long session should be compacted at half the window, using local transcripts. The original analysis covered 90 days to 2026-12-04 — 798 sessions and 44,402 turns. Latency does not jump at one point; it climbs continuously, doubling at 200K. Turns above 300K are 41% of the total but consume 65% of all waiting time. Compaction itself works, yet 16 of my 17 events happened above 545K. Extending the window to 2026-12-16 (the 35 days still on disk: 856 sessions, 53,759 turns) showed that the slowdown rate is also task-dependent. Writing and editing tasks add 2.83 s of median latency per 100K tokens; coding and operations tasks add 0.86 s. Within the same writing session, the median at 300–500K is 2.97× the median below 150K. Under the new threshold, all 32 automatic compactions fell between 466K and 475K, while all 11 manual compactions occurred in writing sessions, at a median of 368K. The rule is therefore now tiered by task type rather than fixed at 300K. A same-day addendum narrowed the variable once more: over 35 days, 60.0% of turns had at least one image in context, and within the same context range those turns had twice the median latency of image-free ones. Writing sessions carried images in 88.7% of their turns; among their image-free turns the slowdown slope was only 0.79 s per 100K tokens, practically the same as coding and operations.
 >
-> **Keywords**: context window; compaction; latency; Claude Code; measurement
+> **Keywords**: context window; compaction; latency; screenshots; Claude Code; measurement
 
 ## 1 Introduction
 
@@ -25,30 +25,34 @@ Then I parsed 90 days of transcripts: **798 sessions, 44,402 turns**, each with 
 
 Later I noticed something the single curve had hidden: at the same 300K of context, revising a paper already felt unbearable while a batch script almost showed no strain. After I moved the automatic threshold to 500K on 2026-12-04, I re-analysed the records up to 2026-12-16 by task type. **The rate of slowdown is not one curve either.**
 
+That evening I took one more layer apart. The literature-review session that had been "unusually slow" was carrying dozens of web screenshots in its context; re-scanning 35 days of transcripts for whether the context held any image showed that **images are a more direct variable than task type** — nearly nine in ten writing turns carry images, and among image-free turns the slopes of all task types are almost identical.
+
 **Table 1　Revision log**
 
 | Version | Data window | Change |
 |:--|:--|:--|
 | 2026-12-04 original | 90 days to 12-04: 798 sessions, 44,402 turns | Latency curve, compaction effect, 300K / 500K thresholds |
 | 2026-12-16 update | 2026-11-12 to 12-16 (35 days): 856 sessions, 53,759 turns | Sections 8–9 added: slowdown rate and compaction timing by task type; thresholds tiered by task type |
+| 2026-12-16 addendum | 396 turns from one session; full 35-day rescan (53,738 turns) | Section 10 added: screenshots and images in context; Section 8's task-type reading revised (most of the gap is who is reading images) |
 
 The original 90-day numbers remain as of 2026-12-04. Locally, transcripts only go back to 2026-11-12 (older ones have been cleaned up), so the update uses the 35-day window of 11-12 to 12-16; the two absolute sets are not directly comparable.
 
-## 2 Five questions first
+## 2 Six questions first
 
 A question like "when should I compact?" tempts you to start with a single chart. It is better to split it first.
 
-**Table 2　Five questions this post answers**
+**Table 2　Six questions this post answers**
 
 | # | Question | Test | Answer |
 |:--|:--|:--|:--|
 | Q1 | Does latency jump at some point? | Median and P90 by bucket | No. It climbs continuously; the median doubles at 200K |
 | Q2 | Is the slowdown caused by context or by server load? | Within-session pairing | Above 300K is 2.45× below 150K |
 | Q3 | Does compaction help, and was I doing it late? | 25 turns before and after | All 17 events got faster; 16 happened above 545K |
-| Q4 | Does the slowdown rate depend on the task? | Type × context buckets, within-session pairs, same-hour controls | Writing adds 2.83 s per +100K; coding adds 0.86 s |
+| Q4 | Does the slowdown rate depend on the task? | Type × context buckets, within-session pairs, same-hour controls | Writing 2.83 s/100K vs coding 0.86; but 88.7% of writing turns carry images, and without them both are about 0.8 |
 | Q5 | Where should the line be, and when should I act? | Thresholds, compaction events, cost | Writing: compact at 250–300K; execution tasks wrap up from 400K, with 500K as a net |
+| Q6 | Are images a variable of their own? | Same-day within-session controls + 35-day image rescan | 60% of turns carry images; twice as slow in the same range; most of the task gap is differences in image share |
 
-The first three ask whether the slowdown is real, whether context causes it, and whether compaction is worth it. Q4 asks whether all tasks age alike. Q5 turns the answers into a rule. Section 12 gives the rule of thumb; Section 13 lists where these conclusions stop applying.
+The first three ask whether the slowdown is real, whether context causes it, and whether compaction is worth it. Q4 asks whether all tasks age alike. Q5 turns the answers into a rule. Q6 is the evening addendum: it takes Q4's answer one layer further apart. Section 13 gives the rule of thumb; Section 14 lists where these conclusions stop applying.
 
 ## 3 Definitions first
 
@@ -57,6 +61,7 @@ The first three ask whether the slowdown is real, whether context causes it, and
 - **Compaction**: handing the history to the model to summarize, then continuing in the same session. Lossy.
 - **New session**: `/clear` or a fresh session. You carry forward only what you have written to a file. Lossless relative to the history.
 - **Task type**: each session is assigned as a whole from its opening instruction and main object of work to one of five classes — writing and editing, filing and monitoring, coding and operations, job search and administration, and scheduled automation (template sessions launched by scheduled tasks). Where a long session mixes kinds of work, it is labelled by the dominant one.
+- **Image-carrying turn**: a turn whose context holds at least one image (a PNG/JPG read by the Read tool, or an image pasted directly). The count accumulates images that entered the context since the last compaction and resets at compaction — old images are discarded together with the old history.
 
 Every number below uses these definitions. Context occupancy takes one snippet:
 
@@ -69,7 +74,7 @@ ctx = (u["input_tokens"]
 
 `cache_read_input_tokens` is usually the bulk of it; leaving it out undercounts by an order of magnitude. The [status line](/en/posts/2026/10/why-i-wrote-a-statusline/)'s `ctx xK/1M` uses the same definition. Take the last record only — never sum the history.
 
-Sections 4–7 keep the original 90-day window to 12-04. Sections 8–11 use the 35-day window of 11-12 to 12-16: 856 sessions and 53,759 usable turns, excluding side-chain records and gaps of 1800 seconds or more.
+Sections 4–7 keep the original 90-day window to 12-04. Sections 8–10 use the 35-day window of 11-12 to 12-16: 856 sessions and 53,759 usable turns, excluding side-chain records and gaps of 1800 seconds or more. Section 10 also looks at one session on 12-16 and the other sessions running the same day; the historical rescan uses the same 35-day window cut at 16:22 and yields 53,738 turns across 854 sessions (the gap to Section 8 is a parser boundary, under 0.1%).
 
 ## 4 Latency climbs continuously
 
@@ -180,11 +185,12 @@ Note: the within-session ratio is the median across sessions of the 300–500K m
 
 What the tables say:
 
-- **Writing and editing is the steepest.** Median latency rises from 3.9s below 150K to 13.1s at 300–500K, an increase of 2.83s per +100K. Across the 21 pair-able writing sessions the within-session ratio has a median of 2.97× (IQR 2.09–5.26×), the worst being 9.59× (2.25s → 21.56s). Job search and administration is also document-heavy (résumés, ledgers, qualification dossiers) and sits in the same band at 4.02×.
+- **Writing and editing is the steepest.** Median latency rises from 3.9s below 150K to 13.1s at 300–500K, an increase of 2.83s per +100K. Across the 21 pair-able writing sessions the within-session ratio has a median of 2.97× (IQR 2.09–5.26×), the worst being 9.59× (2.25s → 21.56s). Job search and administration is also document-heavy (résumés, ledgers, qualification dossiers) and sits in the same band at 4.02×. This is a grouping by task type; Section 10 breaks it into a more specific variable — 88.7% of writing turns carry images in context.
 - **Execution tasks age far more gently.** Coding and operations adds 0.86s per +100K and 1.90× within sessions; filing and monitoring adds 1.14s and 2.18×; scheduled automation moves only from 2.1s to 3.0s between its two populated ranges.
 - **Longer outputs do not explain it.** Median output per turn is 355–436 tokens and median thinking tokens 98–128 across the four main types. Restricting to turns with 100–1,000 output tokens leaves writing at 3.64× and the ordering intact (Table 6). Cache-hit rates are above 99.8% in all four.
-- **Peak-hour scheduling does not explain it either.** Pairing turns by date, hour and the 250–450K context band yields 66 pairs in which writing is slower in 44 (67%), with a median ratio of 1.63× and 25 pairs above 2×. The extremes are stark: at 14:00 on 12-16 a literature-review session had a median latency of 114.8s against 7.7s for a coding session in the same hour (15.0×); at 16:00 on 12-07 a writing session ran at 91.4s against 7.6s for filing (12.1×).
-- **A descriptive feature, not a causal account.** Writing sessions average 28 tool round-trips per user instruction, against 10 for scheduled automation. The complexity of long-document revision shows up in the data as longer tool chains and repeated reads, edits and renders. It co-occurs with the steeper curve; the transcripts cannot tell which causes which, and Section 13 records this as an open question.
+- **Peak-hour scheduling does not explain it either.** Pairing turns by date, hour and the 250–450K context band yields 66 pairs in which writing is slower in 44 (67%), with a median ratio of 1.63× and 25 pairs above 2×. The extremes are stark: at 14:00 on 12-16 a literature-review session had a median latency of 114.8s against 7.7s for a coding session in the same hour (15.0×) — but on later inspection that session had 69 screenshots in its context at the time (Section 10), so this pair can no longer serve as evidence for task type. Dropping the session and re-pairing leaves 40 of 59 pairs with writing slower (68%), median ratio 1.65×, 22 pairs above 2×. The next extreme is 16:00 on 12-07: a writing session at 91.4s against 7.6s for filing (12.1×).
+- **A descriptive feature, not a causal account.** Writing sessions average 28 tool round-trips per user instruction, against 10 for scheduled automation. The complexity of long-document revision shows up in the data as longer tool chains and repeated reads, edits and renders. It co-occurs with the steeper curve; the transcripts cannot tell which causes which, and Section 14 records this as an open question.
+- **The Section 10 correction.** Once "does the context hold images" is pulled out, the slope for writing turns without images is only 0.79 s/100K, practically the same as coding and operations (0.78); most of the gap between task types is a gap in who reads images and how many. Table 5, Table 6, Figure 2 and Figure 3 are kept as they stand, as descriptions grouped by task type.
 
 ## 9 Compaction timing splits by task type too
 
@@ -201,15 +207,87 @@ On 12-04 I lowered the auto-compact window from 900000 to 500000. Between then a
 
 - **The automatic net is pinned at 468K.** All 32 automatic events fall between 466K and 475K and cover every type: writing and editing 14, filing and monitoring 10, job search and administration 7, coding and operations 1. It fires at the threshold regardless of speed.
 - **Manual compaction happens only in writing, and far below the threshold.** All 11 manual events after 12-04 occurred in writing and editing sessions (10 in paper-revision sessions and 1 in a literature review), at a median context of 368K — about 100K below the automatic net, range 282–529K. Their median latency over the preceding 15 turns was 30.4s, close to three times the 10.4s seen before automatic events. What drives manual compaction is "already too slow to work", not a percentage.
-- **The 12-16 example.** A literature-review session was compacted manually at 292K; the 15 turns before it had a median latency of 66.1s, and the 14:00 hour for that session ran at 114.8s against 7.7s for a coding session in the same hour. The context was nowhere near the 466K automatic line, yet the session was too slow to use; after compaction it dropped to about 14K.
+- **The 12-16 example.** A literature-review session was compacted manually at 292K (with 90 screenshots in its context; see Section 10); the 15 turns before it had a median latency of 66.1s, and the 14:00 hour for that session ran at 114.8s against 7.7s for a coding session in the same hour. The context was nowhere near the 466K automatic line, yet the session was too slow to use; after compaction it dropped to about 14K. The example still shows that "too slow to work" is what drives a manual compaction; why it was that slow requires the screenshot layer — Section 10.
 
 In other words, **the automatic threshold prevents a blow-up, while task type already decides when compaction is actually needed.** Writing sessions hit the manual line at 300–400K; execution sessions coast to 468K and let the automatic net catch them without feeling slow.
 
-## 10 Four ways to survive a long project
+## 10 An ignored variable: images in the context
+
+The most extreme same-hour contrast in Section 8 was the literature-review session at 14:00 on 12-16: a median of 114.8s against 7.7s for a coding session in the same hour (15.0×). When I went back to its transcript while writing Section 8, the session had spent that afternoon automating a submission web page: every look at the page put a 2560×1600 full-screen PNG screenshot into context through the Read tool. By 12:00 it held 39 images, by 14:00 it was 69, and at the 16:11 compaction it was 90; the session read 154 images in all, 65.1 MB of base64.
+
+**Table 8　The literature-review session hour by hour on 12-16 (up to the manual compaction at 16:11)**
+
+| Period | Turns | Median latency | P90 | Context | Images (start→end) | Throughput tok/s |
+|:--|--:|--:|--:|--:|:--|--:|
+| 10:00 | 89 | 4.5s | 16.4s | 406K | 17→40 | 64.5 |
+| 11:00 † | 147 | 4.2s | 21.1s | 127K | 40→39 | 47.7 |
+| 12:00 | 35 | 41.5s | 125s | 176K | 39→51 | 3.3 |
+| 13:00 | 58 | 25.9s | 104s | 216K | 51→69 | 9.1 |
+| 14:00 | 29 | 110.4s | 199s | 254K | 69→79 | 1.6 |
+| 15:00 | 36 | 60.0s | 161s | 276K | 79→88 | 2.3 |
+| 16:00 ‡ | 2 | 125.9s | 166s | 289K | 88→89 | 1.6 |
+
+Note: throughput = output tokens / latency, median over turns. † An automatic compaction at 11:08 (468K → 13K) cleared 49 images, so the 11:00 row spans a compaction; the hourly median was still 4.2s, and the clear slowdown is concentrated after 11:51. ‡ The two turns from 16:00 to 16:11.
+
+At 10:00 the context held 406K with 17–40 images, and the median latency was only 4.5s at 64.5 tok/s — neither context size nor "having images" is a switch by itself. The 11:08 compaction cleared the images and they accumulated again; through 11:40–11:49, with 21–37 images in context, a turn still took only 1.5–8.8 seconds; from 11:51 they suddenly took tens of seconds to minutes and got slower as more piled up. 14:00 was the worst hour, median 110.4s; the single slowest turn took 310.5s and produced 61 tokens, with 73 screenshots in context.
+
+Other sessions in the same window were unaffected. Between 12:00 and 16:10 nine other sessions were running on this machine, none with an image in context: the busiest, a coding session, ran 171 turns with a median context of 281K (larger than the review's) and a median latency of 6.7s at 136 tok/s; the other sessions' 78 turns at ≥300K had a median of 7.6s. The review's 160 turns had a median of 57.8s at 4.0 tok/s, 49.4% of them over 60s, although its median context was only 234K. Comparing within ranges makes it plainer: at 100–200K the review's 48 turns had a median of 34.0s (median 47 images in context) while other sessions' 85 turns took 4.3s; at 200–300K its 112 turns took 66.4s (median 73 images) against 6.7s for 45 turns elsewhere.
+
+Bucketing the day's 396 turns by the number of screenshots in context (Figure 4): 0 images, 4 turns at 75.2 tok/s; 1–20, 86 turns at 43.1; 21–60, 210 turns at 29.3; 61–100, 96 turns at 3.4. The buckets are not a clean dose–response: the 21–60 bucket mixes the fast morning turns (21–37 images at 11:40–11:49 still took only 1.5–8.8s each) with the slow turns after 11:51. Two things can be said: screenshots are the only visible structural difference between this session and the others running at the same time; and once it had slowed, each additional image made it slower (11:51–16:11: turns with ≤60 images, median 35–39s; 61–75, 63.2s; 76–100, 75.9s).
+
+<figure>
+<img src="/images/posts/when-to-compact/en/fig4-screenshot-speed.png" alt="Number of screenshots in context against median throughput">
+<figcaption>Figure 4　Screenshots in context and median throughput (12-16, literature-review session, 396 turns before compaction)
+<p>Bucketed by the number of screenshots in context; turns in parentheses: 0 images 4 turns, 1–20 86, 21–60 210, 61–100 96. The 21–60 bucket mixes fast morning turns, so the buckets are not a clean dose–response relation.</p>
+</figcaption>
+</figure>
+
+The manual compaction at 16:11 (292K → 14K, 198.6s, clearing 90 images) pulled the speed back part of the way: over the 45 turns to 16:35 the median latency was 13.2s (P90 39.7s). The first 4 turns after compaction, with no new image yet, took 3.5s at 53.2 tok/s; then, checking the submission result, 1–20 more screenshots came in (median 15) and the median went back to 14.6s at 12.3 tok/s.
+
+### 10.1 A 35-day rescan: images are common
+
+One session could be a coincidence. So I rescanned turn by turn the same 35-day window from 11-12 to 12-16, counting the images in each turn's context (image blocks that entered the context since the last compaction — PNG/JPG read via the Read tool or images pasted directly; reset at compaction).
+
+The result was far larger than expected: of 53,738 usable turns, **32,264 (60.0%) had at least one image in context**, but they came from only 63 sessions (7.4% of 854). One context held 155 images. In 7 sampled sessions with the most images (1,536 images), every image came through the Read tool, nearly all PNG, each 0.1–0.4 MB of base64 at the median.
+
+**Table 9　Median latency of image-carrying and image-free turns in the same context range (35 days)**
+
+| Context | No image | With image | Ratio |
+|:--|:--|:--|--:|
+| <150K | 2.4s (13,177 turns) | 4.9s (3,234 turns) | 2.0× |
+| 150–300K | 3.3s (6,287 turns) | 7.3s (10,515 turns) | 2.2× |
+| 300–500K | 5.0s (2,010 turns) | 10.3s (11,563 turns) | 2.1× |
+| ≥500K | — (0 turns) | 12.8s (6,952 turns) | — |
+
+Note: turn counts in parentheses; median image counts of image-carrying turns are 3, 10, 17 and 39; there were 0 image-free turns at ≥500K.
+
+At the same context range, 150K–500K tokens, having images inside doubles the median latency; all 6,952 turns at ≥500K carried images. Peak hours do not explain it: in peak hours, 3.6s without images vs 10.6s with them; off-peak, 2.5s vs 7.9s — 2–3× either way. By image count (0 / 1–5 / 6–20 / 21–60 / 61+), latency also rises monotonically: median 2.9 → 5.4 → 8.5 → 13.9 → 22.2s, median throughput 140 → 81 → 53 → 31 → 17.5 tok/s.
+
+### 10.2 Most of the task-type gap is "who reads images"
+
+Once "is there an image" is pulled out, most of the task-type gap in Section 8 disappears — because the share of image-carrying turns varies by type: writing and editing 88.7% (median 22 images on those turns), job search and administration 81.9% (8), coding and operations 61.9% (5), filing and monitoring 38.2% (7), scheduled automation 0.0%.
+
+**Table 10　Latency slope by task type, image-free vs image-carrying turns (s/100K)**
+
+| Task type | Share of turns with images | Slope, no image | Slope, with image |
+|:--|--:|--:|--:|
+| Writing & editing | 88.7% | 0.79 | 2.65 |
+| Job search & admin | 81.9% | 1.08 | 2.21 |
+| Filing & monitoring | 38.2% | 0.66 | 1.24 |
+| Coding & ops | 61.9% | 0.78 | 0.67 |
+| Scheduled automation | 0.0% | 0.59 | — |
+
+Note: each slope is fitted to the median latency of that group's three context ranges (<150K / 150–300K / 300–500K) at the range midpoints, as in Table 5; scheduled automation has only two populated ranges and uses the value from Table 5.
+
+Among image-free turns the slope for writing and editing is only 0.79 s/100K, practically the same as coding and operations (0.78) and filing and monitoring (0.66); only among image-carrying turns does it rise to 2.65. Within ranges: writing at 150–300K has a median of 2.9s without images (617 turns) and 8.9s with them (5,896 turns); at 300–500K, 5.3s (209 turns) against 13.6s (5,826 turns). Job search behaves the same way (3.5 / 5.7s without images; 5.7 / 11.3s with). In other words, the "writing and editing is the steepest" pattern in Section 8 is mostly "writing sessions read the most images" — revision looks at renders, layout and figures, so reading images is part of the workflow and shows up in the guise of a task type.
+
+This does not make the tiered rule useless: the tiers were set from the surface pattern, and they still catch the slow sessions (writing really should be compacted first); what needs revising is the reason. Dropping the 12-16 session entirely and recomputing gives a writing slope of 2.94 s/100K and 40 of 59 same-hour pairs with writing slower (68%) — Section 8's numbers do not rest on that one session; but once split by images, the task-type line is essentially flat.
+
+## 11 Four ways to survive a long project
 
 Knowing that you should compact is not enough. You also have to answer why the other three options are worse. Here is what my data can actually separate:
 
-**Table 8　Four ways to handle a long-running session**
+**Table 11　Four ways to handle a long-running session**
 
 | Option | What it keeps | Cost | When it fits |
 |:--|:--|:--|:--|
@@ -220,11 +298,11 @@ Knowing that you should compact is not enough. You also have to answer why the o
 
 For months I chose only between the first two rows. The last two are the answer for multi-day work, and the thresholds below only solve a problem inside the second row.
 
-## 11 My thresholds
+## 12 My thresholds
 
 The original version set a single manual line at 300K. The 12-16 update splits it into three tiers by task type:
 
-**Table 9　Compaction thresholds tiered by task type**
+**Table 12　Compaction thresholds tiered by task type**
 
 | Task type | Start wrapping up | Compact manually | Automatic net |
 |:--|:--|:--|:--|
@@ -239,9 +317,11 @@ The configuration keeps `autoCompactWindow = 500000` (threshold = window − 130
 
 My manual compactions have sat at a median of 368K, with 30 seconds of waiting behind them — still late. For writing tasks the table above says to act at 250–300K. The estimated saving is about 10% of waiting time at a 500K cap and about 30% at 300K, but the numbers are not the important part.
 
-## 12 Rule of thumb
+After the addendum, the table reads more like "tiered by how much you read images": writing should be compacted first because 88.7% of its turns carry images. There is also a more direct remedy than any threshold — **control what enters the context**. In a GUI-automation session that advances on screenshots, every 2560×1600 full-screen image you read is a weight of several hundred KB: if a text interface (DOM, UIA, a text export) can tell you the state, do not read the image; if you must, crop and downscale it first, write the conclusion to a file, and do not leave the full screen in the session.
 
-**Read the task type first, then ask whether the work is finished.** A context percentage is necessary but not sufficient. Writing and job-application work adds nearly 3 seconds per +100K; wrap up at 200–250K and compact at 250–300K. Coding, operations and filing age more slowly and can run to 350–400K. Scheduled batch jobs can simply be caught by the 500K net. Whatever the tier, the question that matters is still **"is this piece of work finished?"**
+## 13 Rule of thumb
+
+**Read what is in the context first, then the task type, then whether the work is finished.** The same token count is not the same context: on the afternoon of 12-16, in the 200–300K band, 45 turns in other sessions without images had a median of 6.7s, while 112 turns of the submission session carrying a median of 73 screenshots had a median of 66.4s. So the first question is not a percentage but "is this session reading images?" — screenshots, rendered pages and full-page photos all count as heavy; before reading an image ask whether text alone will do, and if not, crop it small. Once images are taken out, writing adds only 0.79 s per +100K, no different from coding and operations (0.78 s); but 88.7% of writing turns carry images, so the old task-type tiering (wrap up at 200–250K, compact at 250–300K) is still a useful surface rule. Whatever the tier, the question that matters is still **"is this piece of work finished?"**
 
 The Claude Code team's rule of thumb: **start a new task, start a new session** (Claude Code team, 2026). The reason is simple. Compaction is lossy; `/clear` is not. Compaction lets the model decide what mattered. A new session lets you decide what to carry forward. I have 47 sessions spanning more than 24 hours, the longest 194 hours — for multi-day projects the answer is not to keep compacting, but to write the state into a file and start fresh from that file.
 
@@ -249,7 +329,7 @@ The Claude Code team's rule of thumb: **start a new task, start a new session** 
 
 One more thing: cost is not a reason to compact. Cache hit rates stayed above 99% all the way through; a turn at 100–150K cost ¥0.007 and one above 700K cost ¥0.019. A factor of 2.7. **What long contexts cost you is time, not money.**
 
-## 13 Limits and open questions
+## 14 Limits and open questions
 
 These conclusions have a clear scope. Using them outside it will mislead you:
 
@@ -260,7 +340,8 @@ These conclusions have a clear scope. Using them outside it will mislead you:
 5. **API calls and other clients are not covered.** The results hold for Claude Code sessions and should not be generalized to every LLM workflow.
 6. **Task type is a session-level manual label.** Each session is classified as a whole from its opening instruction and main object; a few long sessions mix work (a paper-revision session also runs scripts). Scheduled-automation sessions are numerous (736) but 99% of their turns sit below 150K, so their slope rests on two buckets and is a baseline only.
 7. **The updated window is only 35 days.** Local transcripts go back to 2026-11-12, so the original 90-day absolute numbers cannot be compared with the update; within the new window only 21 writing sessions and 6 job-search sessions are pair-able, so the type-level ratios carry wide confidence intervals.
-8. **The mechanism is unidentified.** Writing remains slower under the same date, hour and output length, which rules out peak-hour load and longer outputs. Why its requests are slower — local document processing or rendering tying up the machine, longer tool chains, cache prefixes, or server routing — is not visible in the transcripts. This article reports a grouping difference, not a causal effect of task type.
+8. **The mechanism is still unidentified, but Section 10 offers a candidate.** Writing remains slower under the same date, hour and output length, which rules out peak-hour load and longer outputs; Section 10 then finds that 88.7% of its turns carry images in context, and among image-free turns its slope is nearly the same as other types — most of the task-type gap in Section 8 can be absorbed by the more specific variable "images". Why images slow requests down — multimodal encoding, cache lookup, server routing — is equally invisible in the transcripts; no conclusion yet.
+9. **The image effect is observational too.** Nothing in the historical part is an experiment. Turns and sessions "with images" were not randomly assigned: sessions that read images also tend to be the more complex, longer-context ones (image-carrying turns have a median context of 226K–652K, image-free ones mostly 100–200K). Table 9 compares within a context range to hold that confound down, but selection within a range cannot be ruled out. And the 12-16 session was still fast with 17–49 images in the morning, only turning slow at 11:51 (21–37 images at 11:40–11:49 were still 1.5–8.8s), so image count is not a simple threshold switch; server-side load by time of day very likely plays a part. "Screenshots slow it down" is the reading that fits the data best, not a proven cause.
 
 ## References
 
