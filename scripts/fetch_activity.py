@@ -41,6 +41,10 @@ SOURCES = [
     # 抖音没有可用的 RSSHub 路由（需要 Puppeteer），改由 fetch_douyin.py 用 Playwright
     # 拦截页面自带的 post 接口，结果落在 data/douyin.json，这里只负责读
     {'key': 'douyin', 'label': '抖音', 'type': 'douyin_local', 'limit': 8},
+    # 本站文章更新历史：直接读 content/zh/{posts,notebook} 的 front matter
+    # （date = 发布，lastmod = 最近一次更新，与文章底部「更新于」同口径）。
+    # 只取最近 limit 条，避免把外部来源挤出 --keep 40 的窗口。
+    {'key': 'site', 'label': '本站', 'type': 'site_local', 'limit': 10},
 ]
 
 
@@ -156,6 +160,93 @@ def load_douyin(limit):
     return out
 
 
+CONTENT_ZH = os.path.join(ROOT, 'content', 'zh')
+SITE_SECTIONS = [('posts', '博客'), ('notebook', '技术笔记')]
+
+
+def _front_matter(path):
+    """读 Hugo 的 YAML front matter（只认本站用到的几个顶层标量键，不引第三方库）。"""
+    try:
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+    except Exception:
+        return {}
+    if not text.startswith('---'):
+        return {}
+    parts = text.split('---', 2)
+    if len(parts) < 3:
+        return {}
+    fm = {}
+    for line in parts[1].splitlines():
+        m = re.match(r'^([A-Za-z_]+):\s*(.*)$', line)
+        if not m:
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+            val = val[1:-1]
+        fm[key] = val
+    return fm
+
+
+def _fmt_dt(raw):
+    """'2026-12-15T13:30:00+08:00' → '2026-12-15 13:30'；只有日期就原样返回。"""
+    m = re.match(r'^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?', (raw or '').strip())
+    if not m:
+        return ''
+    return m.group(1) + (' ' + m.group(2) if m.group(2) else '')
+
+
+def load_site_updates(limit=10):
+    """本站文章发布 / 更新历史 → 动态条目。
+
+    每篇 posts / notebook（以 content/zh 为准，英文版同 slug 同日期不重复计）：
+    - 发布：front matter 的 date
+    - 更新：lastmod 晚于 date 时记一条（日期取 lastmod，口径同页面底部「更新于」）
+    链接用站内根路径：posts → /posts/<年>/<月>/<slug>/，notebook → /notebook/<slug>/。
+    """
+    events = []
+    for sec, label in SITE_SECTIONS:
+        d = os.path.join(CONTENT_ZH, sec)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith('.md') or fn == '_index.md':
+                continue
+            fm = _front_matter(os.path.join(d, fn))
+            if fm.get('draft', '').lower() == 'true':
+                continue
+            title = (fm.get('title') or '').strip()
+            pub = _fmt_dt(fm.get('date'))
+            day = pub[:10]
+            if not title or not day:
+                continue
+            slug = (fm.get('slug') or os.path.splitext(fn)[0]).strip()
+            if sec == 'posts':
+                link = '/posts/%s/%s/%s/' % (day[:4], day[5:7], slug)
+            else:
+                link = '/notebook/%s/' % slug
+            events.append({
+                'title': ('发布：' + title)[:120],
+                'film': '',
+                'text': label,
+                'link': link,
+                'date': pub,
+                'image': '',
+            })
+            lm = _fmt_dt(fm.get('lastmod'))[:10]
+            if lm and lm > day:
+                events.append({
+                    'title': ('更新：' + title)[:120],
+                    'film': '',
+                    'text': label,
+                    'link': link,
+                    'date': lm,
+                    'image': '',
+                })
+    events.sort(key=lambda it: it['date'], reverse=True)
+    return events[:limit]
+
+
 def fetch(route, per_source, source=''):
     url = '%s%s?format=json&limit=%d' % (BASE, route, per_source)
     # RSSHub 的路由偶尔 503（上游站点抽风），重试一次再放弃
@@ -238,6 +329,8 @@ def main():
         try:
             if s.get('type') == 'douyin_local':
                 got = load_douyin(s.get('limit', a.per_source))
+            elif s.get('type') == 'site_local':
+                got = load_site_updates(s.get('limit', 10))
             else:
                 got = fetch(s['route'], s.get('limit', a.per_source), s['key'])
             for it in got:

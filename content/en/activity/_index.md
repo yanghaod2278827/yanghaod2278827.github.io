@@ -1,5 +1,5 @@
 ---
 title: Activity
-subtitle: Recent posts from Douban and other platforms, pulled by a local RSSHub.
+subtitle: New and updated articles on this site, plus recent activity from Douban, GitHub, Bilibili and Douyin.
 layout: activity
 ---

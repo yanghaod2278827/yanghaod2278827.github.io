@@ -73,6 +73,9 @@ other = "观影"
 [activitySource]
 other = "原文"
 
+[activityView]
+other = "查看"
+
 [activityUpdated]
 other = "更新于"
 
@@ -80,13 +83,13 @@ other = "更新于"
 other = "还没有动态数据，先跑 python3 scripts/fetch_activity.py（需要本机 RSSHub 在 1200 端口）"
 
 [activityBio]
-other = "最近动态 {{ .n }} 条 · 豆瓣广播等"
+other = "最近动态 {{ .n }} 条 · 本站文章与豆瓣等"
 
 [activityAbout]
-other = "其他平台的动态（豆瓣广播为主）也会同步到这里："
+other = "本站文章的新发布与更新，以及豆瓣、GitHub、B站、抖音等平台的动态，都汇总在："
 
 [activityAboutTail]
-other = "，共 {{ .n }} 条，由本机 RSSHub 抓取。"
+other = "，共 {{ .n }} 条。"
 
 [navActivity]
 other = "动态"

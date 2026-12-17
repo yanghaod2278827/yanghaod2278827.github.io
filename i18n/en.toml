@@ -73,6 +73,9 @@ other = "Movies"
 [activitySource]
 other = "Source"
 
+[activityView]
+other = "View"
+
 [activityUpdated]
 other = "Updated"
 
@@ -80,13 +83,13 @@ other = "Updated"
 other = "No activity data yet — run python3 scripts/fetch_activity.py (needs a local RSSHub on port 1200)"
 
 [activityBio]
-other = "{{ .n }} recent activity items"
+other = "{{ .n }} recent activity items · site posts & more"
 
 [activityAbout]
-other = "Posts from other platforms (mostly Douban) land here too:"
+other = "New and updated articles on this site, plus activity from Douban, GitHub, Bilibili and Douyin, are collected here:"
 
 [activityAboutTail]
-other = " — {{ .n }} items, pulled by a local RSSHub."
+other = " — {{ .n }} items."
 
 [navActivity]
 other = "Activity"
