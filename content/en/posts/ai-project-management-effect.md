@@ -2,7 +2,7 @@
 title: "What AI project management does to AI tasks: evidence from 828 local sessions"
 slug: ai-project-management-effect
 date: 2026-12-13T21:10:00+08:00
-lastmod: 2026-12-15
+lastmod: 2026-12-17
 tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
@@ -10,7 +10,7 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: A 32-day observational study of 828 local Claude Code sessions, asking how rules, memory, verification gates and scheduled automation change the shape, failure modes and performance of AI tasks.
+summary: A 32-day observational study of 828 local Claude Code sessions, asking how rules, memory, verification gates and scheduled automation change the shape, failure modes and performance of AI tasks; includes a read-only standardization and reuse check with six dimensions and three fix-priority tiers.
 ---
 
 > **Abstract**: Individual users do not run a PMO for their AI assistants, yet they already practise project management: rule files, cross-session memory, verification scripts and scheduled jobs. Using 828 Claude Code sessions recorded on one machine over 32 days, this article measures task scale, project attribution, script reuse and cost, then decomposes management into standardization actions and four layers: rules, memory, verification and automation. The observed effect is not a smarter model but a different task: work moves from one-shot Q&A to multi-session engineering, failures move from visible mistakes to silent stalls, and the performance bottleneck moves from prompts to context and task boundaries. Every number carries its definition and a reproduction command, and the limits of observational evidence are stated explicitly.
@@ -164,11 +164,26 @@ The layer's job is to **turn negative claims into executable checks**. "No text 
 
 The price is a new failure mode. From 2026-11-25 to 11-30, a home-directory cleanup recycled the Douban cookie, and the RSSHub host port fell inside a Windows reserved range. Two silent faults stacked, and the movie page stopped updating for **five days**. The page "looked fine"; only `rc=1` and `carry over` in the log gave it away. This is Bainbridge's (1983) irony: once routine operation is delegated, the human loses the routine cues that would reveal failure. The levels-of-automation model of Parasuraman et al. (2000) makes the same point — high automation without matching monitoring is more fragile than partial automation. For long jobs, the cheapest remedy is a progress signal rather than reading logs afterwards; see [Do not just wait for a long task to finish](/en/posts/2026/12/monitor-long-running-tasks/).
 
+**4.6 Standardization and reuse check: turning conventions and reuse into a reviewable list.** Sections 4.1–4.5 describe what management *contains*; they do not answer whether it has drifted. So after a large change — or before handing a project to a fresh session — I send a project session the prompt "standardization and reuse check" and let it run a read-only review: no file changes, fixed report structure — scope (scripts, task registration script, configuration, data and report outputs, and the registered task, taken from `Get-ScheduledTask` ground truth), overall assessment, what is already right, a prioritized issue list, and a reuse summary. The issue list is ordered by fix priority rather than by module: High for behavioural defects that are wrong now, Medium for refactorings that make reuse and relocation more expensive, Low for documentation and detail.
+
+**Table 7　Six dimensions of the standardization and reuse check (measured 2026-12-17)**
+
+| Dimension | What to look at | Typical smell |
+|:--|:--|:--|
+| Paths and config | Paths derived from the script location; config-driven | Hard-coded absolute path with a user name |
+| Task registration | Registration script matches the live task | Script says `python.exe`, task runs `pythonw.exe` |
+| Data safety | Dry-run by default, atomic writes, rotating backups | A debug flag overwrites the production snapshot |
+| Failure visibility | Alerts reach a log when nobody is watching | A callee's `print` goes to devnull |
+| Single source | One implementation per constant or capability | Two `gh` wrappers with different retry rules |
+| Testable seams | Fetch and render injectable; render is pure | A render function also writes config |
+
+In one observed run (2026-12-17, a GitHub tracker with three Python scripts and one registration script), the four High items fell into four failure classes: the registration script named `python.exe` while the live task ran `pythonw.exe`, with the root path hard-coded; `--only` without `--no-write` wrote a single-project report into production snapshots and the delta baseline; one `gh` wrapper retried three times and the other did not; alerts printed by callee modules vanished under the scheduler. The fix order was behavioural defects first, then reuse refactoring: every High item got a small offline test (temporary-directory checks for retry counts, no-retry on 404 and alert injection, plus `md5sum` before and after a dry run to prove production files were untouched), and one `common.py` then absorbed the `gh` call, path constants, atomic write and run lock, at which point in-project duplication became a single source of truth for the first time. The check extends Section 7's "a rule must come with a criterion command" from rules to standardization and reuse: the value of the report is not the overall assessment but the two lists — the prioritized fix list, and "reusable units / obstacles / relocation cost"; Medium and Low items left unfixed are marked "known, deliberately deferred".
+
 ## 5 Effects: which indicators actually moved
 
 **5.1 Performance: context is the largest management lever.** A 2026-12-04 article on this site, [When should you compact?](/en/posts/2026/12/when-to-compact/), used 798 sessions and 44,402 turns over 90 days to estimate the curve. Three rows matter here.
 
-**Table 7　Context, latency and correction rate (90 days, measured locally)**
+**Table 8　Context, latency and correction rate (90 days, measured locally)**
 
 | Context | Median latency | User correction rate |
 |:---|--:|--:|
@@ -181,9 +196,9 @@ The within-session paired comparison is stronger: in 46 sessions that contain bo
 
 The implication for management is direct: **the highest-leverage action is not prompt wording but task boundaries**. Starting a new session for a new task, compacting at task boundaries, and writing intermediate artifacts to files instead of leaving them in the conversation are all project management, not prompt engineering. Anthropic (2025b), Liu et al. (2023) and Hong et al. (2025) converge from engineering and empirical sides: longer context spreads attention, and degradation is continuous rather than a cliff. Sixteen of the 17 compactions on this machine happened above 545K (13 above 860K), leaving only 12–20K behind — the old "keep the long session" habit compacted at the moment the model was least able to summarise well.
 
-**5.2 Reuse: scripts are management sediment.** Table 8 lists the most-reused scripts. The criterion is not total calls but **distinct sessions**: high calls with few sessions is a one-off batch; high calls across many sessions is an institution.
+**5.2 Reuse: scripts are management sediment.** Table 9 lists the most-reused scripts. The criterion is not total calls but **distinct sessions**: high calls with few sessions is a one-off batch; high calls across many sessions is an institution.
 
-**Table 8　Cross-session script reuse (top 6)**
+**Table 9　Cross-session script reuse (top 6)**
 
 | Script | Calls | Sessions |
 |:---|--:|--:|
@@ -202,7 +217,7 @@ Contrast `export_pdf_temp_20261030.py`: 254 calls but only 4 sessions — one la
 
 ## 6 Three management intensities
 
-**Table 9　Three management intensities (local observation, not a controlled experiment)**
+**Table 10　Three management intensities (local observation, not a controlled experiment)**
 
 | Dimension | A: no project layer | B: rules + memory | C: plus verification + automation |
 |:---|:---|:---|:---|
@@ -212,7 +227,7 @@ Contrast `export_pdf_temp_20261030.py`: 254 calls but only 4 sessions — one la
 | Maintenance cost | Low | Medium | High: rule drift, zombie jobs, expired credentials |
 | New failure mode | Forgetting, duplication | Retrieval misses, stale rules | Silent automation stalls, dependency complexity |
 
-Combining Table 9 with the previous sections yields a modest conclusion: the return on management is **not monotonic**. The concrete A-to-B practices — standardization, the reuse ladder and file contracts — are described in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/). A to B mainly buys "inheritable"; B to C mainly buys "unattended". C simultaneously introduces maintenance burden and new failure modes. "Unattended" also rests on an implicit precondition: when nobody is there to answer, the permission gate must be able to return a verdict on its own — measured on this machine over 34 days and 33,569 classifier decisions in [Why auto mode needs a local classifier](/en/posts/2026/12/local-classifier-necessity/). Sculley et al. (2015) called the analogous accumulation in ML systems hidden technical debt — data dependencies, glue code, pipeline configuration. The rules, memories and job definitions here are the same kind of debt with a different object.
+Combining Table 10 with the previous sections yields a modest conclusion: the return on management is **not monotonic**. The concrete A-to-B practices — standardization, the reuse ladder and file contracts — are described in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/). A to B mainly buys "inheritable"; B to C mainly buys "unattended". C simultaneously introduces maintenance burden and new failure modes. "Unattended" also rests on an implicit precondition: when nobody is there to answer, the permission gate must be able to return a verdict on its own — measured on this machine over 34 days and 33,569 classifier decisions in [Why auto mode needs a local classifier](/en/posts/2026/12/local-classifier-necessity/). Sculley et al. (2015) called the analogous accumulation in ML systems hidden technical debt — data dependencies, glue code, pipeline configuration. The rules, memories and job definitions here are the same kind of debt with a different object.
 
 Observational data cannot prove causation, but it can yield testable predictions. If the mechanism is real, three should hold in later data:
 

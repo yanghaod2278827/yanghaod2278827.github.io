@@ -2,7 +2,7 @@
 title: Projects are not folder piles — standardization, reuse, linkage, and when to /init
 slug: project-standardization-reuse-linkage
 date: 2026-11-30T13:05:00+08:00
-lastmod: 2026-12-13
+lastmod: 2026-12-17
 tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
@@ -10,10 +10,10 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: How 53 projects avoid becoming 53 islands — standardization makes a project inheritable, reuse stops the same work being written twice, and linkage connects projects through file contracts instead of memory; plus when /init-style tools help and when they do not.
+summary: How 53 projects avoid becoming 53 islands — standardization makes a project inheritable, reuse stops the same work being written twice, and linkage connects projects through file contracts instead of memory; plus a six-dimension, three-tier check for standardization and reuse, and when /init-style tools help or do not.
 ---
 
-> **Abstract**: Project management apps separate data from execution: tasks in one app, files on disk, scripts elsewhere. This article describes putting files, rules, memory and execution into one plain-folder tree, built on three ideas. Standardization makes a project inheritable through a five-part skeleton anchored by a self-check command. Reuse follows three tiers — copy, shared library, standalone tool — promoted only when a second consumer appears and the interface has stabilized. Linkage allows just three coupling strengths (file contracts, path conventions, in-project strong coupling), each with a documented data format and failure policy. It also covers when /init-style tools and scaffolds help, and five ways the setup breaks.
+> **Abstract**: Project management apps separate data from execution: tasks in one app, files on disk, scripts elsewhere. This article describes putting files, rules, memory and execution into one plain-folder tree, built on three ideas. Standardization makes a project inheritable through a five-part skeleton anchored by a self-check command. Reuse follows three tiers — copy, shared library, standalone tool — promoted only when a second consumer appears and the interface has stabilized. Linkage allows just three coupling strengths (file contracts, path conventions, in-project strong coupling), each with a documented data format and failure policy. It also covers when /init-style tools and scaffolds help, a read-only standardization and reuse check with six dimensions and three fix-priority tiers, and five ways the setup breaks.
 >
 > **Keywords**: project management; standardization; reuse; linkage; Claude Code
 
@@ -118,7 +118,34 @@ Three rules: the index is generated from ground truth; runs are idempotent; heal
 
 Anti-patterns are just as clear: init before there is anything to standardize; project details in the global rules; memory used as a diary; abstraction justified by "maybe we will reuse it later".
 
-## 9 Where it breaks
+## 9 Standardization and reuse check
+
+The previous sections describe what a project should look like. Projects drift, however: the registration script names an interpreter different from the one the task actually runs, a debug switch can overwrite production data, and the same capability exists in two copies with different reliability. None of that is visible in documentation. So after a large change — or before handing a project to a fresh session — I run a **standardization and reuse check**: read-only, no file changes, with a fixed report structure.
+
+The check covers five objects: **scripts, the task registration script, configuration, data and report outputs, and the registered scheduled task** (taken from `Get-ScheduledTask` ground truth, not from the docs). The report has five parts: scope, overall assessment, what is already right, a prioritized issue list, and a reuse summary. The first two set the tone; the third records what already meets the standard, so the review does not read as a bare list of defects; the fourth says what to fix; the fifth answers what could be carried out of the project.
+
+**Table 1　Six dimensions of the standardization and reuse check**
+
+| Dimension | What to look at | Typical smell |
+|:--|:--|:--|
+| Paths and config | Paths derived from the script location; config-driven | Hard-coded absolute path with a user name |
+| Task registration | Registration script matches the live task | Script says `python.exe`, task runs `pythonw.exe` |
+| Data safety | Dry-run by default, atomic writes, rotating backups | A debug flag overwrites the production snapshot |
+| Failure visibility | Alerts reach a log when nobody is watching | A callee's `print` goes to devnull |
+| Single source | One implementation per constant or capability | Two `gh` wrappers with different retry rules |
+| Testable seams | Fetch and render injectable; render is pure | A render function also writes config |
+
+The issue list is ordered by **fix priority**, which matters more than grouping by module:
+
+1. **High (behavioural defects)**: things that are wrong now. In one real run the four high items were: the registration script named `python.exe` while the live task ran `pythonw.exe`, with the root path hard-coded (re-running it would have reintroduced the pop-up window bug); `--only` without `--no-write` wrote a single-project report into production snapshots and the delta baseline; one `gh` wrapper retried three times and the other did not; alerts printed by callee modules vanished under the scheduler. All four were small fixes, so they came first.
+2. **Medium (reuse refactoring)**: duplicated implementations (the `gh` wrapper, window constants and a 160-character truncation each written two or three times), hard-coded user paths, a render function with side effects (fetching, translation and config writes all inside one `build_section()`), non-atomic config writes, a table header that hard-coded "7-day", and no concurrency lock. None fails immediately, but each makes reuse and relocation more expensive.
+3. **Low (docs and details)**: a stale docstring signature, an unused import, an output file missing from the directory tree, a stdout guard that does not check for `None` and would raise `AttributeError` under `pythonw`. Record them and fix them in passing.
+
+The **reuse summary** stands on its own and answers only three questions: which units can be reused as-is (standalone module, injectable paths, pure functions); where the obstacles are (coupling to `main()`, module globals, and fetch / config-write side effects); and what must be extracted before moving the code elsewhere. In the observed run, extracting one `common.py` to hold the `gh` call, path constants, atomic write and run lock left the three scripts with only their own business logic. In the tiers of Section 5 this is not a jump to L3; it is first collapsing in-project duplication into L2 — duplication that already exists in two or three copies would only be carried along if the code were moved before extraction.
+
+**Criterion**: the value of the report is not the overall assessment but the two lists — the prioritized fix list, and "reusable units / obstacles / relocation cost". Every High item must come with an offline command or small test that reproduces the check (the observed run used temporary-directory tests for retry counts, no-retry on 404 and alert injection, and `md5sum` before and after a dry run to prove production files were untouched); Medium and Low items left unfixed are marked "known, deliberately deferred". A check report without criteria stops being read within a week. The full write-up of this run (four high-priority defects and their fixes) is in [What AI project management does to AI tasks](/en/posts/2026/12/ai-project-management-effect/), Section 4.6.
+
+## 10 Where it breaks
 
 1. **Silent failure is the expensive kind.** Investigate the errors with no error message and the green indicators first. "Carrying over old data" means every source failed.
 2. **Credentials are live files.** Allowlists must include cookies, keys and env files; they look like clutter and take the whole pipeline down.
@@ -126,13 +153,13 @@ Anti-patterns are just as clear: init before there is anything to standardize; p
 4. **Negative claims need full scans.** Scroll to the end and see "no more" yourself.
 5. **Hard-coded paths die on relocation.** Moving a project directory means changing at least five classes of references: settings, scheduled tasks, script constants, shortcuts, and docs.
 
-## 10 Closing
+## 11 Closing
 
 Standardization makes a project inheritable; reuse makes the same work happen once; linkage connects projects through contracts rather than memory. `/init` and scaffolds only pay off after the structure is already clear in your head.
 
 The point is making the **next cold start cheap**. Project management is not about recording work; it is about driving the cost of re-understanding it toward zero.
 
-## 11 Limits and open questions
+## 12 Limits and open questions
 
 The setup rests on narrower assumptions than the article suggests:
 
