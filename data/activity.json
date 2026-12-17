@@ -9,6 +9,28 @@
   ],
   "items": [
     {
+      "title": "更新：AI 项目管理对 AI 任务的影响：828 个本机会话的观察",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/ai-project-management-effect/",
+      "date": "2026-12-17",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：项目不是文件夹堆：规范化、复用、联动，以及 /init 的时机",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/11/project-standardization-reuse-linkage/",
+      "date": "2026-12-17",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
       "title": "更新：上下文用到一半就该压缩吗？我拿 90 天数据算了一遍",
       "film": "",
       "text": "博客",
@@ -36,17 +58,6 @@
       "text": "博客",
       "link": "/posts/2026/12/local-classifier-necessity/",
       "date": "2026-12-15 13:30",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：AI 项目管理对 AI 任务的影响：828 个本机会话的观察",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/ai-project-management-effect/",
-      "date": "2026-12-15",
       "image": "",
       "source": "site",
       "source_label": "本站",
@@ -91,17 +102,6 @@
       "text": "博客",
       "link": "/posts/2026/12/ai-project-management-effect/",
       "date": "2026-12-13 21:10",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：项目不是文件夹堆：规范化、复用、联动，以及 /init 的时机",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/11/project-standardization-reuse-linkage/",
-      "date": "2026-12-13",
       "image": "",
       "source": "site",
       "source_label": "本站",
