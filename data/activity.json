@@ -1,13 +1,34 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "sources": [
     "douban",
     "github",
-    "bilibili",
     "douyin",
     "site"
   ],
   "items": [
+    {
+      "title": "重新评价：复仇者联盟5",
+      "film": "",
+      "text": "补了 4 星；短评有改动",
+      "link": "https://movie.douban.com/subject/36011202/",
+      "date": "2026-12-18 04:20",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "复仇者联盟5",
+      "film": "",
+      "text": "我竟然感觉还行，逻辑完全自洽。从多元宇宙角度去编剧，其实可以一直写下去，就像《瑞克和莫蒂》，死亡变得没意义，逻辑自洽才是难点。但世界观塑造还是感觉不够细，不同宇宙的差异化没做出来。主角团注定无法成功，因为反派有道德制高点。或者说反派才是主角，不重要。要能编成《瑞克和莫蒂》那种，我愿意看，但现在还有差距。这种本子，最难的是，如何讲一个哲学意义出来，这一部显然没做到。一句话可以概括：《瑞克和莫蒂》是范本。及格商业特效电影，但没有什么惊艳的地方。",
+      "link": "https://movie.douban.com/subject/36011202/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
     {
       "title": "更新：AI 项目管理对 AI 任务的影响：828 个本机会话的观察",
       "film": "",
@@ -270,7 +291,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "牺牲 Offret‎ (1986)",
@@ -424,28 +445,6 @@
       "image": "",
       "source": "douyin",
       "source_label": "抖音",
-      "count": 1
-    },
-    {
-      "title": "4.1 货币金融体系的运行（一）",
-      "film": "",
-      "text": "4.1 货币金融体系的运行（一） #经济与中国经济 #经济学 #公开课 #南开大学",
-      "link": "https://www.douyin.com/video/7528724119626583346",
-      "date": "2025-07-19 17:34",
-      "image": "",
-      "source": "douyin",
-      "source_label": "抖音",
-      "count": 1
-    },
-    {
-      "title": "SpaceX星舰第五次发射直播全程录像（Starship's Fifth Flight Test - X）",
-      "film": "",
-      "text": "",
-      "link": "https://www.bilibili.com/video/BV1bamVYLEZn",
-      "date": "2024-10-14 11:41",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
       "count": 1
     }
   ]
