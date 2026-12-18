@@ -52,7 +52,7 @@ The current flow:
 2. If absent, search TMDB by title + year, accepting only a title match or a unique result.
 3. For Letterboxd, request `https://letterboxd.com/tmdb/<id>/` (302 to `/film/<slug>/`) and parse `aggregateRating.ratingValue / ratingCount` from the JSON-LD.
 
-Two cache layers: ratings for 7 days, TMDB ids for 30 days. Daily runs do not hammer Letterboxd, and one 404 does not erase an existing rating. The fetch chain and its failure policy are in [where a static site's data comes from](/en/posts/2026/11/static-site-data-pipeline/); how edits to an old rating or review are detected is in [how the site notices an edit to a ten-year-old review](/en/posts/2026/12/douban-edit-detection/); this article only covers aligning and displaying what has already been fetched.
+Two cache layers: ratings for 7 days, TMDB ids for 30 days. Daily runs do not hammer Letterboxd, and one 404 does not erase an existing rating. The fetch chain and its failure policy are in [how this site is built: from Hugo to the data pipeline](/en/posts/2026/11/static-site-data-pipeline/); how edits to an old rating or review are detected is in [how the site notices an edit to a ten-year-old review](/en/posts/2026/12/douban-edit-detection/); this article only covers aligning and displaying what has already been fetched.
 
 ## 5 Missing values: blank, not zero
 

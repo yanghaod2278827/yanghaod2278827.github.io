@@ -2,7 +2,8 @@
 title: "There is no best ASR engine: split speed, terms, and timestamps across four models"
 slug: asr-multi-engine-division
 date: 2026-12-11T10:30:00+08:00
-lastmod: 2026-12-11
+lastmod: 2026-12-18
+aliases: ["/notebook/asr-hotwords-skew-numbers/"]
 tags: ["Media", "Data Verification"]
 categories: ["Tools"]
 cover:
@@ -61,7 +62,7 @@ The difference comes down to three things: the **cost function** is task risk ra
 | Q1 | Where do the four engines actually differ? | characters, stutter rate, correct/wrong terms, time | §4–§5 |
 | Q2 | Which kind of error is least acceptable? | price the error by intended use | §6 |
 | Q3 | How is the work chained in practice? | two pipelines and a cost calculation | §7–§8 |
-| Q4 | When does the division break down? | limits and open questions | §11 |
+| Q4 | When does the division break down? | limits and open questions | §12 |
 
 ## 4 Definitions
 
@@ -169,7 +170,7 @@ Take a 60-minute recording and extrapolate linearly from Table 3:
 - Full Qwen3-1.7B: about 19 minutes.
 - Divided run: 36 seconds for the full SenseVoice pass plus about 3.2 minutes of Qwen3 on 10 critical minutes, around four minutes total.
 
-The division saves roughly 15 minutes over a full Qwen3 run. The price is aligning two outputs, maintaining a term map, and manually marking the critical segments. **If the entire recording is critical, the division is pointless: run Qwen3 throughout.** That is why §11 has a limits section. The division addresses a distribution where most content only needs the gist and a minority needs precision, not every recording.
+The division saves roughly 15 minutes over a full Qwen3 run. The price is aligning two outputs, maintaining a term map, and manually marking the critical segments. **If the entire recording is critical, the division is pointless: run Qwen3 throughout.** That is why §12 has a limits section. The division addresses a distribution where most content only needs the gist and a minority needs precision, not every recording.
 
 ## 9 Four traps that only appear once you divide
 
@@ -183,24 +184,62 @@ Paraformer's token count is predicted by a CIF predictor (Dong & Zhou, 2020): fr
 
 ### 9.3 Hotwords pull numbers sideways
 
-With hotword biasing, homophone candidates get pulled toward neighbours in the hotword list, which is especially dangerous for amounts and session numbers. This has its own article: [ASR hotwords skew numbers](/en/notebook/asr-hotwords-skew-numbers/). The division's answer is cross-engine agreement: run the same segment through two architecturally different engines and trust only what they agree on, marking disagreements as unresolved.
+With hotword biasing, homophone candidates get pulled toward neighbours in the hotword list, which is especially dangerous for amounts and session numbers — the output reads fluently, never errors, and still bends the conclusion. The full case and verification flow are in Section 10. The division's answer is cross-engine agreement: run the same segment through two architecturally different engines and trust only what they agree on, marking disagreements as unresolved.
 
 ### 9.4 Small models hallucinate fluently
 
 The 0.6B Qwen3 replaces domain terms with fluent but wrong common words on difficult audio. This is more dangerous than repeated syllables: a repeat is obvious on sight, while a fluent error gets believed. That is why 1.7B is the floor for the main engine.
 
-## 10 Criteria
+## 10 Hotwords pull numbers sideways: a case
+
+### 10.1 Symptom: reads better than the truth
+
+I transcribed a talk with a local ASR model and a domain hotword list. The numbers came out perfectly readable — grammatical, in context, plausible — and wrong. Wrong enough that I concluded the speaker's own figures contradicted each other. The recognition did not fail; it succeeded in the wrong direction. With "eighty" in the hotword list, the word actually spoken — "twenty" — was transcribed as eighty; under context bias, the hotword prior is enough to flip the decision.
+
+What makes this nasty is the total absence of a signal:
+
+- no error, no warning, nothing in the log;
+- the output reads **better** than reality — "eighty" plus the rest of the sentence produced a coherent, self-consistent, completely wrong set of numbers;
+- small models show it most, larger ones are not immune.
+
+The usual silent failure loses information. This one corrupts it. You act on a conclusion that looks reasoned, which is far harder to catch than garbled text — garbled text sends you looking, a fluent mistake gets adopted.
+
+### 10.2 The check
+
+For any number that feeds a decision — money, duration, cohort year, quota, date — do three passes:
+
+```bash
+# 1. locate the passage with word-level timestamps
+grep -n "eighty" transcript.srt
+
+# 2. cut 15–45 s around it: enough context, no extra noise
+ffmpeg -ss 00:12:30 -to 00:12:58 -i audio.wav clip.wav
+
+# 3. rerun the same model with hotwords removed
+python transcribe.py clip.wav --no-hotwords
+```
+
+Then run the same clip through a **structurally different** engine — Qwen3-ASR versus SenseVoice, or Paraformer (which engine suits which stage is in Sections 5–6). Different architecture and decoding, not the same model at another size.
+
+**Trust only what both engines agree on.** When they disagree, mark the number "unresolved" instead of picking the one you like better — they can both be wrong in different ways, but at least you now know this is not a fact yet.
+
+### 10.3 One layer further
+
+Even unanimous agreement only means the transcript is right. The number is still something someone said out loud, with slips of the tongue, later corrections and unspoken qualifiers. For decisions, go to the written source; ASR's job is to tell you **which sentence to read**.
+
+## 11 Criteria
 
 The method has one sentence: **allocate compute by the cost of being wrong, not by model score.**
 
-Four rules follow:
+Five rules follow:
 
 1. If the output is only for the gist, the fastest engine plus term post-processing is enough; no second pass.
 2. If the output enters minutes or a quotation, use the term-strong engine throughout, add the term map, and cross-check critical segments.
 3. If you need to locate the original wording, you need word-level timestamps, and the aligner must run as a separate second pass.
 4. If a number will drive a decision, re-run without hotwords and require cross-engine agreement; even agreement is not enough, because the speaker may have misspoken.
+5. Hotwords are not free accuracy — they buy recognition rate by biasing the decoder toward a list. **A number endorsed by one engine has not been verified**; whenever the list contains numbers, budget for the extra no-hotword pass.
 
-## 11 Limits and open questions
+## 12 Limits and open questions
 
 - All measurements were taken on Windows 11 with a 6 GB RTX 3060 Laptop GPU. More VRAM removes the need for two passes, but not the reason to divide by error cost.
 - No cloud ASR service (e.g. Alibaba's Tingwu or Feishu Minutes) was compared under the same protocol; their hotword handling could change the cost balance.

@@ -1,8 +1,9 @@
 ---
-title: 静态站点的数据从哪来
+title: 这个站点是怎么搭的：从 Hugo 到数据管线
 slug: static-site-data-pipeline
 date: 2026-11-20
 lastmod: 2026-12-18
+aliases: ["/posts/2026/10/how-this-site-is-built/"]
 tags: ["建站", "自动化"]
 categories: ["建站"]
 cover:
@@ -10,18 +11,66 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: 页面上那些数字没有一个是手填的：七类数据、一条本机同步任务、构建时抓一次统计，以及一个必须提前堵住的自激循环。
+summary: 页面上那些数字没有一个是手填的：Hugo + PaperMod 搭站点，九类内容按 section 组织，七类数据各有一条抓取链路，一条本机同步任务、一次构建时统计，以及一个必须提前堵住的自激循环。
 ---
 
-> **摘要**：本站数字没有一个是手填的。本文拆开数据管线：GitHub、豆瓣、动态、抖音、论文、影视榜单与访问统计七类数据各自怎么抓、有哪些坑；数据先落到本机，由两小时一次的计划任务在有变化时提交，构建时直接读 JSON；访问统计是唯一在构建时抓的，失败就沿用上一份。文中还说明了一个必须提前堵住的自激循环：同步提交会产生 GitHub 动态，排除不当就每两小时转一圈。失败策略是抓不到就保留旧 JSON、正常退出。结论：抓取离线、提交按变化、构建纯静态。
+> **摘要**：本文合并了原先的《这个站点是怎么搭的》与《静态站点的数据从哪来》两篇。上半篇讲站点骨架：以 Hugo 静态生成、以 PaperMod 为骨架，九类内容按 section 组织；主题 vendored 而非 submodule 的取舍、中英双语按「相同路径 + 相同 slug」配对、内容目录与部署方式。下半篇拆开数据管线：GitHub、豆瓣、动态、抖音、论文、影视榜单与访问统计七类数据各自怎么抓、有哪些坑；数据先落到本机，由两小时一次的计划任务在有变化时提交，构建时直接读 JSON，构建时唯一抓的访问统计失败就沿用上一份。文中还说明了一个必须提前堵住的自激循环：同步提交会产生 GitHub 动态，排除不当就每两小时转一圈。失败策略是抓不到就保留旧 JSON、正常退出。结论：抓取离线、提交按变化、构建纯静态。
 >
-> **关键词**：静态站点；Hugo；数据管线；GitHub Actions；网页抓取
+> **关键词**：静态站点；Hugo；PaperMod；数据管线；GitHub Actions；网页抓取
 
 ## 1 引言
 
-这是[建站那篇](/posts/2026/10/how-this-site-is-built/)的续集。上次只说了"数字由脚本生成"，这次把整条链路拆开：数据从哪抓、什么时候抓、抓失败怎么办。
+这个站点有九类内容：**博客**、**按主题拆的笔记**、**观影**、**动态时间线**、**论文**、**项目卡片**、**影视榜单**、**播出日历**、**访问统计**。全部用 Hugo 构建（Hugo, 2026），主题是轻改过的 PaperMod。
 
-## 2 七类数据，各有各的麻烦
+本文把两篇旧文合成一篇：原先的《这个站点是怎么搭的》讲结构、主题与部署，《静态站点的数据从哪来》把数据管线拆开。合起来正好是从站点骨架到数据新鲜度的完整一圈：前一半回答「页面是怎么长出来的」，后一半回答「页面上的数字从哪来、什么时候抓、抓失败怎么办」。
+
+## 2 为什么是 Hugo
+
+我参考了 [DIYgod](https://diygod.cc)（RSSHub、xLog 的作者）的个人站，结构上有三件事值得抄：把内容按主题拆成自定义集合、把页面上的数字交给脚本生成、主题源码直接放在仓库里而不是装成依赖。他现在的站用的不是 Jekyll 了，但那几条结构上的选择跟框架无关。
+
+我没选带运行时的方案，原因是构建慢、本地预览还要等环境：Hugo 是单个 exe，改一个字秒级刷新，`data/` 目录也能直接放抓来的 JSON。
+
+## 3 主题：PaperMod
+
+2026-11 之前我用的是自己写的模板（方格虚线背景、双层虚线卡片），好看但功能要自己补。后来换成 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)（Atelange, 2026），换来现成的搜索、归档（年 → 月分组）、文章目录、相关文章和暗色模式。第一次知道这个主题，是在[翁荔（Lilian Weng）的个人站](https://lilianweng.github.io/)上——她的站也是 Hugo + PaperMod，读得多了就觉得"个人站该是这个样子"。
+
+主题是**直接放进仓库**的（`themes/PaperMod/`，不是 submodule）——CI 不用额外配置，升级就是重新下载覆盖一个目录。代价是主题自带的卡片风格更"文档站"，所以另写了七个页面（观影 / 动态 / 论文 / 项目 / 影视榜单 / 播出 / 浏览），另有一份 `custom.css`。
+
+## 4 内容结构
+
+```
+content/zh/     中文（根路径）
+content/en/     英文（/en/ 前缀）
+  ├── posts/      博客
+  ├── notebook/   技术笔记
+  ├── movies/     观影
+  ├── activity/   动态时间线
+  ├── publications/ 论文
+  ├── projects/   项目卡片
+  ├── charts/     影视榜单
+  ├── schedule/   播出日历
+  └── browse/     访问统计
+```
+
+每个 section 都有自己的 `_index.md`，中英两份靠「相同路径 + 相同 slug」对应。
+
+## 5 数据是怎么来的
+
+**表 1　页面数字的来源**
+
+| 数字 | 来源 |
+|:--|:--|
+| 文章数、笔记数、分类标签计数 | Hugo 构建时自己数 |
+| 仓库 stars、项目卡片 | `scripts/fetch_data.py` 调 GitHub API |
+| 观影数、短评 | `scripts/fetch_douban.py` 抓豆瓣（带 cookie） |
+| 动态时间线 | `scripts/fetch_activity.py` 抓本机自建的 RSSHub（豆瓣广播 / GitHub / B站）+ `fetch_douyin.py` 抓抖音；另含豆瓣短评改动 `douban_edits.json` 与本站文章的发布/更新记录（读 `content/` 的 `date` / `lastmod`） |
+| 论文列表 | `scripts/fetch_orcid.py` 读 ORCID 公开记录 |
+| 影视榜单 | 由 `影视热榜监控` 项目每日写入 `data/media_charts.json` |
+| 浏览量、热门页面 | 构建时由 CI 调 GoatCounter API（只读 token），写 `data/analytics.json` |
+
+页面上的数字没有一个是我手填的。抓下来的 JSON 提交进仓库，站点构建时直接读——**抓取失败也不会让构建挂掉**，只是数字停留在上一次。影视评分的量纲处理见[豆瓣 10 分、IMDb 10 分、Letterboxd 5 分](/posts/2026/12/media-rating-scales/)；下面几节把每条管线的抓取频率、失败策略与自激循环拆开。
+
+## 6 七类数据，各有各的麻烦
 
 **GitHub（容易）**：Stars 和项目卡片来自 GitHub API。唯一要处理的是本机 `api.github.com` 被 HTTPS 中间人劫持、Python 的证书库不认——脚本里做了降级：urllib 报证书错误就自动改走 `gh api`（细节见[这篇笔记](/notebook/urllib-gh-api-fallback/)）。
 
@@ -42,7 +91,7 @@ summary: 页面上那些数字没有一个是手填的：七类数据、一条�
 
 **访问统计（容易，但唯一在构建时抓）**：[GoatCounter](https://www.goatcounter.com/) 的聚合接口——近 30 天浏览量、每日趋势、热门页面。CI 构建时用仓库 Secrets 里的只读 token 抓一次；没有 cookie，也不采集个人信息。每篇文章底部的浏览量也来自这份数据（GoatCounter, 2026）。
 
-## 3 什么时候抓
+## 7 什么时候抓
 
 站点本身是静态的（Hugo, 2026），构建时基本不联网抓数据（唯一例外是访问统计，见下）——那样每次部署都要等、还可能因对方抽风而失败。做法是**数据先落到本机，再提交进仓库**：
 
@@ -54,7 +103,7 @@ summary: 页面上那些数字没有一个是手填的：七类数据、一条�
 
 唯一的例外是访问统计：它的 token 放在 GitHub Secrets 里，由 CI 在构建时抓一次（GitHub, 2026）；抓失败就保留仓库里的上一份 `data/analytics.json`，构建照常。
 
-## 4 一个必须提前堵的自激循环
+## 8 一个必须提前堵的自激循环
 
 第一版上线后出现了一个诡异现象：动态页里开始出现"`yanghaod2278827.github.io` 被推送"这类条目，而且越跑越多。
 
@@ -62,21 +111,29 @@ summary: 页面上那些数字没有一个是手填的：七类数据、一条�
 
 堵法是把本站仓库从 GitHub 源里排除掉。这类循环在"自己观察自己"的系统里很常见，写的时候不容易想到，跑起来才现形。
 
-## 5 抓失败怎么办
+## 9 抓失败怎么办
 
 每个脚本都是"抓不到就保留上一份 JSON，打印警告后正常退出"。构建照常进行，页面只是数字停在上一轮——比让整次部署挂掉好得多，尤其是 CI 里那次抓取只是顺手刷新，真正的数据主力在本机。
 
 cookie 会过期，豆瓣那边过期后抓取返回登录页；日志里能看到 `no items scraped`，重新从浏览器取一次 cookie 写进本地文件就行，代码不用动。
 
-## 6 搜索索引也是构建时生成的
+## 10 搜索与归档
 
-站内搜索没有后端：构建时多输出一份 `index.json`（标题、摘要、正文前 800 字），`/search/` 用它做纯前端过滤。几十篇文章的索引只有几十 KB，不值当上 Elasticsearch。
+站内搜索没有后端：构建时多输出一份 `index.json`（标题、摘要、正文前 800 字），`/search/` 用主题自带的 fuse.js 做纯前端过滤，中文按子串匹配。几十篇文章的索引只有几十 KB，不值当上 Elasticsearch。
+
+归档页由主题按「年 → 月」分组；文章目录、相关文章与暗色模式都是 PaperMod 自带，前几节已经提过。
+
+## 11 部署
+
+推到 GitHub，Actions 自动构建并发布到 Pages（GitHub, 2026）：先跑 `fetch_data.py` 和 `fetch_analytics.py`，再 `hugo --minify --gc`。数据的新鲜度靠本机计划任务：`ActivitySync` 每 2 小时抓观影/动态/抖音，`MediaReleasesMonitor` 每天更新影视榜单，有变化才 commit + push，从而触发一次部署。访问统计是唯一在构建时抓的数据（token 在仓库 Secrets 里）。
 
 ---
 
+这个页面本身就是一份文档：想改什么，去仓库里找对应的文件就行。
+
 一句话总结这套设计：**抓取是离线的、提交是有变化的、构建是纯静态的**。三者分开，任何一环挂掉都不会连带另外两环。
 
-## 7 边界与未解
+## 12 边界与未解
 
 1. **单机 + 自建 RSSHub 前提**：动态源依赖本机 Docker 与端口 12000，换机器或上云要重搭。
 2. **新鲜度取决于任务是否真的在跑**：页面"看着正常"不代表在更新，判据是日志时间戳与产物 mtime（cookie 过期会静默停更）。
@@ -86,6 +143,7 @@ cookie 会过期，豆瓣那边过期后抓取返回登录页；日志里能看�
 
 ## 参考文献
 
+- Atelange, A. (2026). *PaperMod*. https://github.com/adityatelange/hugo-PaperMod
 - GitHub. (2026). *GitHub Actions documentation*. https://docs.github.com/en/actions
 - GoatCounter. (2026). *API documentation*. https://www.goatcounter.com/help/api
 - Hugo. (2026). *Deploy to GitHub Pages*. https://gohugo.io/host-and-deploy/deploy-to-github-pages/

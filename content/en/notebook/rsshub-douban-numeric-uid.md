@@ -41,4 +41,4 @@ print(set(re.findall(r'/icon/u[l]?(\d+)-', h)))   # {'122411510'}
 - The **"watched + short review" `interests` route was removed** from the main repo (`lib/routes/douban/people/` has only `status.ts` and `wish.ts`), so watch history has to be scraped from the collect page yourself
 - `?format=json&limit=N` returns `{items:[{title, content_html, url, date_published}]}`; `date_published` is **UTC**, convert before storing
 
-Rule of thumb: when a route returns 503 but the log shows an upstream 404, suspect the parameters before the service. Where this RSSHub container sits in the site's data pipeline is in [where a static site's data comes from](/en/posts/2026/11/static-site-data-pipeline/).
+Rule of thumb: when a route returns 503 but the log shows an upstream 404, suspect the parameters before the service. Where this RSSHub container sits in the site's data pipeline is in [how this site is built: from Hugo to the data pipeline](/en/posts/2026/11/static-site-data-pipeline/).

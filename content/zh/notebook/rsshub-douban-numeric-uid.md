@@ -41,4 +41,4 @@ print(set(re.findall(r'/icon/u[l]?(\d+)-', h)))   # {'122411510'}
 - **「看过 + 短评」的 `interests` 路由已从主库删除**（`lib/routes/douban/people/` 只剩 `status.ts` / `wish.ts`），想看观影记录得自己抓 collect 页
 - 加 `?format=json&limit=N` 直接拿 JSON，返回结构是 `{items:[{title, content_html, url, date_published}]}`，其中 `date_published` 是 **UTC**，落盘前记得转本地时区
 
-判据：路由报 503 但日志里是上游 404，先怀疑参数格式，别怀疑服务。这个 RSSHub 容器在站点数据管线里的位置，见[静态站点的数据从哪来](/posts/2026/11/static-site-data-pipeline/)。
+判据：路由报 503 但日志里是上游 404，先怀疑参数格式，别怀疑服务。这个 RSSHub 容器在站点数据管线里的位置，见[这个站点是怎么搭的：从 Hugo 到数据管线](/posts/2026/11/static-site-data-pipeline/)。

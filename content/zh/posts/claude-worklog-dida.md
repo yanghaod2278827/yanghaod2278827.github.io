@@ -2,7 +2,8 @@
 title: 把一天的工作，自动变成已完成的任务
 slug: claude-worklog-dida
 date: 2026-11-13
-lastmod: 2026-12-15
+lastmod: 2026-12-18
+aliases: ["/posts/2026/12/didasync-restamps-completed-time/"]
 tags: ["Claude Code", "自动化"]
 categories: ["工具"]
 cover:
@@ -13,7 +14,7 @@ cover:
 summary: 转录里只有和 Claude 的对话，可一天里大部分活是在 Word、Origin、MATLAB 里干的。缺的那一半，得从文件时间戳里找。
 ---
 
-> **摘要**：本文描述一条把每日工作自动转成已完成任务的流水线：以 Claude Code 会话转录作为「意图」证据，以文件修改时间作为「行为」证据，两者交叉后由一次模型调用完成归类与计时，再把结果写回滴答清单并同步进 Obsidian 日记。文中给出两处实测教训——编排器不应内置启发式判断，统计数字必须由脚本从原始证据算出；并给出一条针对外部客户端改写完成时间的异常记录护栏。
+> **摘要**：本文描述一条把每日工作自动转成已完成任务的流水线：以 Claude Code 会话转录作为「意图」证据，以文件修改时间作为「行为」证据，两者交叉后由一次模型调用完成归类与计时，再把结果写回滴答清单并同步进 Obsidian 日记。文中给出两处实测教训——编排器不应内置启发式判断，统计数字必须由脚本从原始证据算出——并把「记录被另一个同步插件改掉」这件事拆开：DidaSync 的「反向完成」记账会把不在远端活跃列表里的旧待办重新推给「完成」接口，服务端随即把 `completedTime` 刷成当前时刻；文中给出三条可复现的判定标志、把完成时间改回去的修法，以及写入端拦截同类异常的护栏。
 >
 > **关键词**：工作日志；证据交叉；Claude Code；任务自动化；Obsidian
 
@@ -49,13 +50,74 @@ summary: 转录里只有和 Claude 的对话，可一天里大部分活是在 Wo
 
 一次带活动的运行大约花 ¥0.15–1.0（随当天文件证据量浮动），周总结约 ¥0.23。没有活动的整点会在扫描后直接退出，不会调模型。
 
-## 5 记录也可能被别人改掉
+## 5 记录也可能被别人改掉：插件的「反向完成」
 
-发布之后才遇到一个很反直觉的坑：日记里突然冒出一条几个月前旧待办的「已完成」，标题是我这个月压根没碰过的东西。
+发布之后才遇到一个很反直觉的坑：2026-11-18 起，日记的 `<!-- dida365 -->` 块里连续两天出现一条没有时刻前缀的条目，标题像一个 2026-07-23 建的旧待办，完成时间却被记成了「今天」。标题是我这个月压根没碰过的东西。
 
-查下来，既不是脚本写的，也不是模型编的——是[另一个同步插件](/posts/2026/12/didasync-restamps-completed-time/)在重新推送已完成任务时调了「完成」接口，服务端把完成时间刷成了「此刻」。几个月前建的待办，就这么冒充成今天做完的事。
+### 5.1 现象：一条不该出现的「已完成」
 
-现在提示词里有一条护栏：**创建时间比完成时间早 30 天以上、内容为空、当天的会话与文件证据又都对不上**，就判为异常——不改它的任何字段，也不写进日记，只在日志里留一行 `ANOMALY`；另配了一个小工具，把被改写的完成时间还原到原计划日。
+异常条目有三个特征：
+
+- 没有时刻前缀（正常条目都带「09:30–10:15」这类区间）
+- `completedTime` 远晚于 `createdTime` 与 `dueDate`
+- 任务多半是 `isAllDay=true`、`content` 为空的手建任务
+
+连续两天出现，说明不是一次性写入错误，而是有东西在周期性重推。
+
+### 5.2 排查：不是脚本，也不是模型
+
+先排除本机自动化。翻遍全部 Claude 转录，该任务 id 只出现在**只读查询结果**里，没有任何 `batch_update_tasks` 或 `update_task` 的调用参数——日志脚本没有改它。
+
+再排除模型编造。日志流水线的提示词明确禁止引用脚本没算过的数字与条目，而且异常条目的 id 与滴答服务端一致，不是模型生成的文本。
+
+剩下唯一在跑的就是 Obsidian 的同步插件。
+
+### 5.3 根因：DidaSync 的「反向完成」
+
+DidaSync v1.7.6 的 `apiClient.updateTaskInDidaList()` 末尾有一段（Obsidian-DidaSync, 2026）：
+
+```
+if (task.status === 2)
+  await this.completeTaskInDida(task)
+```
+
+它调用滴答的 `POST /open/v1/project/{id}/task/{id}/complete`（Dida365, 2026）。服务端收到这个请求，会把 `completedTime` 刷成**当前时刻**——不管这个任务原本是哪天完成的。
+
+配合它的「反向完成」记账（`markExtraTasksAsCompleted` / `reverseCompletionMeta[].missingStreak`）就更清楚了：插件会把**不在远端活跃列表**里的本地任务重新完成并重推。已完成的任务恰好都不在活跃列表，于是旧任务周期性以「今天完成」复活。这台机器上 `autoSync=true`、`syncInterval=5` 分钟，一直在跑。
+
+### 5.4 判据：三条能复现的标志
+
+1. `completedTime` 远晚于 `createdTime` / `dueDate`，且任务是全天、内容为空的手建条目
+2. `ObsidianVault/.obsidian/plugins/didasync/data.json` 里 `reverseCompletionMeta[<didaId>].lastMissingAt` 与新完成时间只差几秒
+3. 全部 Claude 转录里，该任务 id 只出现在只读查询中
+
+三条同时成立，基本可以判定是插件改写，而不是「真的今天做完」。
+
+### 5.5 修法：把完成时间改回去
+
+现成脚本（默认只读，加 `--apply` 才写）：
+
+```bash
+python3 scripts/tools/fix_task_completed_time.py \
+  --date 2026-11-18 --title <关键字>
+```
+
+它把完成时间改回 `createdTime` 的时分秒并落在原计划日。改完下一轮同步，条目会自动掉出当日日记块；**历史日期的日记块要手改**，脚本不动旧文件。
+
+两个连带坑：
+
+- MCP 的 `update_task` 参数是 `{task_id, task:{...}}`，`task` 里必须带 `projectId` 与 `etag`，否则报 `resource_not_found`
+- `list_completed_tasks_by_date` 未必按 `fromDate/toDate` 过滤，传七月的日期也可能返回今天的列表——复核只能看「当前列表里还有没有它」
+
+### 5.6 护栏：在写入端拦住它
+
+根因在第三方插件，改不了它的代码，所以在自己的写入端加一条规则：
+
+> `createdTime` 比 `completedTime` 早 30 天以上、`content` 为空、当天既没有对应会话也没有文件证据 → 判为异常。
+
+异常任务不改任何字段、不进日记块，只在日志里留一行 `ANOMALY: <id> | <标题> | created=… completed=…`，由编排脚本汇总成 `data/anomalies_<日期>.txt`。另配了一个小工具，把被改写的完成时间还原到原计划日。
+
+取舍要说清楚：真正「几个月前建、今天才做完」的长期待办也会被挡在日记块外（滴答里仍有记录）。这个代价我接受——错记一条今天的工作，比漏记一条更糟。
 
 这恰好是「证据交叉」的用处：一条记录如果既找不到对应的对话，也找不到对应的文件时间戳，它就不该记在今天账上。
 
@@ -67,7 +129,13 @@ summary: 转录里只有和 Claude 的对话，可一天里大部分活是在 Wo
 
 我发布这个项目的时候把它标成了 experimental。它解决的只是我一个人的问题，脱离「Windows + 滴答清单 + Obsidian」这套组合，它能提供的价值会打折扣。但如果你刚好也在这套组合里，`-DryRun` 跑一遍大概十分钟就能判断它适不适合你。
 
+## 7 小结
+
+异常记录的判据不是「完成时间看起来不对」，而是**三个证据源同时指向插件**：服务端字段、插件本地状态、以及「本机自动化从未写过它」。缺任何一条，都不该急着改数据。
+
 ## 参考文献
 
 - Anthropic. (2026). *Claude Code documentation*. https://code.claude.com/docs/en/overview
 - Dida365. (2026). *Dida365 open API*. https://developer.dida365.com/
+- Obsidian. (2026). *Obsidian*. https://obsidian.md/
+- Obsidian-DidaSync. (2026). *DidaSync* (Version 1.7.6) [Computer software]. https://github.com/CYZice/Obsidian-DidaSync
