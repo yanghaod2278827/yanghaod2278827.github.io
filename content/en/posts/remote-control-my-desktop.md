@@ -2,7 +2,7 @@
 title: Remote-controlling my own desktop from a phone
 slug: remote-control-my-desktop
 date: 2026-11-20
-lastmod: 2026-12-09
+lastmod: 2026-12-18
 tags: ["Tools"]
 categories: ["Tools"]
 cover:
@@ -50,7 +50,7 @@ Installing the software is the easy bit. A laptop sleeps when you close the lid,
 |:--|:--|:--|
 | Lid close action | Do nothing | otherwise the link dies instantly |
 | Sleep on AC | Never | |
-| Turn off display | Never | unrelated on paper, but some drivers suspend along with it |
+| Turn off display | 15 minutes | display-off does not affect networking; measured on AC on 2026-12-18 |
 | Windows Update | Paused | a 3 a.m. reboot breaks everything |
 
 There is also the opposite requirement: **do not let the machine sleep while work is running**. For long jobs — compiles, transcodes — a watchdog should hold the wake lock while something is busy, and release it after a quiet period.

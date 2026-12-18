@@ -2,7 +2,7 @@
 title: 这个站点是怎么搭的
 slug: how-this-site-is-built
 date: 2026-10-30
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["建站"]
 categories: ["建站"]
 cover:
@@ -13,13 +13,13 @@ cover:
 summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库里的一份文档。
 ---
 
-> **摘要**：本文记录本站的构建方式：以 Hugo 静态生成、以 PaperMod 为骨架，八类内容按 section 组织；页面上的统计数字全部由脚本抓取并提交为 JSON，构建时直接读取，抓取失败只让数字停留在上一次而不使构建失败。文章说明了主题 vendored 而非 submodule 的取舍、中英双语按「相同路径 + 相同 slug」配对的方式，以及由 GitHub Actions 与本机计划任务共同维持的数据新鲜度。
+> **摘要**：本文记录本站的构建方式：以 Hugo 静态生成、以 PaperMod 为骨架，九类内容按 section 组织；页面上的统计数字全部由脚本抓取并提交为 JSON，构建时直接读取，抓取失败只让数字停留在上一次而不使构建失败。文章说明了主题 vendored 而非 submodule 的取舍、中英双语按「相同路径 + 相同 slug」配对的方式，以及由 GitHub Actions 与本机计划任务共同维持的数据新鲜度。
 >
 > **关键词**：静态站点；Hugo；PaperMod；数据管线；GitHub Pages
 
 ## 1 引言
 
-这个站点有八类内容：**博客**、**按主题拆的笔记**、**观影**、**动态时间线**、**论文**、**项目卡片**、**影视榜单**、**访问统计**。全部用 Hugo 构建（Hugo, 2026），主题是轻改过的 PaperMod；首页还有一块按发布时间倒序的「最近更新」时间线。
+这个站点有九类内容：**博客**、**按主题拆的笔记**、**观影**、**动态时间线**、**论文**、**项目卡片**、**影视榜单**、**播出日历**、**访问统计**。全部用 Hugo 构建（Hugo, 2026），主题是轻改过的 PaperMod。
 
 ## 2 为什么是 Hugo
 
@@ -31,7 +31,7 @@ summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库�
 
 2026-11 之前我用的是自己写的模板（方格虚线背景、双层虚线卡片），好看但功能要自己补。后来换成 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)（Atelange, 2026），换来现成的搜索、归档（年 → 月分组）、文章目录、相关文章和暗色模式。第一次知道这个主题，是在[翁荔（Lilian Weng）的个人站](https://lilianweng.github.io/)上——她的站也是 Hugo + PaperMod，读得多了就觉得"个人站该是这个样子"。
 
-主题是**直接放进仓库**的（`themes/PaperMod/`，不是 submodule）——CI 不用额外配置，升级就是重新下载覆盖一个目录。代价是主题自带的卡片风格更"文档站"，所以另写了六个页面（观影 / 动态 / 论文 / 项目 / 影视榜单 / 浏览），首页加了一块时间线，另有一份 `custom.css`。
+主题是**直接放进仓库**的（`themes/PaperMod/`，不是 submodule）——CI 不用额外配置，升级就是重新下载覆盖一个目录。代价是主题自带的卡片风格更"文档站"，所以另写了七个页面（观影 / 动态 / 论文 / 项目 / 影视榜单 / 播出 / 浏览），另有一份 `custom.css`。
 
 ## 4 数据是怎么来的
 
@@ -42,7 +42,7 @@ summary: Hugo + PaperMod，数据全部由脚本抓，站点本身就是仓库�
 | 文章数、笔记数、分类标签计数 | Hugo 构建时自己数 |
 | 仓库 stars、项目卡片 | `scripts/fetch_data.py` 调 GitHub API |
 | 观影数、短评 | `scripts/fetch_douban.py` 抓豆瓣（带 cookie） |
-| 动态时间线 | `scripts/fetch_activity.py` 抓本机自建的 RSSHub（豆瓣广播 / GitHub / B站）+ `fetch_douyin.py` 抓抖音 |
+| 动态时间线 | `scripts/fetch_activity.py` 抓本机自建的 RSSHub（豆瓣广播 / GitHub / B站）+ `fetch_douyin.py` 抓抖音；另含豆瓣短评改动 `douban_edits.json` 与本站文章的发布/更新记录（读 `content/` 的 `date` / `lastmod`） |
 | 论文列表 | `scripts/fetch_orcid.py` 读 ORCID 公开记录 |
 | 影视榜单 | 由 `影视热榜监控` 项目每日写入 `data/media_charts.json` |
 | 浏览量、热门页面 | 构建时由 CI 调 GoatCounter API（只读 token），写 `data/analytics.json` |
@@ -61,6 +61,7 @@ content/en/     英文（/en/ 前缀）
   ├── publications/ 论文
   ├── projects/   项目卡片
   ├── charts/     影视榜单
+  ├── schedule/   播出日历
   └── browse/     访问统计
 ```
 

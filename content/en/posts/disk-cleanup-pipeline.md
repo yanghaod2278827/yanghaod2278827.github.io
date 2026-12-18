@@ -2,7 +2,7 @@
 title: Disk cleanup is not about deleting the biggest files
 slug: disk-cleanup-pipeline
 date: 2026-12-08T16:30:00+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-18
 tags: ["Automation", "Media"]
 categories: ["Tools"]
 cover:
@@ -53,6 +53,8 @@ The first step is read-only: a recursive size scan for the top-level distributio
 | `SOFTWARE` | 306 GB | Installers, portable and simulation software |
 | `Music` | 232 GB | Music and ripped CDs |
 | `Video` | 54 GB | Video material and pending transcripts |
+
+Note: these are the original directory names as measured on 2026-12-07; on 2026-12-15 the D: top level was normalised to numbered directories — `.Taskmodule` → `01_科研与学业`, `Multimedia` → `02_媒体库`, `SOFTWARE` → `05_软件与工具`, `Music` → `04_音乐`, `Video` → `03_视频素材`.
 
 C: looks entirely different: there is no data directory that saves a large block if deleted.
 
@@ -249,7 +251,7 @@ But removal is not the same as clean. Wallpaper Engine left a service pointing a
 | C: | 364 GB | 711 GB | caches 84, installers 92.7, games 134, system items 27 |
 | D: | 503 GB | 889 GB | proxies 32.6, dedup 11.1, WAV 42.7, BMP 69.2, transcode 195.3 GiB |
 
-C: still carries the 64 GB page file; a reboot releases about 48 GB more. A re-measure the next day showed 671 GB free: daily use keeps refilling caches and update files, so **cleanup is not a one-time fix — the gain only holds with periodic maintenance.** No raw research data was deleted, and every deletion or replacement was logged.
+After the reboot the page file has shrunk to 16 GB (measured 2026-12-18 via `Win32_PageFileUsage`: 16384 MB), releasing the ~48 GB. A re-measure the next day showed 671 GB free: daily use keeps refilling caches and update files, so **cleanup is not a one-time fix — the gain only holds with periodic maintenance.** No raw research data was deleted, and every deletion or replacement was logged.
 
 ## 11 Criterion
 

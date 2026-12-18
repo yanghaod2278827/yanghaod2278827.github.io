@@ -2,7 +2,7 @@
 title: How this site is built
 slug: how-this-site-is-built
 date: 2026-10-30
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["Site Building"]
 categories: ["Meta"]
 cover:
@@ -13,13 +13,13 @@ cover:
 summary: Hugo plus PaperMod. Every number is fetched by a script, and the site documents itself.
 ---
 
-> **Abstract**: This article documents how the site is built: Hugo for static generation, PaperMod as the skeleton, eight content types organised as sections. Every statistic on the page is fetched by a script and committed as JSON, then read at build time; a failed fetch leaves the numbers at their previous value instead of breaking the build. The article explains the trade-off of vendoring the theme rather than using a submodule, how the Chinese and English halves pair by matching path and slug, and how GitHub Actions plus local scheduled tasks keep the data fresh.
+> **Abstract**: This article documents how the site is built: Hugo for static generation, PaperMod as the skeleton, nine content types organised as sections. Every statistic on the page is fetched by a script and committed as JSON, then read at build time; a failed fetch leaves the numbers at their previous value instead of breaking the build. The article explains the trade-off of vendoring the theme rather than using a submodule, how the Chinese and English halves pair by matching path and slug, and how GitHub Actions plus local scheduled tasks keep the data fresh.
 >
 > **Keywords**: static site; Hugo; PaperMod; data pipeline; GitHub Pages
 
 ## 1 Introduction
 
-Eight kinds of content live here: a **blog**, **notes split by topic**, **films**, an **activity timeline**, **publications**, **project cards**, **media charts**, and **visit statistics**. All built with Hugo (Hugo, 2026) on a lightly customised PaperMod theme; the home page also carries a "Recent updates" timeline.
+Nine kinds of content live here: a **blog**, **notes split by topic**, **films**, an **activity timeline**, **publications**, **project cards**, **media charts**, a **release calendar**, and **visit statistics**. All built with Hugo (Hugo, 2026) on a lightly customised PaperMod theme.
 
 ## 2 Why Hugo
 
@@ -31,7 +31,7 @@ I avoided anything that needs a runtime: Hugo is a single binary, a one-characte
 
 Until November 2026 the site used hand-written templates (dashed grid background, stacked dashed cards). It looked good but every feature had to be built by hand. Switching to [PaperMod](https://github.com/adityatelange/hugo-PaperMod) (Atelange, 2026) bought search, archives grouped by year and month, a table of contents, related posts and dark mode. I first came across the theme on [Lilian Weng's site](https://lilianweng.github.io/) — also Hugo + PaperMod — and after reading it for a while, "a personal site should look like this" stuck.
 
-The theme is **vendored into the repo** (`themes/PaperMod/`, not a submodule): CI needs no extra configuration and upgrading means replacing one directory. The trade-off is a more document-like card style, so six pages stay custom — films, activity, publications, projects, media charts and browse — plus the home timeline, with a single `custom.css`.
+The theme is **vendored into the repo** (`themes/PaperMod/`, not a submodule): CI needs no extra configuration and upgrading means replacing one directory. The trade-off is a more document-like card style, so seven pages stay custom — films, activity, publications, projects, media charts, schedule and browse — with a single `custom.css`.
 
 ## 4 Where the numbers come from
 
@@ -42,7 +42,7 @@ The theme is **vendored into the repo** (`themes/PaperMod/`, not a submodule): C
 | Post/note counts, category and tag counts | Hugo, at build time |
 | Repo stars, project cards | `scripts/fetch_data.py` against the GitHub API |
 | Films watched, short reviews | `scripts/fetch_douban.py` (needs a cookie) |
-| Activity timeline | `scripts/fetch_activity.py` against a local RSSHub (Douban status, GitHub, Bilibili) plus `fetch_douyin.py` for Douyin |
+| Activity timeline | `scripts/fetch_activity.py` against a local RSSHub (Douban status, GitHub, Bilibili) plus `fetch_douyin.py` for Douyin; also Douban review edits `douban_edits.json` and this site's own post publish/update records (read from `date` / `lastmod` in `content/`) |
 | Publications | `scripts/fetch_orcid.py` against the public ORCID record |
 | Media charts | written daily by the `影视热榜监控` project into `data/media_charts.json` |
 | Pageviews, top pages | CI calls the GoatCounter API at build time (read-only token) into `data/analytics.json` |
@@ -61,6 +61,7 @@ content/en/     English (/en/ prefix)
   ├── publications/  publications
   ├── projects/   project cards
   ├── charts/     media charts
+  ├── schedule/   release calendar
   └── browse/     visit statistics
 ```
 
