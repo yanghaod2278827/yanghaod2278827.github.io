@@ -19,6 +19,116 @@
       "count": 2
     },
     {
+      "title": "更新：ASR 没有\"最好\"的引擎：把快、准、术语和时戳拆给四个模型",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/asr-multi-engine-division/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：把一天的工作，自动变成已完成的任务",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/11/claude-worklog-dida/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：磁盘清理不是删大文件：一套可复用的分析管线",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/disk-cleanup-pipeline/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：改了十年前的豆瓣短评，网站是怎么发现的",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/douban-edit-detection/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：gallery-dl 的两种静默失败：全空与挂死",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/gallery-dl-silent-failures/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：/init 到底在哪个目录跑？",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/init-and-cwd-tracking/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：豆瓣 10 分、IMDb 10 分、Letterboxd 5 分：三套评分怎么放进一张表",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/media-rating-scales/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：长任务不要只等完成通知",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/monitor-long-running-tasks/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：用手机远程控制自己的电脑",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/11/remote-control-my-desktop/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：计划任务为什么总在登录后弹窗",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/11/scheduled-task-popup-windows/",
+      "date": "2026-12-18",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
       "title": "复仇者联盟5",
       "film": "",
       "text": "我竟然感觉还行，逻辑完全自洽。从多元宇宙角度去编剧，其实可以一直写下去，就像《瑞克和莫蒂》，死亡变得没意义，逻辑自洽才是难点。但世界观塑造还是感觉不够细，不同宇宙的差异化没做出来。主角团注定无法成功，因为反派有道德制高点。或者说反派才是主角，不重要。要能编成《瑞克和莫蒂》那种，我愿意看，但现在还有差距。这种本子，最难的是，如何讲一个哲学意义出来，这一部显然没做到。一句话可以概括：《瑞克和莫蒂》是范本。及格商业特效电影，但没有什么惊艳的地方。",
@@ -49,116 +159,6 @@
       "image": "",
       "source": "douyin",
       "source_label": "抖音",
-      "count": 1
-    },
-    {
-      "title": "更新：AI 项目管理对 AI 任务的影响：828 个本机会话的观察",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/ai-project-management-effect/",
-      "date": "2026-12-17",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：项目不是文件夹堆：规范化、复用、联动，以及 /init 的时机",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/11/project-standardization-reuse-linkage/",
-      "date": "2026-12-17",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：上下文用到一半就该压缩吗？我拿 90 天数据算了一遍",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/when-to-compact/",
-      "date": "2026-12-17",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "发布：AI 模型进展怎么读：七家厂商 2025–2026 前沿能力与版本轨迹（持续更新）",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/ai-model-progress-tracker/",
-      "date": "2026-12-15 15:45",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "发布：本地分类器的必要性：34 天、33,569 次 auto mode 裁决的实测",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/local-classifier-necessity/",
-      "date": "2026-12-15 13:30",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：把一天的工作，自动变成已完成的任务",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/11/claude-worklog-dida/",
-      "date": "2026-12-15",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "发布：接触角自动测量：拟合得好，不等于测得对",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/contact-angle-fit-is-not-measurement/",
-      "date": "2026-12-14 10:30",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：长任务不要只等完成通知",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/monitor-long-running-tasks/",
-      "date": "2026-12-14",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "发布：AI 项目管理对 AI 任务的影响：828 个本机会话的观察",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/ai-project-management-effect/",
-      "date": "2026-12-13 21:10",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "发布：ASR 没有\"最好\"的引擎：把快、准、术语和时戳拆给四个模型",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/asr-multi-engine-division/",
-      "date": "2026-12-11 10:30",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
       "count": 1
     },
     {
