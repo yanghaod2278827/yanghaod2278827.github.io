@@ -20,7 +20,7 @@ summary: Batch downloads, database writes and transcriptions can stall silently 
 
 ## 1 Introduction
 
-Batch database writes, batch downloads, transcription, rendering, bulk API queries — they share one property: they take a long time. And a long time is enough time to break halfway.
+Batch database writes, batch downloads, transcription, rendering, bulk API queries — they share one property: they take a long time. And a long time is enough time to break halfway. Transcription is one such job: 67 files and 597 chunks take about 40 minutes (see [There is no best ASR engine](/en/posts/2026/12/asr-multi-engine-division/)).
 
 The usual failure is not a crash but a stall: the process is alive, the CPU is idle, and no new output appears. If you only wait for the completion notice, you learn about it at the very end.
 
