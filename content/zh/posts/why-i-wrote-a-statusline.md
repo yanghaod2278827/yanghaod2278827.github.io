@@ -2,7 +2,7 @@
 title: 为什么我给 Claude Code 写了一个状态栏
 slug: why-i-wrote-a-statusline
 date: 2026-10-30
-lastmod: 2026-12-04
+lastmod: 2026-12-18
 tags: ["Claude Code"]
 categories: ["工具"]
 cover:
@@ -48,6 +48,8 @@ Claude Code 的成本字段是它自己算的。对于它认识的模型（Anthr
 2.4 倍这件事后来单独写成了[一篇笔记](/notebook/token-bill-ccusage-double-counts/)，把去重口径和验证方法拆开讲了。
 
 2026-11-12 发了 v1.0.0：把峰谷判定钉到计费时区（`peak.utc_offset`）、补了 2027 年节假日、修了余额币种读取，并给仓库加了 Linux/Windows 双平台 CI。
+
+2026-12-17 又加了一段压缩提示：最近 5 个有效轮的延迟中位连续两个窗口超过 20 秒、且上下文 ≥180K 时，状态栏追加红色的「慢 {s}s/轮·建议压」；配套的 `UserPromptSubmit` hook 在下一次提交时提醒带提示词的 `/compact`。规则与回测见[上下文什么时候该压缩](/posts/2026/12/when-to-compact/)。
 
 ## 5 一点感想
 

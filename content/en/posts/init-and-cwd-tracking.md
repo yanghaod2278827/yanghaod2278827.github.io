@@ -2,6 +2,7 @@
 title: Where does /init actually run?
 slug: init-and-cwd-tracking
 date: 2026-12-07T10:30:00+08:00
+lastmod: 2026-12-18
 tags: ["Claude Code"]
 categories: ["Tools"]
 cover:
@@ -65,7 +66,7 @@ For a one-off document, option 3 is the least work; if you will work in the proj
 
 ## 7 Rule of thumb
 
-`/init` does not use "wherever I just cd'd"; it uses "what this session's working directory is". The only test is `pwd`, or the presence of `Shell cwd was reset to ...`.
+`/init` does not use "wherever I just cd'd"; it uses "what this session's working directory is". The only test is `pwd`, or the presence of `Shell cwd was reset to ...`. When a project rule is worth writing, and when it is not, is covered in [Projects are not folder piles](/en/posts/2026/11/project-standardization-reuse-linkage/) under "when to /init".
 
 ## References
 

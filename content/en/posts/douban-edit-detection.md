@@ -2,7 +2,7 @@
 title: How the site notices an edit to a ten-year-old Douban review
 slug: douban-edit-detection
 date: 2026-12-10T10:00:00+08:00
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["Web Scraping", "Data Verification"]
 categories: ["Tools"]
 cover:
@@ -88,7 +88,7 @@ The cost: **the method confirms "changed", not "what the old rating was", and no
 
 ## 7 Rule of thumb
 
-**When a system has no `updated_at`, edit detection means "full snapshot + full-field diff + cursor". Build the baseline first; only then talk about increments.** Edits before the baseline can only be inferred from content clues — never promise full traceability.
+**When a system has no `updated_at`, edit detection means "full snapshot + full-field diff + cursor". Build the baseline first; only then talk about increments.** Edits before the baseline can only be inferred from content clues — never promise full traceability. How the three rating scales (Douban / IMDb / Letterboxd) are shown side by side is in [Douban 10, IMDb 10, Letterboxd 5](/en/posts/2026/12/media-rating-scales/).
 
 ## 8 Limits and open questions
 

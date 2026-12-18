@@ -2,7 +2,7 @@
 title: "Douban 10, IMDb 10, Letterboxd 5: putting three rating scales in one table"
 slug: media-rating-scales
 date: 2026-12-10T10:45:00+08:00
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["Site Building", "Data Verification"]
 categories: ["Site Building"]
 cover:
@@ -52,7 +52,7 @@ The current flow:
 2. If absent, search TMDB by title + year, accepting only a title match or a unique result.
 3. For Letterboxd, request `https://letterboxd.com/tmdb/<id>/` (302 to `/film/<slug>/`) and parse `aggregateRating.ratingValue / ratingCount` from the JSON-LD.
 
-Two cache layers: ratings for 7 days, TMDB ids for 30 days. Daily runs do not hammer Letterboxd, and one 404 does not erase an existing rating. The fetch chain and its failure policy are in [where a static site's data comes from](/en/posts/2026/11/static-site-data-pipeline/); this article only covers aligning and displaying what has already been fetched.
+Two cache layers: ratings for 7 days, TMDB ids for 30 days. Daily runs do not hammer Letterboxd, and one 404 does not erase an existing rating. The fetch chain and its failure policy are in [where a static site's data comes from](/en/posts/2026/11/static-site-data-pipeline/); how edits to an old rating or review are detected is in [how the site notices an edit to a ten-year-old review](/en/posts/2026/12/douban-edit-detection/); this article only covers aligning and displaying what has already been fetched.
 
 ## 5 Missing values: blank, not zero
 

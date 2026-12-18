@@ -2,7 +2,7 @@
 title: Why I wrote a status line for Claude Code
 slug: why-i-wrote-a-statusline
 date: 2026-10-30
-lastmod: 2026-12-04
+lastmod: 2026-12-18
 tags: ["Claude Code"]
 categories: ["Tools"]
 cover:
@@ -48,6 +48,8 @@ It also handles peak/off-peak pricing and cache hit rate. Public holidays live i
 The 2.4× issue later grew into [a note of its own](/en/notebook/token-bill-ccusage-double-counts/), with the deduplication rule and how to verify it.
 
 v1.0.0 shipped on 2026-11-12: peak detection pinned to the billing timezone (`peak.utc_offset`), holidays filled through 2027, the balance currency read fixed, and Linux/Windows CI added.
+
+On 2026-12-17 it gained a compaction hint: when the median latency of the last five valid turns exceeds 20 seconds for two consecutive windows and context is at least 180K, the status line appends a red "slow {s}s/turn · compact recommended"; a companion `UserPromptSubmit` hook nudges toward a prompted `/compact` on the next submission. The rule and its backtest are in [When should you compact?](/en/posts/2026/12/when-to-compact/).
 
 ## 5 One more thing
 

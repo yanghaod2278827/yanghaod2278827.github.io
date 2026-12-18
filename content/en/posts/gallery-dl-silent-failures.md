@@ -2,6 +2,7 @@
 title: "gallery-dl's two silent failures: empty and hung"
 slug: gallery-dl-silent-failures
 date: 2026-12-06T12:10:00+08:00
+lastmod: 2026-12-18
 tags: ["Web Scraping", "Data Verification"]
 categories: ["Tools"]
 cover:
@@ -41,7 +42,7 @@ gallery-dl --cookies <cookies.txt> \
   --range 1-3 -j "https://x.com/id:<uid>/media"
 ```
 
-If the output contains `"error": "HttpError"` pointing at `ondemand.s.*.js`, the library is broken — the account is not idle.
+If the output contains `"error": "HttpError"` pointing at `ondemand.s.*.js`, the library is broken — the account is not idle. (The `--proxy` flag reflects the setup of the time; since 2026-12-12 this machine uses a direct VPN route, so drop `--proxy`.)
 
 The fix is an upgrade:
 

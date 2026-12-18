@@ -2,6 +2,7 @@
 title: Your Claude Code token bill — ccusage can overcount 2.4×
 slug: token-bill-ccusage-double-counts
 date: 2026-11-20
+lastmod: 2026-12-18
 tags: ["Claude Code"]
 summary: Claude Code writes one response as several transcript lines (one per content block) with identical usage fields. ccusage dedupes on message.id + requestId, requestId is absent, so tokens inflate roughly 2.4× and the USD column uses prices that do not apply to third-party providers.
 ---
@@ -27,6 +28,8 @@ The USD column uses LiteLLM's standard rate card. That is fine for OpenAI-style 
 3. **Apply the provider's official rate card** — read it from the provider's docs, never from constants copied out of someone's open-source repo.
 
 Emit machine-readable JSON (`ensure_ascii=True`, pure ASCII) so a shell prompt can parse it without hitting Windows code-page problems, and do the formatting on the shell side.
+
+That script grew into the [claude-statusline](/en/posts/2026/10/why-i-wrote-a-statusline/) status line.
 
 ## Performance degrades with data volume
 

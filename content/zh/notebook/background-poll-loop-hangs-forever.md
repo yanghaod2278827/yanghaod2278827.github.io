@@ -2,7 +2,7 @@
 title: 后台轮询会安静地空转两个多小时
 slug: background-poll-loop-hangs-forever
 date: 2026-11-20
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["自动化"]
 summary: 用 until/while + sleep 在后台等一个产物，之后的任何一次改名都会让条件永远不成立；进程不报错、不吃 CPU，只有主动枚举命令行才能发现。
 ---
@@ -46,7 +46,7 @@ until [ -n "$(pgrep -x lmp)" ] || [ "$(stat -c %Y out/summary.json 2>/dev/null)"
 done
 ```
 
-进程没了 = 跑完了（无论成败，成败再去看日志）；文件变新 = 有进展。两者都不依赖具体内容写的是什么。
+进程没了 = 跑完了（无论成败，成败再去看日志）；文件变新 = 有进展。两者都不依赖具体内容写的是什么。注意 `pgrep` 是 Unix 侧写法，Git Bash 没有这个命令（见[长任务不要只等完成通知](/posts/2026/12/monitor-long-running-tasks/)）——Windows 下用 `ps -W` 按进程名筛，或者只用 mtime 那一半判据。
 
 **三、收尾时主动查残留。** 不要相信"我起了几个后台任务就结束了几个"。Windows 下按命令行筛：
 

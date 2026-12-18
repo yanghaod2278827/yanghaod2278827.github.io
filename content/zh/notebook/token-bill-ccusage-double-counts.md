@@ -2,6 +2,7 @@
 title: Claude Code 的 token 账单：ccusage 能多数 2.4 倍
 slug: token-bill-ccusage-double-counts
 date: 2026-11-20
+lastmod: 2026-12-18
 tags: ["Claude Code"]
 summary: Claude Code 把同一个 response 按 content block 分行写入转录，每行 usage 完全相同；ccusage 靠 requestId 去重而转录里没有这个字段，于是 token 虚高约 2.4 倍，美元价也套不上第三方 provider。
 ---
@@ -28,7 +29,7 @@ Claude Code 的转录（`~/.claude/projects/**/*.jsonl`）不是一条消息一�
 2. **逐请求按时间戳判峰谷**——很多 provider 有工作日高峰加价；
 3. **套官方价目表**——去官网核对，不要抄开源项目的常量。
 
-写成脚本后，`--json` 输出纯 ASCII（避开 PowerShell 5.1 把 UTF-8 管道当 GBK 解码的坑），提示符侧再拼货币符号和排版。
+写成脚本后，`--json` 输出纯 ASCII（避开 PowerShell 5.1 把 UTF-8 管道当 GBK 解码的坑），提示符侧再拼货币符号和排版。这套去重 + 峰谷计价后来做成了 [claude-statusline](/posts/2026/10/why-i-wrote-a-statusline/) 状态栏。
 
 ## 性能：全量扫会随数据量退化
 

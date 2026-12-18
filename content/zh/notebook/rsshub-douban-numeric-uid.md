@@ -2,7 +2,7 @@
 title: RSSHub 的豆瓣广播路由只认数字 uid
 slug: rsshub-douban-numeric-uid
 date: 2026-11-20
-lastmod: 2026-11-30
+lastmod: 2026-12-18
 tags: ["网页抓取"]
 summary: 字母型豆瓣 id 在该路由上会 404，表现为 503；数字 id 藏在头像链接里。
 ---
@@ -41,4 +41,4 @@ print(set(re.findall(r'/icon/u[l]?(\d+)-', h)))   # {'122411510'}
 - **「看过 + 短评」的 `interests` 路由已从主库删除**（`lib/routes/douban/people/` 只剩 `status.ts` / `wish.ts`），想看观影记录得自己抓 collect 页
 - 加 `?format=json&limit=N` 直接拿 JSON，返回结构是 `{items:[{title, content_html, url, date_published}]}`，其中 `date_published` 是 **UTC**，落盘前记得转本地时区
 
-判据：路由报 503 但日志里是上游 404，先怀疑参数格式，别怀疑服务。
+判据：路由报 503 但日志里是上游 404，先怀疑参数格式，别怀疑服务。这个 RSSHub 容器在站点数据管线里的位置，见[静态站点的数据从哪来](/posts/2026/11/static-site-data-pipeline/)。

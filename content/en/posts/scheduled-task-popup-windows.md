@@ -2,7 +2,7 @@
 title: Why scheduled tasks pop up terminals at logon
 slug: scheduled-task-popup-windows
 date: 2026-11-25
-lastmod: 2026-12-04
+lastmod: 2026-12-18
 tags: ["Windows"]
 categories: ["Windows"]
 cover:
@@ -27,7 +27,7 @@ All of these tasks live under `\个人自动化\` (my personal automation folder
 
 ## 3 Three conditions, all required
 
-**The principal is Interactive.** `Get-ScheduledTask -TaskPath '\个人自动化\'` reports `Principal.LogonType` as `Interactive` for all 15 tasks — they run as the logged-in user in the visible session, so they are entitled to show a window.
+**The principal is Interactive.** `Get-ScheduledTask -TaskPath '\个人自动化\'` reports `Principal.LogonType` as `Interactive` for all 15 tasks (measured 2026-11-25; there are 17 tasks now) — they run as the logged-in user in the visible session, so they are entitled to show a window.
 
 **They all start at the same moment.** Logon triggers fire together right after logon. On Windows 11 the default terminal is Windows Terminal, and it **creates one window per console process** rather than grouping processes into one window. That is why you get fifteen windows, not one (Microsoft, 2026c).
 
@@ -43,7 +43,7 @@ Get-ScheduledTask -TaskPath '\个人自动化\' | ForEach-Object {
 }
 ```
 
-On this machine: 6 tasks run `python.exe`, 5 run `pythonw.exe`, 3 run `powershell.exe`, 1 runs `cmd.exe` — and every principal is `Interactive`.
+On this machine (before the fix, 2026-11-25): 6 tasks run `python.exe`, 5 run `pythonw.exe`, 3 run `powershell.exe`, 1 runs `cmd.exe` — and every principal is `Interactive`. Re-checked 2026-12-18, 17 tasks: 13 `pythonw.exe`, 3 `wscript.exe`, 1 `powershell.exe`.
 
 To find out *who* opened the windows, use the Task Scheduler operational log (off by default):
 
@@ -61,7 +61,7 @@ Event 110 is "task triggered", 129 is "task process created", and `Properties[0]
 
 ## 5 Three fixes
 
-**Python tasks: switch to `pythonw.exe`.** It is the console-less build in the same directory; the process never asks for a window. Smallest possible change — five of my frequent tasks now run this way.
+**Python tasks: switch to `pythonw.exe`.** It is the console-less build in the same directory; the process never asks for a window. Smallest possible change — 13 of my tasks now run this way (measured 2026-12-18).
 
 **PowerShell or cmd tasks: wrap in `wscript`.** Three lines of VBScript:
 

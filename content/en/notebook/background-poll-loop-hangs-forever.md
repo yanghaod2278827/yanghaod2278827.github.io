@@ -2,7 +2,7 @@
 title: A background poll loop that spun for two hours and forty-five minutes
 slug: background-poll-loop-hangs-forever
 date: 2026-11-20
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["Automation"]
 summary: An until/while + sleep loop waiting on a product file never errors and never burns CPU — but one rename later the condition can never be true again, and only enumerating process command lines will show it.
 ---
@@ -46,7 +46,7 @@ until [ -z "$(pgrep -x lmp)" ] || [ "$(stat -c %Y out/summary.json 2>/dev/null)"
 done
 ```
 
-Process gone means finished (success or failure — read the log to tell which); a newer mtime means progress. Neither depends on what the contents say.
+Process gone means finished (success or failure — read the log to tell which); a newer mtime means progress. Neither depends on what the contents say. Note that `pgrep` is a Unix-side tool that Git Bash does not ship (see [Don't just wait for the completion notification](/en/posts/2026/12/monitor-long-running-tasks/)) — on Windows use `ps -W` filtered by process name, or keep only the mtime half of the test.
 
 **3. Sweep for leftovers when you wrap up.** Do not trust "I started N background jobs, so N are done". On Windows, filter by command line:
 

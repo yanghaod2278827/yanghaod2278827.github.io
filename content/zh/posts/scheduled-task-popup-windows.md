@@ -2,7 +2,7 @@
 title: 计划任务为什么总在登录后弹窗
 slug: scheduled-task-popup-windows
 date: 2026-11-25
-lastmod: 2026-12-04
+lastmod: 2026-12-18
 tags: ["Windows"]
 categories: ["Windows"]
 cover:
@@ -27,7 +27,7 @@ summary: 任务明明返回 0，登录时却连着弹十几个终端窗口——
 
 ## 3 三个条件，缺一不可
 
-**身份是 Interactive。** `Get-ScheduledTask -TaskPath '\个人自动化\'` 显示 15 个任务的 `Principal.LogonType` 全是 `Interactive`——以「当前登录用户 + 可见会话」运行，天生有资格显示窗口。
+**身份是 Interactive。** `Get-ScheduledTask -TaskPath '\个人自动化\'` 显示 15 个任务的 `Principal.LogonType` 全是 `Interactive`（2026-11-25 实测；现为 17 个任务）——以「当前登录用户 + 可见会话」运行，天生有资格显示窗口。
 
 **任务挤在同一时刻启动。** 登录触发器在登录后集中拉起。Windows 11 的默认终端是 Windows Terminal，它**为每个控制台进程创建一个窗口**，不会把多个进程收进同一个窗口——所以是十几个窗口，不是一个（Microsoft, 2026c）。
 
@@ -45,7 +45,7 @@ Get-ScheduledTask -TaskPath '\个人自动化\' | ForEach-Object {
 }
 ```
 
-本机实测：15 个任务里 `python.exe` 6 个、`pythonw.exe` 5 个、`powershell.exe` 3 个、`cmd.exe` 1 个，身份全部 `Interactive`。
+本机实测（2026-11-25 修复前）：15 个任务里 `python.exe` 6 个、`pythonw.exe` 5 个、`powershell.exe` 3 个、`cmd.exe` 1 个，身份全部 `Interactive`。2026-12-18 复测 17 个任务：`pythonw.exe` 13 个、`wscript.exe` 3 个、`powershell.exe` 1 个。
 
 要确认「窗口是谁开的」，看任务计划程序的事件日志（默认关闭，先开）：
 
@@ -65,7 +65,7 @@ Get-WinEvent -LogName $log -MaxEvents 800 |
 
 ## 5 三种修法
 
-**Python 任务：换 `pythonw.exe`。** 同一个目录下的 `pythonw.exe` 是无控制台版本，进程根本不申请窗口。改动最小，本机 5 个高频任务已经这么跑。
+**Python 任务：换 `pythonw.exe`。** 同一个目录下的 `pythonw.exe` 是无控制台版本，进程根本不申请窗口。改动最小，本机现有 13 个任务这么跑（2026-12-18 实测）。
 
 **PowerShell / cmd 任务：用 `wscript` 包一层。** 写一个三行的 vbs：
 

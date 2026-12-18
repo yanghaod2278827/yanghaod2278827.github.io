@@ -2,6 +2,7 @@
 title: Without hasCJKLanguage, every Chinese post reads as 1 minute
 slug: hugo-cjk-wordcount
 date: 2026-11-20
+lastmod: 2026-12-18
 tags: ["Site Building"]
 summary: Hugo counts words by whitespace, so 1700 Chinese characters count as 95 words and reading time always reads one minute.
 ---
@@ -13,7 +14,7 @@ PaperMod's "N min read" showed "1 min" for three posts in a row — including a 
 Hugo counts words by **whitespace**. Chinese has none between characters, so:
 
 - 1700 Chinese characters → `.WordCount` ≈ **95**
-- 95 / 350 ≈ 0.27 → rounds to 1 minute
+- 95 / 500 ≈ 0.19 → still rounds up to 1 minute
 
 It affects more than reading time: `.Summary` truncation and `related` scoring use the same number.
 
@@ -25,7 +26,7 @@ One line in the site config:
 hasCJKLanguage = true
 ```
 
-Hugo then counts CJK characters individually; the same post reports ~1700, and reading time comes out right (350 characters/min for Chinese, 200 words/min for English):
+Hugo then counts CJK characters individually; the same post reports ~1700, and reading time comes out right: the built-in `.ReadingTime` uses 500 words per minute rounded up (1700 characters → 4 minutes), and PaperMod reads it directly. Only override the template if you want a different pace — say 350 characters/min for Chinese and 200 words/min for English:
 
 ```go
 {{ $cpm := 200 }}

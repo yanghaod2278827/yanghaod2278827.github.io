@@ -2,6 +2,7 @@
 title: "/init 到底在哪个目录跑？"
 slug: init-and-cwd-tracking
 date: 2026-12-07T10:30:00+08:00
+lastmod: 2026-12-18
 tags: ["Claude Code"]
 categories: ["工具"]
 cover:
@@ -65,7 +66,7 @@ summary: 在 home 启动的会话里 cd 到项目目录敲 /init，它改的仍�
 
 ## 7 判据
 
-`/init` 认的不是你「现在 cd 到哪」，而是「这个会话的工作目录是什么」。判断方法只有一条：看 `pwd`，或者看有没有 `Shell cwd was reset to ...`。
+`/init` 认的不是你「现在 cd 到哪」，而是「这个会话的工作目录是什么」。判断方法只有一条：看 `pwd`，或者看有没有 `Shell cwd was reset to ...`。至于项目规则该不该写、什么时候写，见[项目不是文件夹堆](/posts/2026/11/project-standardization-reuse-linkage/)的「/init 的时机」一节。
 
 ## 参考文献
 

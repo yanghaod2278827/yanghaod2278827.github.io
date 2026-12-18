@@ -2,7 +2,7 @@
 title: 豆瓣 10 分、IMDb 10 分、Letterboxd 5 分：三套评分怎么放进一张表
 slug: media-rating-scales
 date: 2026-12-10T10:45:00+08:00
-lastmod: 2026-12-10
+lastmod: 2026-12-18
 tags: ["建站", "数据核验"]
 categories: ["建站"]
 cover:
@@ -52,7 +52,7 @@ summary: 影视榜单页同时显示豆瓣、IMDb 与 Letterboxd 评分，但三
 2. 取不到时，用「片名 + 年份」查 TMDB，只接受标题匹配或唯一结果；
 3. Letterboxd 走 `https://letterboxd.com/tmdb/<id>/`（302 到 `/film/<slug>/`），解析 JSON-LD 里的 `aggregateRating.ratingValue / ratingCount`。
 
-缓存分两层：评分 7 天、TMDB id 30 天。这样每天重跑不会反复打 Letterboxd，也不会因为一次 404 把已有评分擦掉。抓取链路与失败策略见[静态站点的数据从哪来](/posts/2026/11/static-site-data-pipeline/)；本文只讨论拿到数据之后的对齐与展示。
+缓存分两层：评分 7 天、TMDB id 30 天。这样每天重跑不会反复打 Letterboxd，也不会因为一次 404 把已有评分擦掉。抓取链路与失败策略见[静态站点的数据从哪来](/posts/2026/11/static-site-data-pipeline/)；旧条目的评分/短评被改过怎么发现，见[改了十年前的豆瓣短评](/posts/2026/12/douban-edit-detection/)；本文只讨论拿到数据之后的对齐与展示。
 
 ## 5 缺失：留空，不写 0
 

@@ -2,6 +2,7 @@
 title: gallery-dl 的两种静默失败：全空与挂死
 slug: gallery-dl-silent-failures
 date: 2026-12-06T12:10:00+08:00
+lastmod: 2026-12-18
 tags: ["网页抓取", "数据核验"]
 categories: ["工具"]
 cover:
@@ -41,7 +42,7 @@ gallery-dl --cookies <cookies.txt> \
   --range 1-3 -j "https://x.com/id:<uid>/media"
 ```
 
-输出里出现 `"error": "HttpError"` 且指向 `ondemand.s.*.js`，就是库失效，不是账号没更新。
+输出里出现 `"error": "HttpError"` 且指向 `ondemand.s.*.js`，就是库失效，不是账号没更新。（`--proxy` 是当时代理模式的写法；2026-12-12 起本机改为 VPN 全局直连，直连时去掉该参数即可。）
 
 修法是升级：
 
