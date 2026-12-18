@@ -1,8 +1,8 @@
 ---
-title: Should you compact at half the window? I measured 90 days of my own usage
+title: When should you compact? I analyzed my own transcripts
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-17
+lastmod: 2026-12-18
 tags: ["Claude Code", "Data Verification"]
 categories: ["Tools"]
 cover:
