@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 09:18",
+ "updated": "2026-12-20 09:11",
  "weeks": [
   {
    "key": "prev",
@@ -363,20 +363,6 @@
        "url": "https://www.justwatch.com/us/movie/alan-jackson-the-last-show",
        "date": "2026-12-08",
        "kind": "movie"
-      },
-      {
-       "cn": "Fortnite: Big Screen Showdown",
-       "title": "Fortnite: Big Screen Showdown",
-       "season": 0,
-       "episode": 0,
-       "badge": "电影上线",
-       "platforms": [
-        "Disney+"
-       ],
-       "ep_name": "",
-       "url": "https://www.justwatch.com/us/movie/fortnite-big-screen-showdown",
-       "date": "2026-12-08",
-       "kind": "movie"
       }
      ]
     },
@@ -411,6 +397,62 @@
        ],
        "ep_name": "第 16 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 13,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 13 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 14,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 14 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 15,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 15 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-09",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 16,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 16 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
        "date": "2026-12-09",
        "kind": "tv"
       },
@@ -521,34 +563,6 @@
        ],
        "ep_name": "第 17 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "TIMBERLAKE",
-       "title": "TIMBERLAKE",
-       "season": 1,
-       "episode": 1,
-       "badge": "新剧首播",
-       "platforms": [
-        "Apple TV+"
-       ],
-       "ep_name": "大贾斯汀，小贾斯汀",
-       "url": "https://www.justwatch.com/us/tv-show/timberlake",
-       "date": "2026-12-10",
-       "kind": "tv"
-      },
-      {
-       "cn": "TIMBERLAKE",
-       "title": "TIMBERLAKE",
-       "season": 1,
-       "episode": 2,
-       "badge": "",
-       "platforms": [
-        "Apple TV+"
-       ],
-       "ep_name": "情有可原",
-       "url": "https://www.justwatch.com/us/tv-show/timberlake",
        "date": "2026-12-10",
        "kind": "tv"
       },
@@ -694,6 +708,34 @@
        "kind": "tv"
       },
       {
+       "cn": "贾斯汀",
+       "title": "TIMBERLAKE",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "大贾斯汀，小贾斯汀",
+       "url": "https://movie.douban.com/subject/39073767/",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
+       "cn": "贾斯汀",
+       "title": "TIMBERLAKE",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "情有可原",
+       "url": "https://movie.douban.com/subject/39073767/",
+       "date": "2026-12-10",
+       "kind": "tv"
+      },
+      {
        "cn": "鬼屋欢乐送",
        "title": "Ghosts",
        "season": 6,
@@ -768,6 +810,36 @@
        ],
        "ep_name": "第 18 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Hulu",
+        "Netflix"
+       ],
+       "ep_name": "承受极大诅咒重担",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
+       "date": "2026-12-11",
+       "kind": "tv"
+      },
+      {
+       "cn": "Percy Jackson and the Olympians",
+       "title": "Percy Jackson and the Olympians",
+       "season": 3,
+       "episode": 8,
+       "badge": "季终",
+       "platforms": [
+        "Hulu",
+        "Netflix"
+       ],
+       "ep_name": "众神投票决定生死",
+       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians",
        "date": "2026-12-11",
        "kind": "tv"
       },
@@ -1161,6 +1233,20 @@
        "kind": "tv"
       },
       {
+       "cn": "名侦探柯南",
+       "title": "명탐정 코난",
+       "season": 1,
+       "episode": 1223,
+       "badge": "",
+       "platforms": [
+        "Watcha"
+       ],
+       "ep_name": "—来自江户川柯南的挑战书— 三十一岛的杀人（发生）",
+       "url": "https://www.themoviedb.org/tv/30983?language=zh-CN",
+       "date": "2026-12-12",
+       "kind": "tv"
+      },
+      {
        "cn": "文武",
        "title": "문무",
        "season": 1,
@@ -1379,6 +1465,22 @@
        ],
        "ep_name": "革命万岁",
        "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
+       "date": "2026-12-13",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://movie.douban.com/subject/34834934/",
        "date": "2026-12-13",
        "kind": "tv"
       },
@@ -1757,6 +1859,62 @@
        "kind": "tv"
       },
       {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 17,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 17 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 18,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 18 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 19,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 19 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 20,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 20 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-16",
+       "kind": "tv"
+      },
+      {
        "cn": "大逃脱",
        "title": "대탈출",
        "season": 6,
@@ -1880,20 +2038,6 @@
        "kind": "tv"
       },
       {
-       "cn": "TIMBERLAKE",
-       "title": "TIMBERLAKE",
-       "season": 1,
-       "episode": 3,
-       "badge": "",
-       "platforms": [
-        "Apple TV+"
-       ],
-       "ep_name": "丛林之王",
-       "url": "https://www.justwatch.com/us/tv-show/timberlake",
-       "date": "2026-12-17",
-       "kind": "tv"
-      },
-      {
        "cn": "刑侦12",
        "title": "12 12 12",
        "season": 1,
@@ -1904,6 +2048,118 @@
        ],
        "ep_name": "同道中人",
        "url": "https://www.themoviedb.org/tv/284763?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "国民Quiz",
+       "title": "Quiztopia",
+       "season": 1,
+       "episode": 8,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.themoviedb.org/tv/283220?language=zh-CN",
        "date": "2026-12-17",
        "kind": "tv"
       },
@@ -2061,6 +2317,132 @@
        "url": "https://www.justwatch.com/us/tv-show/ted-the-animated-series",
        "date": "2026-12-17",
        "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "谜藏真相",
+       "title": "Hide and See!",
+       "season": 1,
+       "episode": 8,
+       "badge": "季终",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.themoviedb.org/tv/320759?language=zh-CN",
+       "date": "2026-12-17",
+       "kind": "tv"
+      },
+      {
+       "cn": "贾斯汀",
+       "title": "TIMBERLAKE",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "丛林之王",
+       "url": "https://movie.douban.com/subject/39073767/",
+       "date": "2026-12-17",
+       "kind": "tv"
       }
      ]
     },
@@ -2214,7 +2596,21 @@
        "kind": "tv"
       },
       {
-       "cn": "Crappy Birthday to You",
+       "cn": "When the world stands still",
+       "title": "When the world stands still",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "",
+       "url": "https://www.justwatch.com/us/movie/when-the-world-stands-still",
+       "date": "2026-12-18",
+       "kind": "movie"
+      },
+      {
+       "cn": "生日不快乐",
        "title": "Crappy Birthday to You",
        "season": 0,
        "episode": 0,
@@ -2223,7 +2619,7 @@
         "Netflix"
        ],
        "ep_name": "",
-       "url": "https://www.justwatch.com/us/movie/crappy-birthday-to-you",
+       "url": "https://www.themoviedb.org/movie/1619544?language=zh-CN",
        "date": "2026-12-18",
        "kind": "movie"
       }
@@ -2233,7 +2629,7 @@
      "date": "2026-12-19",
      "weekday": "周六",
      "weekday_en": "Sat",
-     "is_today": true,
+     "is_today": false,
      "items": [
       {
        "cn": "Dil Ki Bewafaiyaan",
@@ -2246,6 +2642,20 @@
        ],
        "ep_name": "第 26 集",
        "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-19",
+       "kind": "tv"
+      },
+      {
+       "cn": "名侦探柯南",
+       "title": "명탐정 코난",
+       "season": 1,
+       "episode": 1224,
+       "badge": "",
+       "platforms": [
+        "Watcha"
+       ],
+       "ep_name": "第 1224 集",
+       "url": "https://www.themoviedb.org/tv/30983?language=zh-CN",
        "date": "2026-12-19",
        "kind": "tv"
       },
@@ -2274,7 +2684,7 @@
        "platforms": [
         "Rakuten Viki"
        ],
-       "ep_name": "第 7 集",
+       "ep_name": "宣战",
        "url": "https://www.themoviedb.org/tv/293142?language=zh-CN",
        "date": "2026-12-19",
        "kind": "tv"
@@ -2341,7 +2751,7 @@
      "date": "2026-12-20",
      "weekday": "周日",
      "weekday_en": "Sun",
-     "is_today": false,
+     "is_today": true,
      "items": [
       {
        "cn": "和没有信徒的女神大人一起攻略异世界",
@@ -2426,6 +2836,22 @@
        ],
        "ep_name": "第 8 集",
        "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://movie.douban.com/subject/34834934/",
        "date": "2026-12-20",
        "kind": "tv"
       },
@@ -2555,20 +2981,6 @@
        "kind": "tv"
       },
       {
-       "cn": "TIMBERLAKE",
-       "title": "TIMBERLAKE",
-       "season": 1,
-       "episode": 4,
-       "badge": "季终",
-       "platforms": [
-        "Apple TV+"
-       ],
-       "ep_name": "第 4 集",
-       "url": "https://www.justwatch.com/us/tv-show/timberlake",
-       "date": "2026-12-22",
-       "kind": "tv"
-      },
-      {
        "cn": "一杆入魂 第一季",
        "title": "Stick",
        "season": 2,
@@ -2640,6 +3052,20 @@
        "url": "https://www.themoviedb.org/tv/329190?language=zh-CN",
        "date": "2026-12-22",
        "kind": "tv"
+      },
+      {
+       "cn": "贾斯汀",
+       "title": "TIMBERLAKE",
+       "season": 1,
+       "episode": 4,
+       "badge": "季终",
+       "platforms": [
+        "Apple TV+"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://movie.douban.com/subject/39073767/",
+       "date": "2026-12-22",
+       "kind": "tv"
       }
      ]
     },
@@ -2649,6 +3075,62 @@
      "weekday_en": "Wed",
      "is_today": false,
      "items": [
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 21,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 21 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 22,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 22 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 23,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 23 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-23",
+       "kind": "tv"
+      },
+      {
+       "cn": "Mr & Mrs Office",
+       "title": "Mr & Mrs Office",
+       "season": 1,
+       "episode": 24,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 24 集",
+       "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
+       "date": "2026-12-23",
+       "kind": "tv"
+      },
       {
        "cn": "妈妈发疯了",
        "title": "엄마가 미쳤어요",
@@ -2803,6 +3285,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "名侦探柯南",
+       "title": "명탐정 코난",
+       "season": 1,
+       "episode": 1225,
+       "badge": "季终",
+       "platforms": [
+        "Watcha"
+       ],
+       "ep_name": "第 1225 集",
+       "url": "https://www.themoviedb.org/tv/30983?language=zh-CN",
+       "date": "2026-12-26",
+       "kind": "tv"
+      },
+      {
        "cn": "文武",
        "title": "문무",
        "season": 1,
@@ -2955,6 +3451,22 @@
        "kind": "tv"
       },
       {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2026-12-27",
+       "kind": "tv"
+      },
+      {
        "cn": "龙珠超：比鲁斯",
        "title": "Dragon Ball Super: Beerus",
        "season": 1,
@@ -2974,21 +3486,9 @@
   }
  ],
  "unresolved": [
-  "FROM",
-  "The Body",
-  "Yellowjackets",
-  "Percy Jackson and the Olympians",
-  "Black Doves",
-  "The Hunting Wives",
-  "Trinity",
-  "The Altruists",
   "The Story Untold",
   "Vida",
   "My Sibling's Romance",
-  "로스트10",
-  "명탐정 코난",
-  "Hide and See!",
-  "Quiztopia",
   "Seveso: The Dioxin Disaster",
   "Who Knew a Card Could Do This?",
   "Sinui Guseul",
@@ -2998,11 +3498,10 @@
   "One for All, All for Murder",
   "직장인대호",
   "심기 : 더블 셔플",
+  "스피드퀸",
   "책책책! 책을 읽읍시다 리턴즈",
   "어른왕자",
   "동절기",
-  "산독기 프로젝트",
-  "미스틱: 내일의 스타를 조각하다",
-  "내 아내의 속사정"
+  "미스틱: 내일의 스타를 조각하다"
  ]
 }
