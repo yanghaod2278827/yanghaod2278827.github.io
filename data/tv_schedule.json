@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 09:52",
+ "updated": "2026-12-22 09:11",
  "weeks": [
   {
    "key": "prev",
@@ -59,20 +59,6 @@
        "kind": "tv"
       },
       {
-       "cn": "圣丹尼斯医院",
-       "title": "St. Denis Medical",
-       "season": 3,
-       "episode": 6,
-       "badge": "",
-       "platforms": [
-        "Peacock"
-       ],
-       "ep_name": "第 6 集",
-       "url": "https://www.themoviedb.org/tv/251941?language=zh-CN",
-       "date": "2026-12-14",
-       "kind": "tv"
-      },
-      {
        "cn": "妈妈发疯了",
        "title": "엄마가 미쳤어요",
        "season": 1,
@@ -112,6 +98,20 @@
        ],
        "ep_name": "第 12 集",
        "url": "https://www.themoviedb.org/tv/313738?language=zh-CN",
+       "date": "2026-12-14",
+       "kind": "tv"
+      },
+      {
+       "cn": "神探科莫兰",
+       "title": "Strike",
+       "season": 7,
+       "episode": 4,
+       "badge": "",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "第 4 集",
+       "url": "https://www.themoviedb.org/tv/72748?language=zh-CN",
        "date": "2026-12-14",
        "kind": "tv"
       },
@@ -162,6 +162,21 @@
        ],
        "ep_name": "第 2 集",
        "url": "https://www.justwatch.com/us/tv-show/men-v-food",
+       "date": "2026-12-15",
+       "kind": "tv"
+      },
+      {
+       "cn": "一杆入魂 第一季",
+       "title": "Stick",
+       "season": 2,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Apple TV+",
+        "Prime Video"
+       ],
+       "ep_name": "快果岭 不留球",
+       "url": "https://movie.douban.com/subject/36809268/",
        "date": "2026-12-15",
        "kind": "tv"
       },
@@ -239,18 +254,18 @@
        "kind": "tv"
       },
       {
-       "cn": "The Champs",
-       "title": "The Champs",
-       "season": 0,
-       "episode": 0,
-       "badge": "电影上线",
+       "cn": "神探科莫兰",
+       "title": "Strike",
+       "season": 7,
+       "episode": 5,
+       "badge": "季终",
        "platforms": [
-        "Netflix"
+        "HBO Max"
        ],
-       "ep_name": "",
-       "url": "https://www.justwatch.com/us/movie/the-champs",
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/72748?language=zh-CN",
        "date": "2026-12-15",
-       "kind": "movie"
+       "kind": "tv"
       },
       {
        "cn": "True to the Game: Quadir's Redemption",
@@ -283,7 +298,7 @@
        "platforms": [
         "Watcha"
        ],
-       "ep_name": "第 11 集",
+       "ep_name": "希望你不知道的秘密",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
        "date": "2026-12-16",
        "kind": "tv"
@@ -462,7 +477,7 @@
        "platforms": [
         "Watcha"
        ],
-       "ep_name": "第 12 集",
+       "ep_name": "因为相爱必须守护的东西",
        "url": "https://www.themoviedb.org/tv/326975?language=zh-CN",
        "date": "2026-12-17",
        "kind": "tv"
@@ -659,7 +674,7 @@
        "platforms": [
         "Peacock"
        ],
-       "ep_name": "你说你想要一场革命",
+       "ep_name": "你说要革命",
        "url": "https://www.justwatch.com/us/tv-show/ted-the-animated-series",
        "date": "2026-12-17",
        "kind": "tv"
@@ -673,7 +688,7 @@
        "platforms": [
         "Peacock"
        ],
-       "ep_name": "混蛋",
+       "ep_name": "蠢蛋当道",
        "url": "https://www.justwatch.com/us/tv-show/ted-the-animated-series",
        "date": "2026-12-17",
        "kind": "tv"
@@ -687,7 +702,7 @@
        "platforms": [
         "Peacock"
        ],
-       "ep_name": "一个明星的饱嗝",
+       "ep_name": "巨星打个嗝",
        "url": "https://www.justwatch.com/us/tv-show/ted-the-animated-series",
        "date": "2026-12-17",
        "kind": "tv"
@@ -701,7 +716,7 @@
        "platforms": [
         "Peacock"
        ],
-       "ep_name": "老爸的草",
+       "ep_name": "老爸与大麻",
        "url": "https://www.justwatch.com/us/tv-show/ted-the-animated-series",
        "date": "2026-12-17",
        "kind": "tv"
@@ -753,11 +768,11 @@
        "title": "ted: the animated series",
        "season": 1,
        "episode": 8,
-       "badge": "季终",
+       "badge": "",
        "platforms": [
         "Peacock"
        ],
-       "ep_name": "熊的圣诞",
+       "ep_name": "熊诞快乐",
        "url": "https://www.justwatch.com/us/tv-show/ted-the-animated-series",
        "date": "2026-12-17",
        "kind": "tv"
@@ -997,6 +1012,20 @@
        "kind": "tv"
       },
       {
+       "cn": "游戏卡还能这样?",
+       "title": "Who Knew a Card Could Do This?",
+       "season": 1,
+       "episode": 1,
+       "badge": "新剧首播",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "第 1 集",
+       "url": "https://www.themoviedb.org/tv/344555?language=zh-CN",
+       "date": "2026-12-18",
+       "kind": "tv"
+      },
+      {
        "cn": "药屋少女的呢喃",
        "title": "Kusuriya no hitorigoto",
        "season": 1,
@@ -1011,21 +1040,22 @@
        "kind": "tv"
       },
       {
-       "cn": "装备我最强",
-       "title": "Overgeared",
-       "season": 1,
-       "episode": 12,
+       "cn": "造雨人",
+       "title": "The Rainmaker",
+       "season": 2,
+       "episode": 10,
        "badge": "季终",
        "platforms": [
-        "Crunchyroll"
+        "Peacock",
+        "Prime Video"
        ],
-       "ep_name": "第 12 集",
-       "url": "https://www.themoviedb.org/tv/324502?language=zh-CN",
+       "ep_name": "第 10 集",
+       "url": "https://movie.douban.com/subject/26894483/",
        "date": "2026-12-18",
        "kind": "tv"
       },
       {
-       "cn": "When the world stands still",
+       "cn": "当世界静止时",
        "title": "When the world stands still",
        "season": 0,
        "episode": 0,
@@ -1034,7 +1064,7 @@
         "Disney+"
        ],
        "ep_name": "",
-       "url": "https://www.justwatch.com/us/movie/when-the-world-stands-still",
+       "url": "https://www.themoviedb.org/movie/1861774?language=zh-CN",
        "date": "2026-12-18",
        "kind": "movie"
       },
@@ -1065,7 +1095,7 @@
        "title": "Dil Ki Bewafaiyaan",
        "season": 1,
        "episode": 26,
-       "badge": "季终",
+       "badge": "",
        "platforms": [
         "Hulu"
        ],
@@ -1161,6 +1191,20 @@
        "kind": "tv"
       },
       {
+       "cn": "神之珠",
+       "title": "Sinui Guseul",
+       "season": 1,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+       "date": "2026-12-19",
+       "kind": "tv"
+      },
+      {
        "cn": "黑色五叶草",
        "title": "Black Clover",
        "season": 2,
@@ -1182,6 +1226,20 @@
      "weekday_en": "Sun",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 27,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 27 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
       {
        "cn": "和没有信徒的女神大人一起攻略异世界",
        "title": "Full Clearing Another World Under a Goddess with Zero Believers",
@@ -1241,6 +1299,64 @@
        "kind": "tv"
       },
       {
+       "cn": "神之珠",
+       "title": "Sinui Guseul",
+       "season": 1,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
+      {
+       "cn": "辛普森一家",
+       "title": "The Simpsons",
+       "season": 38,
+       "episode": 12,
+       "badge": "",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "冒犯敢死队",
+       "url": "https://www.themoviedb.org/tv/456?language=zh-CN",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
+      {
+       "cn": "镀金时代",
+       "title": "The Gilded Age",
+       "season": 4,
+       "episode": 8,
+       "badge": "季终",
+       "platforms": [
+        "HBO Max"
+       ],
+       "ep_name": "打破玻璃",
+       "url": "https://www.themoviedb.org/tv/81723?language=zh-CN",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 5,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 5 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2026-12-20",
+       "kind": "tv"
+      },
+      {
        "cn": "龙珠超：比鲁斯",
        "title": "Dragon Ball Super: Beerus",
        "season": 1,
@@ -1269,7 +1385,7 @@
      "date": "2026-12-21",
      "weekday": "周一",
      "weekday_en": "Mon",
-     "is_today": true,
+     "is_today": false,
      "items": [
       {
        "cn": "90 Day: Florida",
@@ -1286,6 +1402,20 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 28,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 28 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-21",
+       "kind": "tv"
+      },
+      {
        "cn": "信号",
        "title": "시그널",
        "season": 2,
@@ -1298,20 +1428,6 @@
        ],
        "ep_name": "第 6 集",
        "url": "https://www.themoviedb.org/tv/64840?language=zh-CN",
-       "date": "2026-12-21",
-       "kind": "tv"
-      },
-      {
-       "cn": "圣丹尼斯医院",
-       "title": "St. Denis Medical",
-       "season": 3,
-       "episode": 7,
-       "badge": "",
-       "platforms": [
-        "Peacock"
-       ],
-       "ep_name": "第 7 集",
-       "url": "https://www.themoviedb.org/tv/251941?language=zh-CN",
        "date": "2026-12-21",
        "kind": "tv"
       },
@@ -1343,6 +1459,20 @@
        "url": "https://www.themoviedb.org/tv/291334?language=zh-CN",
        "date": "2026-12-21",
        "kind": "tv"
+      },
+      {
+       "cn": "体坛秘史：巨人队逆转胜",
+       "title": "Untold: One Giant Upset",
+       "season": 0,
+       "episode": 0,
+       "badge": "电影上线",
+       "platforms": [
+        "Netflix"
+       ],
+       "ep_name": "",
+       "url": "https://www.themoviedb.org/movie/1827575?language=zh-CN",
+       "date": "2026-12-21",
+       "kind": "movie"
       }
      ]
     },
@@ -1350,8 +1480,22 @@
      "date": "2026-12-22",
      "weekday": "周二",
      "weekday_en": "Tue",
-     "is_today": false,
+     "is_today": true,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 29,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 29 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-22",
+       "kind": "tv"
+      },
       {
        "cn": "Men v Food",
        "title": "Men v Food",
@@ -1363,6 +1507,21 @@
        ],
        "ep_name": "第 3 集",
        "url": "https://www.justwatch.com/us/tv-show/men-v-food",
+       "date": "2026-12-22",
+       "kind": "tv"
+      },
+      {
+       "cn": "一杆入魂 第一季",
+       "title": "Stick",
+       "season": 2,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Apple TV+",
+        "Prime Video"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://movie.douban.com/subject/36809268/",
        "date": "2026-12-22",
        "kind": "tv"
       },
@@ -1447,6 +1606,20 @@
      "weekday_en": "Wed",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 30,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 30 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-23",
+       "kind": "tv"
+      },
       {
        "cn": "Mr & Mrs Office",
        "title": "Mr & Mrs Office",
@@ -1541,6 +1714,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 31,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 31 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-24",
+       "kind": "tv"
+      },
+      {
        "cn": "刑侦12",
        "title": "12 12 12",
        "season": 1,
@@ -1606,6 +1793,20 @@
      "is_today": false,
      "items": [
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 32,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 32 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-25",
+       "kind": "tv"
+      },
+      {
        "cn": "妈妈发疯了",
        "title": "엄마가 미쳤어요",
        "season": 1,
@@ -1647,6 +1848,20 @@
        "url": "https://www.themoviedb.org/tv/65282?language=zh-CN",
        "date": "2026-12-25",
        "kind": "tv"
+      },
+      {
+       "cn": "游戏卡还能这样?",
+       "title": "Who Knew a Card Could Do This?",
+       "season": 1,
+       "episode": 2,
+       "badge": "",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "第 2 集",
+       "url": "https://www.themoviedb.org/tv/344555?language=zh-CN",
+       "date": "2026-12-25",
+       "kind": "tv"
       }
      ]
     },
@@ -1656,6 +1871,20 @@
      "weekday_en": "Sat",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 33,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 33 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-26",
+       "kind": "tv"
+      },
       {
        "cn": "名侦探柯南",
        "title": "명탐정 코난",
@@ -1729,6 +1958,20 @@
        "kind": "tv"
       },
       {
+       "cn": "神之珠",
+       "title": "Sinui Guseul",
+       "season": 1,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+       "date": "2026-12-26",
+       "kind": "tv"
+      },
+      {
        "cn": "黑色五叶草",
        "title": "Black Clover",
        "season": 2,
@@ -1750,6 +1993,20 @@
      "weekday_en": "Sun",
      "is_today": false,
      "items": [
+      {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 34,
+       "badge": "",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 34 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-27",
+       "kind": "tv"
+      },
       {
        "cn": "和没有信徒的女神大人一起攻略异世界",
        "title": "Full Clearing Another World Under a Goddess with Zero Believers",
@@ -1809,6 +2066,50 @@
        "kind": "tv"
       },
       {
+       "cn": "神之珠",
+       "title": "Sinui Guseul",
+       "season": 1,
+       "episode": 8,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 8 集",
+       "url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+       "date": "2026-12-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "辛普森一家",
+       "title": "The Simpsons",
+       "season": 38,
+       "episode": 13,
+       "badge": "",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "两杆大烟枪和一个蠢旁白",
+       "url": "https://www.themoviedb.org/tv/456?language=zh-CN",
+       "date": "2026-12-27",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 6,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 6 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2026-12-27",
+       "kind": "tv"
+      },
+      {
        "cn": "龙珠超：比鲁斯",
        "title": "Dragon Ball Super: Beerus",
        "season": 1,
@@ -1854,6 +2155,20 @@
        "kind": "tv"
       },
       {
+       "cn": "Dil Ki Bewafaiyaan",
+       "title": "Dil Ki Bewafaiyaan",
+       "season": 1,
+       "episode": 35,
+       "badge": "季终",
+       "platforms": [
+        "Hulu"
+       ],
+       "ep_name": "第 35 集",
+       "url": "https://www.justwatch.com/us/tv-show/dil-ki-bewafaiyaan",
+       "date": "2026-12-28",
+       "kind": "tv"
+      },
+      {
        "cn": "信号",
        "title": "시그널",
        "season": 2,
@@ -1892,6 +2207,21 @@
      "weekday_en": "Tue",
      "is_today": false,
      "items": [
+      {
+       "cn": "一杆入魂 第一季",
+       "title": "Stick",
+       "season": 2,
+       "episode": 10,
+       "badge": "季终",
+       "platforms": [
+        "Apple TV+",
+        "Prime Video"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://movie.douban.com/subject/36809268/",
+       "date": "2026-12-29",
+       "kind": "tv"
+      },
       {
        "cn": "坏猴子",
        "title": "Bad Monkey",
@@ -2087,6 +2417,20 @@
        "url": "https://www.themoviedb.org/tv/65282?language=zh-CN",
        "date": "2027-01-01",
        "kind": "tv"
+      },
+      {
+       "cn": "游戏卡还能这样?",
+       "title": "Who Knew a Card Could Do This?",
+       "season": 1,
+       "episode": 3,
+       "badge": "",
+       "platforms": [
+        "Disney+"
+       ],
+       "ep_name": "第 3 集",
+       "url": "https://www.themoviedb.org/tv/344555?language=zh-CN",
+       "date": "2027-01-01",
+       "kind": "tv"
       }
      ]
     },
@@ -2123,6 +2467,20 @@
        ],
        "ep_name": "第 44 集",
        "url": "https://www.themoviedb.org/tv/310326?language=zh-CN",
+       "date": "2027-01-02",
+       "kind": "tv"
+      },
+      {
+       "cn": "神之珠",
+       "title": "Sinui Guseul",
+       "season": 1,
+       "episode": 9,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 9 集",
+       "url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
        "date": "2027-01-02",
        "kind": "tv"
       },
@@ -2193,6 +2551,36 @@
        "kind": "tv"
       },
       {
+       "cn": "神之珠",
+       "title": "Sinui Guseul",
+       "season": 1,
+       "episode": 10,
+       "badge": "",
+       "platforms": [
+        "Prime Video"
+       ],
+       "ep_name": "第 10 集",
+       "url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+       "date": "2027-01-03",
+       "kind": "tv"
+      },
+      {
+       "cn": "黄蜂",
+       "title": "Yellowjackets",
+       "season": 4,
+       "episode": 7,
+       "badge": "",
+       "platforms": [
+        "Netflix",
+        "Paramount+",
+        "Prime Video"
+       ],
+       "ep_name": "第 7 集",
+       "url": "https://movie.douban.com/subject/34834934/",
+       "date": "2027-01-03",
+       "kind": "tv"
+      },
+      {
        "cn": "龙珠超：比鲁斯",
        "title": "Dragon Ball Super: Beerus",
        "season": 1,
@@ -2212,39 +2600,9 @@
   }
  ],
  "unresolved": [
-  "FROM",
-  "Percy Jackson and the Olympians",
-  "The Body",
-  "Yellowjackets",
-  "The Hunting Wives",
-  "Black Doves",
-  "Trinity",
-  "Pride and Prejudice",
-  "The Altruists",
-  "The Diplomat",
-  "The Gilded Age",
-  "Abbott Elementary",
-  "Strike",
-  "South Park",
-  "War",
-  "VisionQuest",
-  "The Simpsons",
-  "Grey's Anatomy",
-  "The Bear",
-  "Loki",
-  "Pokémon",
-  "Blade Runner 2099",
-  "The Story of Film: An Odyssey",
-  "The Lord of the Rings: The Rings of Power",
-  "Stick",
-  "The Rainmaker",
   "The Story Untold",
   "Vida",
   "My Sibling's Romance",
-  "Seveso: The Dioxin Disaster",
-  "Who Knew a Card Could Do This?",
-  "Sinui Guseul",
-  "Dhai Chaal",
   "Hate Me Love Me",
   "Loveless Heroine",
   "One for All, All for Murder",
