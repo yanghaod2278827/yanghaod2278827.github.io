@@ -3,6 +3,7 @@
   "sources": [
     "douban",
     "github",
+    "bilibili",
     "douyin",
     "site"
   ],
@@ -104,7 +105,29 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
+    },
+    {
+      "title": "Six Maths Essentials",
+      "film": "Six Maths Essentials",
+      "text": "",
+      "link": "https://www.douban.com/people/122411510/status/10260342603/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-18 01:15",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "复仇者联盟5 Avengers: Doomsday‎ (2026)",
+      "film": "复仇者联盟5 Avengers: Doomsday‎ (2026)",
+      "text": "我竟然感觉还行，逻辑完全自洽。从多元宇宙角度去编剧，其实可以一直写下去，就像《瑞克和莫蒂》，死亡...",
+      "link": "https://www.douban.com/people/122411510/status/10260336280/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-18 01:13",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
     },
     {
       "title": "更新：ASR 没有\"最好\"的引擎：把快、准、术语和时戳拆给四个模型",
@@ -217,15 +240,37 @@
       "count": 1
     },
     {
-      "title": "复仇者联盟5",
-      "film": "",
-      "text": "我竟然感觉还行，逻辑完全自洽。从多元宇宙角度去编剧，其实可以一直写下去，就像《瑞克和莫蒂》，死亡变得没意义，逻辑自洽才是难点。但世界观塑造还是感觉不够细，不同宇宙的差异化没做出来。主角团注定无法成功，因为反派有道德制高点。或者说反派才是主角，不重要。要能编成《瑞克和莫蒂》那种，我愿意看，但现在还有差距。这种本子，最难的是，如何讲一个哲学意义出来，这一部显然没做到。一句话可以概括：《瑞克和莫蒂》是范本。及格商业特效电影，但没有什么惊艳的地方。",
-      "link": "https://movie.douban.com/subject/36011202/",
-      "date": "2026-12-18",
+      "title": "瑞克和莫蒂 第十季 Rick and Morty Season 10‎ (2027)",
+      "film": "瑞克和莫蒂 第十季 Rick and Morty Season 10‎ (2027)",
+      "text": "",
+      "link": "https://www.douban.com/people/122411510/status/10253392917/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-16 23:40",
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
+    },
+    {
+      "title": "瑞克和莫蒂 第十二季 Rick and Morty Season 12‎ (2029)",
+      "film": "瑞克和莫蒂 第十二季 Rick and Morty Season 12‎ (2029)",
+      "text": "",
+      "link": "https://www.douban.com/people/122411510/status/10253388254/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-16 23:40",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "claude-statusline",
+      "film": "",
+      "text": "",
+      "link": "https://github.com/yanghaod2278827/claude-statusline/compare/1b31d0486e...b4932d629c",
+      "date": "2026-12-15 15:48",
+      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
+      "source": "github",
+      "source_label": "GitHub",
+      "count": 1
     },
     {
       "title": "重新评价：银翼杀手",
@@ -236,7 +281,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "可能的爱 가능한 사랑‎ (2026)",
@@ -250,17 +295,6 @@
       "count": 1
     },
     {
-      "title": "yanghaod2278827",
-      "film": "",
-      "text": "",
-      "link": "https://github.com/yanghaod2278827/yanghaod2278827/compare/c283926ca6...88da853c16",
-      "date": "2026-12-04 18:52",
-      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
-      "source": "github",
-      "source_label": "GitHub",
-      "count": 1
-    },
-    {
       "title": "重新评价：接近终点",
       "film": "",
       "text": "补了 4 星；短评有改动",
@@ -269,7 +303,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "接近终点 Sirât‎ (2025)",
@@ -302,7 +336,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "重新评价：老无所依",
@@ -313,7 +347,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "重新评价：盗梦空间",
@@ -324,7 +358,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "重新评价：笑傲江湖",
@@ -335,7 +369,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "重新评价：血迷宫",
@@ -346,7 +380,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "重新评价：碧海蓝天",
@@ -357,24 +391,13 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 2
+      "count": 1
     },
     {
       "title": "重新评价：钢的琴",
       "film": "",
       "text": "2026.7.12 影展重看，更新了短评，现评 4 星",
       "link": "https://movie.douban.com/subject/4876722/",
-      "date": "2026-11-21 10:02",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 2
-    },
-    {
-      "title": "重新评价：记忆碎片",
-      "film": "",
-      "text": "20260613 厦门海上世界重温，更新了短评，现评 4 星",
-      "link": "https://movie.douban.com/subject/1304447/",
       "date": "2026-11-21 10:02",
       "image": "",
       "source": "douban",
@@ -415,36 +438,14 @@
       "count": 1
     },
     {
-      "title": "将军号 The General‎ (1926)",
-      "film": "将军号 The General‎ (1926)",
-      "text": "2026 金鸡：火车调度和剧情完美融合，各种搞笑且不尬的桥段，很经典。很难得的大场面和火车上的动作戏。",
-      "link": "https://www.douban.com/people/122411510/status/10081551634/?_spm_id=MTIyNDExNTEw",
-      "date": "2026-11-19 10:08",
+      "title": "SpaceX星舰第五次发射直播全程录像（Starship's Fifth Flight Test - X）",
+      "film": "",
+      "text": "",
+      "link": "https://www.bilibili.com/video/BV1bamVYLEZn",
+      "date": "2024-10-14 11:41",
       "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "醉拳‎ (1978)",
-      "film": "醉拳‎ (1978)",
-      "text": "2026 金鸡：上一次看应该是在电视机上，已经很多年没看电视了。一代武侠经典，醉拳全方位展示，武术指导的巅峰，纪念意义远大于剧...",
-      "link": "https://www.douban.com/people/122411510/status/10081286838/?_spm_id=MTIyNDExNTEw",
-      "date": "2026-11-19 08:53",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "回归 Возвращение‎ (2003)",
-      "film": "回归 Возвращение‎ (2003)",
-      "text": "似乎这部电影的故事想说明一个道理：人性本恶，那么还没得到充分教育的孩子就是最能体现这一点的了。故事...",
-      "link": "https://www.douban.com/people/122411510/status/10081274238/?_spm_id=MTIyNDExNTEw",
-      "date": "2026-11-19 08:49",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
+      "source": "bilibili",
+      "source_label": "B站",
       "count": 1
     }
   ]
