@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "sources": [
     "douban",
     "github",
@@ -247,7 +247,7 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
-      "count": 1
+      "count": 2
     },
     {
       "title": "瑞克和莫蒂 第十季 Rick and Morty Season 10‎ (2027)",
