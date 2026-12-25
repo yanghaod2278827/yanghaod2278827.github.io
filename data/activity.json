@@ -3,6 +3,7 @@
   "sources": [
     "douban",
     "github",
+    "bilibili",
     "douyin",
     "site"
   ],
@@ -434,6 +435,17 @@
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "SpaceX星舰第五次发射直播全程录像（Starship's Fifth Flight Test - X）",
+      "film": "",
+      "text": "",
+      "link": "https://www.bilibili.com/video/BV1bamVYLEZn",
+      "date": "2024-10-14 11:41",
+      "image": "",
+      "source": "bilibili",
+      "source_label": "B站",
       "count": 1
     }
   ]
