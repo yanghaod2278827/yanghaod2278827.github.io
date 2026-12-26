@@ -1,12 +1,24 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": [
     "douban",
+    "github",
     "bilibili",
     "douyin",
     "site"
   ],
   "items": [
+    {
+      "title": "agent-wechat",
+      "film": "",
+      "text": "",
+      "link": "https://github.com/yanghaod2278827/agent-wechat",
+      "date": "2026-12-26 23:07",
+      "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
+      "source": "github",
+      "source_label": "GitHub",
+      "count": 1
+    },
     {
       "title": "5.5 剑桥资本争论（五） 5.5 剑桥资本争论（五） 南开大学柳欣《经济与中国经济》公开课",
       "film": "",
@@ -431,17 +443,6 @@
       "text": "",
       "link": "https://www.bilibili.com/video/BV1bamVYLEZn",
       "date": "2024-10-14 11:41",
-      "image": "",
-      "source": "bilibili",
-      "source_label": "B站",
-      "count": 1
-    },
-    {
-      "title": "青年科学家论坛“科学探索，创新之路”先进制造领域青年人才专题交流会20240328",
-      "film": "",
-      "text": "青年科学家论坛 青年科学家论坛“科学探索，创新之路”先进制造领域青年人才专题交流会20240328",
-      "link": "https://www.bilibili.com/video/BV18z421o73b",
-      "date": "2024-03-28 22:52",
       "image": "",
       "source": "bilibili",
       "source_label": "B站",
