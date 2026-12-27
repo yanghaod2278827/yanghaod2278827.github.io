@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "platforms": [
   {
    "name": "Netflix",
@@ -29,18 +29,6 @@
      "cn_url": ""
     },
     {
-     "title": "The Body",
-     "cn": "青春共体 第一季",
-     "douban": "7.5",
-     "imdb": 7.3,
-     "tmdb_id": "291507",
-     "year": 2026,
-     "date": "2026-11-11",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/the-body-2026",
-     "cn_url": "https://movie.douban.com/subject/30145677/"
-    },
-    {
      "title": "Yellowjackets",
      "cn": "黄蜂 第一季",
      "douban": "7.4",
@@ -51,6 +39,18 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/yellowjackets",
      "cn_url": "https://movie.douban.com/subject/34834934/"
+    },
+    {
+     "title": "The Body",
+     "cn": "青春共体 第一季",
+     "douban": "7.5",
+     "imdb": 7.3,
+     "tmdb_id": "291507",
+     "year": 2026,
+     "date": "2026-11-11",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-body-2026",
+     "cn_url": "https://movie.douban.com/subject/30145677/"
     },
     {
      "title": "The Hunting Wives",
@@ -113,16 +113,16 @@
      "cn_url": "https://www.themoviedb.org/tv/258165?language=zh-CN"
     },
     {
-     "title": "LA BOLA NEGRA",
-     "cn": "黑球",
-     "douban": "8.7",
-     "imdb": 8,
-     "tmdb_id": "1422041",
+     "title": "Best Medicine",
+     "cn": "良药苦口",
+     "douban": "",
+     "imdb": 6.9,
+     "tmdb_id": "291084",
      "year": 2026,
-     "date": "2026-09-25",
-     "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/la-bola-negra",
-     "cn_url": "https://movie.douban.com/subject/37215318/"
+     "date": "2026-01-04",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/best-medicine",
+     "cn_url": "https://www.themoviedb.org/tv/291084?language=zh-CN"
     }
    ]
   },
@@ -178,18 +178,6 @@
      "cn_url": "https://www.themoviedb.org/movie/438631?language=zh-CN"
     },
     {
-     "title": "Strike",
-     "cn": "神探科莫兰",
-     "douban": "",
-     "imdb": 7.9,
-     "tmdb_id": "72748",
-     "year": 2017,
-     "date": "2017-08-27",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/c-b-strike",
-     "cn_url": "https://www.themoviedb.org/tv/72748?language=zh-CN"
-    },
-    {
      "title": "National Lampoon's Christmas Vacation",
      "cn": "疯狂圣诞假期",
      "douban": "6.3",
@@ -200,6 +188,18 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/national-lampoons-christmas-vacation",
      "cn_url": "https://movie.douban.com/subject/1298830/"
+    },
+    {
+     "title": "Strike",
+     "cn": "神探科莫兰",
+     "douban": "",
+     "imdb": 8,
+     "tmdb_id": "72748",
+     "year": 2017,
+     "date": "2017-08-27",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/c-b-strike",
+     "cn_url": "https://www.themoviedb.org/tv/72748?language=zh-CN"
     },
     {
      "title": "Abbott Elementary",
@@ -214,18 +214,6 @@
      "cn_url": "https://www.themoviedb.org/tv/125935?language=zh-CN"
     },
     {
-     "title": "The Invite",
-     "cn": "激情邀约",
-     "douban": "",
-     "imdb": 7.3,
-     "tmdb_id": "950028",
-     "year": 2026,
-     "date": "2026-06-25",
-     "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/the-invite-2026",
-     "cn_url": "https://www.themoviedb.org/movie/950028?language=zh-CN"
-    },
-    {
      "title": "South Park",
      "cn": "南方公园",
      "douban": "",
@@ -238,16 +226,28 @@
      "cn_url": "https://www.themoviedb.org/tv/2190?language=zh-CN"
     },
     {
-     "title": "The End of Oak Street",
-     "cn": "逃出绝命街",
+     "title": "The Invite",
+     "cn": "激情邀约",
      "douban": "",
-     "imdb": 6.1,
-     "tmdb_id": "1101383",
+     "imdb": 7.3,
+     "tmdb_id": "950028",
      "year": 2026,
-     "date": "2026-08-12",
+     "date": "2026-06-25",
      "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/flowervale-street",
-     "cn_url": "https://www.themoviedb.org/movie/1101383?language=zh-CN"
+     "url": "https://www.justwatch.com/us/movie/the-invite-2026",
+     "cn_url": "https://www.themoviedb.org/movie/950028?language=zh-CN"
+    },
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "cn": "哈利·波特",
+     "douban": "",
+     "imdb": null,
+     "tmdb_id": "224377",
+     "year": 2026,
+     "date": "2026-12-25",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/untitled-harry-potter-series",
+     "cn_url": "https://www.themoviedb.org/tv/224377?language=zh-CN"
     }
    ]
   },
@@ -363,16 +363,16 @@
      "cn_url": "https://movie.douban.com/subject/1293476/"
     },
     {
-     "title": "Pokémon",
-     "cn": "宝可梦",
+     "title": "Home Alone 2: Lost in New York",
+     "cn": "小鬼当家2",
      "douban": "",
-     "imdb": 7.6,
-     "tmdb_id": "60572",
-     "year": 1997,
-     "date": "1997-04-01",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/pokemon",
-     "cn_url": "https://www.themoviedb.org/tv/60572?language=zh-CN"
+     "imdb": 7,
+     "tmdb_id": "772",
+     "year": 1992,
+     "date": "1992-11-15",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york",
+     "cn_url": "https://www.themoviedb.org/movie/772?language=zh-CN"
     }
    ]
   },
@@ -383,7 +383,7 @@
      "title": "Blade Runner 2099",
      "cn": "银翼杀手2099",
      "douban": "6.5",
-     "imdb": 6.5,
+     "imdb": 6.6,
      "tmdb_id": "171802",
      "year": 2026,
      "date": "2026-11-24",
@@ -416,18 +416,6 @@
      "cn_url": "https://movie.douban.com/subject/34834934/"
     },
     {
-     "title": "The Lord of the Rings: The Rings of Power",
-     "cn": "指环王：力量之戒",
-     "douban": "",
-     "imdb": 6.8,
-     "tmdb_id": "84773",
-     "year": 2022,
-     "date": "2022-09-01",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power",
-     "cn_url": "https://www.themoviedb.org/tv/84773?language=zh-CN"
-    },
-    {
      "title": "Stick",
      "cn": "一杆入魂 第一季",
      "douban": "7.6",
@@ -440,16 +428,16 @@
      "cn_url": "https://movie.douban.com/subject/36809268/"
     },
     {
-     "title": "The Rainmaker",
-     "cn": "造雨人 第一季",
-     "douban": "7.3",
-     "imdb": 7.3,
-     "tmdb_id": "256711",
-     "year": 2025,
-     "date": "2025-08-15",
+     "title": "The Lord of the Rings: The Rings of Power",
+     "cn": "指环王：力量之戒",
+     "douban": "",
+     "imdb": 6.8,
+     "tmdb_id": "84773",
+     "year": 2022,
+     "date": "2022-09-01",
      "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/the-rainmaker",
-     "cn_url": "https://movie.douban.com/subject/26894483/"
+     "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power",
+     "cn_url": "https://www.themoviedb.org/tv/84773?language=zh-CN"
     },
     {
      "title": "Elf",
@@ -462,6 +450,18 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/elf",
      "cn_url": "https://movie.douban.com/subject/1307576/"
+    },
+    {
+     "title": "The Rainmaker",
+     "cn": "造雨人 第一季",
+     "douban": "7.3",
+     "imdb": 7.3,
+     "tmdb_id": "256711",
+     "year": 2025,
+     "date": "2025-08-15",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-rainmaker",
+     "cn_url": "https://movie.douban.com/subject/26894483/"
     },
     {
      "title": "Doctor Who",
@@ -532,7 +532,7 @@
      "title": "12 12 12",
      "cn": "刑侦12",
      "douban": "",
-     "imdb": 5.7,
+     "imdb": 5.8,
      "tmdb_id": "254630",
      "year": 2026,
      "date": "2026-11-13",
@@ -580,7 +580,7 @@
      "title": "TIMBERLAKE",
      "cn": "贾斯汀",
      "douban": "",
-     "imdb": 5.3,
+     "imdb": 5.5,
      "tmdb_id": "343253",
      "year": 2026,
      "date": "2026-12-10",
@@ -690,18 +690,6 @@
      "cn_url": "https://www.themoviedb.org/movie/1581?language=zh-CN"
     },
     {
-     "title": "Abbott Elementary",
-     "cn": "小学风云",
-     "douban": "",
-     "imdb": 8.2,
-     "tmdb_id": "125935",
-     "year": 2021,
-     "date": "2021-12-07",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/abbott-elementary",
-     "cn_url": "https://www.themoviedb.org/tv/125935?language=zh-CN"
-    },
-    {
      "title": "Die Hard",
      "cn": "虎胆龙威",
      "douban": "",
@@ -712,6 +700,18 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/die-hard-1988",
      "cn_url": "https://www.themoviedb.org/movie/562?language=zh-CN"
+    },
+    {
+     "title": "Abbott Elementary",
+     "cn": "小学风云",
+     "douban": "",
+     "imdb": 8.2,
+     "tmdb_id": "125935",
+     "year": 2021,
+     "date": "2021-12-07",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/abbott-elementary",
+     "cn_url": "https://www.themoviedb.org/tv/125935?language=zh-CN"
     },
     {
      "title": "Best Medicine",
@@ -739,15 +739,15 @@
     },
     {
      "title": "Furious",
-     "cn": "",
-     "douban": "",
+     "cn": "狂怒追缉 第一季",
+     "douban": "8.2",
      "imdb": 7.8,
      "tmdb_id": "287238",
      "year": 2026,
      "date": "2026-07-27",
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/furious",
-     "cn_url": ""
+     "cn_url": "https://movie.douban.com/subject/37291935/"
     }
    ]
   },
@@ -768,15 +768,15 @@
     },
     {
      "title": "MobLand",
-     "cn": "黑帮领地 第二季",
-     "douban": "7.7",
+     "cn": "",
+     "douban": "",
      "imdb": 8.4,
      "tmdb_id": "247718",
      "year": 2025,
      "date": "2025-03-30",
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/mobland",
-     "cn_url": "https://movie.douban.com/subject/37403692/"
+     "cn_url": ""
     },
     {
      "title": "Dexter: Resurrection",
@@ -817,14 +817,14 @@
     {
      "title": "Coyote vs. Acme",
      "cn": "歪心狼对阵ACME",
-     "douban": "7.3",
+     "douban": "",
      "imdb": 7.2,
      "tmdb_id": "1204680",
      "year": 2026,
      "date": "2026-08-20",
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/coyote-vs-acme",
-     "cn_url": "https://movie.douban.com/subject/27190137/"
+     "cn_url": "https://www.themoviedb.org/movie/1204680?language=zh-CN"
     },
     {
      "title": "South Park",
@@ -839,16 +839,16 @@
      "cn_url": "https://www.themoviedb.org/tv/2190?language=zh-CN"
     },
     {
-     "title": "Tracker",
-     "cn": "寻踪者",
-     "douban": "",
-     "imdb": 7.2,
-     "tmdb_id": "211288",
-     "year": 2024,
-     "date": "2024-02-11",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/tracker-2024",
-     "cn_url": "https://www.themoviedb.org/tv/211288?language=zh-CN"
+     "title": "It's a Wonderful Life",
+     "cn": "生活多美好",
+     "douban": "9.2",
+     "imdb": 8.6,
+     "tmdb_id": "1585",
+     "year": 1946,
+     "date": "1946-12-20",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/frank-capras-its-a-wonderful-life",
+     "cn_url": "https://movie.douban.com/subject/1293749/"
     },
     {
      "title": "Heart of the Beast",
@@ -863,16 +863,16 @@
      "cn_url": "https://movie.douban.com/subject/36828393/"
     },
     {
-     "title": "Ghosts",
-     "cn": "鬼屋欢乐送",
+     "title": "Tracker",
+     "cn": "寻踪者",
      "douban": "",
-     "imdb": 7.9,
-     "tmdb_id": "126027",
-     "year": 2021,
-     "date": "2021-10-07",
+     "imdb": 7.2,
+     "tmdb_id": "211288",
+     "year": 2024,
+     "date": "2024-02-11",
      "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/ghosts-2021",
-     "cn_url": "https://www.themoviedb.org/tv/126027?language=zh-CN"
+     "url": "https://www.justwatch.com/us/tv-show/tracker-2024",
+     "cn_url": "https://www.themoviedb.org/tv/211288?language=zh-CN"
     }
    ]
   },
@@ -952,18 +952,6 @@
      "cn_url": "https://movie.douban.com/subject/1293749/"
     },
     {
-     "title": "The Fall and Rise of Reggie Dinkins",
-     "cn": "雷吉·丁金斯的兴衰",
-     "douban": "",
-     "imdb": 6.9,
-     "tmdb_id": "291334",
-     "year": 2026,
-     "date": "2026-01-18",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/the-fall-and-rise-of-reggie-dinkins",
-     "cn_url": "https://www.themoviedb.org/tv/291334?language=zh-CN"
-    },
-    {
      "title": "How the Grinch Stole Christmas!",
      "cn": "格林奇是如何偷走圣诞节的",
      "douban": "",
@@ -974,6 +962,18 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/how-the-grinch-stole-christmas-1966",
      "cn_url": "https://www.themoviedb.org/movie/13377?language=zh-CN"
+    },
+    {
+     "title": "The Fall and Rise of Reggie Dinkins",
+     "cn": "雷吉·丁金斯的兴衰",
+     "douban": "",
+     "imdb": 7,
+     "tmdb_id": "291334",
+     "year": 2026,
+     "date": "2026-01-18",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/the-fall-and-rise-of-reggie-dinkins",
+     "cn_url": "https://www.themoviedb.org/tv/291334?language=zh-CN"
     },
     {
      "title": "The Holdovers",
@@ -988,16 +988,16 @@
      "cn_url": "https://movie.douban.com/subject/35496212/"
     },
     {
-     "title": "The Office",
-     "cn": "办公室",
+     "title": "Love Actually",
+     "cn": "真爱至上",
      "douban": "",
-     "imdb": 9,
-     "tmdb_id": "2316",
-     "year": 2005,
-     "date": "2005-03-24",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/the-office-2005",
-     "cn_url": "https://www.themoviedb.org/tv/2316?language=zh-CN"
+     "imdb": 7.5,
+     "tmdb_id": "508",
+     "year": 2003,
+     "date": "2003-09-07",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/love-actually",
+     "cn_url": "https://www.themoviedb.org/movie/508?language=zh-CN"
     }
    ]
   },
@@ -1089,6 +1089,18 @@
      "cn_url": "https://www.themoviedb.org/tv/300146?language=zh-CN"
     },
     {
+     "title": "Past Lives",
+     "cn": "过往人生",
+     "douban": "",
+     "imdb": 7.8,
+     "tmdb_id": "666277",
+     "year": 2023,
+     "date": "2023-06-02",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/past-lives",
+     "cn_url": "https://www.themoviedb.org/movie/666277?language=zh-CN"
+    },
+    {
      "title": "Vida",
      "cn": "真我人生 第一季",
      "douban": "7.5",
@@ -1111,18 +1123,6 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/the-wailing",
      "cn_url": "https://www.themoviedb.org/movie/293670?language=zh-CN"
-    },
-    {
-     "title": "Past Lives",
-     "cn": "过往人生",
-     "douban": "",
-     "imdb": 7.8,
-     "tmdb_id": "666277",
-     "year": 2023,
-     "date": "2023-06-02",
-     "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/past-lives",
-     "cn_url": "https://www.themoviedb.org/movie/666277?language=zh-CN"
     }
    ]
   },
@@ -1315,18 +1315,6 @@
      "cn_url": "https://www.themoviedb.org/tv/209867?language=zh-CN"
     },
     {
-     "title": "Cowboy Bebop",
-     "cn": "星际牛仔",
-     "douban": "",
-     "imdb": 8.9,
-     "tmdb_id": "30991",
-     "year": 1998,
-     "date": "1998-04-03",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/cowboy-bebop-2001",
-     "cn_url": "https://www.themoviedb.org/tv/30991?language=zh-CN"
-    },
-    {
      "title": "Blade Runner: Black Lotus",
      "cn": "银翼杀手：黑莲花",
      "douban": "",
@@ -1337,6 +1325,18 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/blade-runner-black-lotus",
      "cn_url": "https://www.themoviedb.org/tv/84553?language=zh-CN"
+    },
+    {
+     "title": "Cowboy Bebop",
+     "cn": "星际牛仔",
+     "douban": "",
+     "imdb": 8.9,
+     "tmdb_id": "30991",
+     "year": 1998,
+     "date": "1998-04-03",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/cowboy-bebop-2001",
+     "cn_url": "https://www.themoviedb.org/tv/30991?language=zh-CN"
     },
     {
      "title": "Solo Leveling",
@@ -1416,6 +1416,18 @@
      "cn_url": "https://www.themoviedb.org/movie/1240889?language=zh-CN"
     },
     {
+     "title": "Fatherland",
+     "cn": "故土",
+     "douban": "",
+     "imdb": 7.3,
+     "tmdb_id": "1437696",
+     "year": 2026,
+     "date": "2026-06-19",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/fatherland-2026-1",
+     "cn_url": "https://www.themoviedb.org/movie/1437696?language=zh-CN"
+    },
+    {
      "title": "Die My Love",
      "cn": "去死吧，我的爱",
      "douban": "",
@@ -1486,18 +1498,6 @@
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/pompei-below-the-clouds",
      "cn_url": "https://www.themoviedb.org/movie/1457188?language=zh-CN"
-    },
-    {
-     "title": "Mirrors No. 3",
-     "cn": "镜的第三乐章",
-     "douban": "",
-     "imdb": 6.6,
-     "tmdb_id": "1178602",
-     "year": 2025,
-     "date": "2025-08-27",
-     "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/miroirs-no-3",
-     "cn_url": "https://www.themoviedb.org/movie/1178602?language=zh-CN"
     }
    ]
   },
@@ -1630,18 +1630,6 @@
    "name": "Wavve",
    "items": [
     {
-     "title": "문무",
-     "cn": "文武",
-     "douban": "",
-     "imdb": 8.4,
-     "tmdb_id": "301354",
-     "year": 2026,
-     "date": "2026-11-14",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/kr/TV-프로그램/munmu",
-     "cn_url": "https://www.themoviedb.org/tv/301354?language=zh-CN"
-    },
-    {
      "title": "듄",
      "cn": "沙丘",
      "douban": "",
@@ -1652,6 +1640,18 @@
      "kind": "影",
      "url": "https://www.justwatch.com/kr/영화/dyun",
      "cn_url": "https://www.themoviedb.org/movie/438631?language=zh-CN"
+    },
+    {
+     "title": "문무",
+     "cn": "文武",
+     "douban": "",
+     "imdb": 8.4,
+     "tmdb_id": "301354",
+     "year": 2026,
+     "date": "2026-11-14",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/kr/TV-프로그램/munmu",
+     "cn_url": "https://www.themoviedb.org/tv/301354?language=zh-CN"
     },
     {
      "title": "대탈출",
@@ -1690,18 +1690,6 @@
      "cn_url": "https://www.themoviedb.org/tv/310326?language=zh-CN"
     },
     {
-     "title": "21세기 대군부인",
-     "cn": "21世纪大君夫人",
-     "douban": "",
-     "imdb": 7.8,
-     "tmdb_id": "278573",
-     "year": 2026,
-     "date": "2026-04-10",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/kr/TV-프로그램/21segi-daegunbuin",
-     "cn_url": "https://www.themoviedb.org/tv/278573?language=zh-CN"
-    },
-    {
      "title": "햇빛속으로 ",
      "cn": "奔向阳光",
      "douban": "",
@@ -1712,6 +1700,18 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/kr/TV-프로그램/haesbicsogeuro",
      "cn_url": "https://www.themoviedb.org/tv/30132?language=zh-CN"
+    },
+    {
+     "title": "21세기 대군부인",
+     "cn": "21世纪大君夫人",
+     "douban": "",
+     "imdb": 7.8,
+     "tmdb_id": "278573",
+     "year": 2026,
+     "date": "2026-04-10",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/kr/TV-프로그램/21segi-daegunbuin",
+     "cn_url": "https://www.themoviedb.org/tv/278573?language=zh-CN"
     },
     {
      "title": "더 지니어스",
@@ -1827,18 +1827,6 @@
      "cn_url": "https://www.themoviedb.org/tv/30983?language=zh-CN"
     },
     {
-     "title": "기적의 형제",
-     "cn": "奇迹的兄弟",
-     "douban": "",
-     "imdb": null,
-     "tmdb_id": "208834",
-     "year": 2023,
-     "date": "2023-06-28",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/kr/TV-프로그램/gijeogyi-hyeongje",
-     "cn_url": "https://www.themoviedb.org/tv/208834?language=zh-CN"
-    },
-    {
      "title": "The Rookie",
      "cn": "菜鸟老警",
      "douban": "",
@@ -1851,16 +1839,28 @@
      "cn_url": "https://www.themoviedb.org/tv/79744?language=zh-CN"
     },
     {
-     "title": "겨울연가",
-     "cn": "冬日恋歌",
+     "title": "기적의 형제",
+     "cn": "奇迹的兄弟",
      "douban": "",
-     "imdb": 7.9,
-     "tmdb_id": "12539",
-     "year": 2002,
-     "date": "2002-01-14",
+     "imdb": null,
+     "tmdb_id": "208834",
+     "year": 2023,
+     "date": "2023-06-28",
      "kind": "剧",
-     "url": "https://www.justwatch.com/kr/TV-프로그램/gyeoulyeonga",
-     "cn_url": "https://www.themoviedb.org/tv/12539?language=zh-CN"
+     "url": "https://www.justwatch.com/kr/TV-프로그램/gijeogyi-hyeongje",
+     "cn_url": "https://www.themoviedb.org/tv/208834?language=zh-CN"
+    },
+    {
+     "title": "루드비히 : 퍼즐로 푸는 진실",
+     "cn": "谜探路德维希",
+     "douban": "",
+     "imdb": 8.1,
+     "tmdb_id": "243360",
+     "year": 2024,
+     "date": "2024-09-25",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/kr/TV-프로그램/ludwig",
+     "cn_url": "https://www.themoviedb.org/tv/243360?language=zh-CN"
     },
     {
      "title": "템빨 ~아이템의 힘~",
@@ -1883,7 +1883,7 @@
    "items": [
     {
      "title": "Mission: Cross 2",
-     "cn": "",
+     "cn": "跨界任务2",
      "douban": "",
      "imdb": null,
      "tmdb_id": "1579433",
@@ -1891,7 +1891,7 @@
      "date": "2026-12-25",
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/mission-cross-2",
-     "cn_url": ""
+     "cn_url": "https://www.themoviedb.org/movie/1579433?language=zh-CN"
     },
     {
      "title": "Untold: One Giant Upset",
@@ -1918,28 +1918,28 @@
      "cn_url": "https://www.themoviedb.org/movie/1619544?language=zh-CN"
     },
     {
+     "title": "Raising the Cannons",
+     "cn": "尼克·卡农当爸趣",
+     "douban": "",
+     "imdb": null,
+     "tmdb_id": "342511",
+     "year": 2026,
+     "date": "2026-12-18",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/raising-the-cannons",
+     "cn_url": "https://movie.douban.com/subject/38502649/"
+    },
+    {
      "title": "Quiztopia",
      "cn": "国民Quiz",
      "douban": "",
-     "imdb": 5.3,
+     "imdb": 5.4,
      "tmdb_id": "283220",
      "year": 2026,
      "date": "2026-12-17",
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/quiztopia",
      "cn_url": "https://www.themoviedb.org/tv/283220?language=zh-CN"
-    },
-    {
-     "title": "Hide and See!",
-     "cn": "谜藏真相",
-     "douban": "",
-     "imdb": 6.8,
-     "tmdb_id": "320759",
-     "year": 2026,
-     "date": "2026-12-17",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/hide-and-see",
-     "cn_url": "https://www.themoviedb.org/tv/320759?language=zh-CN"
     }
    ]
   },
@@ -1950,7 +1950,7 @@
      "title": "90 Day: Florida",
      "cn": "",
      "douban": "",
-     "imdb": 4,
+     "imdb": 4.8,
      "tmdb_id": "342304",
      "year": 2026,
      "date": "2026-12-14",
@@ -1962,7 +1962,7 @@
      "title": "Men v Food",
      "cn": "",
      "douban": "",
-     "imdb": 6.8,
+     "imdb": 5.8,
      "tmdb_id": "343119",
      "year": 2026,
      "date": "2026-12-08",
@@ -1998,7 +1998,7 @@
      "title": "My Favorite Murder",
      "cn": "地下偶像杀人事件",
      "douban": "",
-     "imdb": 7.1,
+     "imdb": 7,
      "tmdb_id": "342644",
      "year": 2026,
      "date": "2026-12-03",
@@ -2039,7 +2039,7 @@
      "title": "When the world stands still",
      "cn": "当世界静止时",
      "douban": "",
-     "imdb": 6.1,
+     "imdb": 6.2,
      "tmdb_id": "1861774",
      "year": 2026,
      "date": "2026-12-18",
@@ -2080,7 +2080,7 @@
      "title": "Sinui Guseul",
      "cn": "神之珠",
      "douban": "",
-     "imdb": 7.1,
+     "imdb": 7.2,
      "tmdb_id": "258862",
      "year": 2026,
      "date": "2026-12-05",
@@ -2092,7 +2092,7 @@
      "title": "Yes, Christmas",
      "cn": "圣诞有求必应",
      "douban": "",
-     "imdb": 6.4,
+     "imdb": 5.6,
      "tmdb_id": "1771940",
      "year": 2026,
      "date": "2026-12-02",
@@ -2113,6 +2113,18 @@
      "cn_url": ""
     },
     {
+     "title": "Bhogi",
+     "cn": "",
+     "douban": "",
+     "imdb": 6.1,
+     "tmdb_id": "1450342",
+     "year": 2026,
+     "date": "2026-11-27",
+     "kind": "影",
+     "url": "https://www.justwatch.com/us/movie/bhogi",
+     "cn_url": ""
+    },
+    {
      "title": "Above Ground",
      "cn": "",
      "douban": "",
@@ -2122,18 +2134,6 @@
      "date": "2026-11-19",
      "kind": "影",
      "url": "https://www.justwatch.com/us/movie/above-ground-2026",
-     "cn_url": ""
-    },
-    {
-     "title": "Christmas at the Campground",
-     "cn": "",
-     "douban": "",
-     "imdb": null,
-     "tmdb_id": "1842996",
-     "year": 2026,
-     "date": "2026-11-15",
-     "kind": "影",
-     "url": "https://www.justwatch.com/us/movie/christmas-at-the-campground",
      "cn_url": ""
     }
    ]
@@ -2145,7 +2145,7 @@
      "title": "TIMBERLAKE",
      "cn": "贾斯汀",
      "douban": "",
-     "imdb": 5.3,
+     "imdb": 5.5,
      "tmdb_id": "343253",
      "year": 2026,
      "date": "2026-12-10",
@@ -2181,7 +2181,7 @@
      "title": "12 12 12",
      "cn": "刑侦12",
      "douban": "",
-     "imdb": 5.7,
+     "imdb": 5.8,
      "tmdb_id": "254630",
      "year": 2026,
      "date": "2026-11-13",
@@ -2255,16 +2255,16 @@
      "cn_url": ""
     },
     {
-     "title": "Mr & Mrs Office",
-     "cn": "",
+     "title": "Vienna Game",
+     "cn": "维也纳风云",
      "douban": "",
-     "imdb": 7.8,
-     "tmdb_id": "338502",
+     "imdb": 4.7,
+     "tmdb_id": "288120",
      "year": 2026,
      "date": "2026-11-18",
      "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/mr-and-mrs-office",
-     "cn_url": ""
+     "url": "https://www.justwatch.com/us/tv-show/vienna-game",
+     "cn_url": "https://www.themoviedb.org/tv/288120?language=zh-CN"
     }
    ]
   },
@@ -2376,7 +2376,7 @@
      "title": "the eternal sunshine tour",
      "cn": "",
      "douban": "",
-     "imdb": 8.1,
+     "imdb": 8,
      "tmdb_id": "1841136",
      "year": 2026,
      "date": "2026-12-12",
@@ -2401,6 +2401,18 @@
   {
    "name": "Rakuten Viki",
    "items": [
+    {
+     "title": "On Your Ground",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "tmdb_id": "302986",
+     "year": 2026,
+     "date": "2026-12-25",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/us/tv-show/on-your-ground",
+     "cn_url": ""
+    },
     {
      "title": "Hate Me Love Me",
      "cn": "",
@@ -2448,18 +2460,6 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/us/tv-show/story-starts-from-bed",
      "cn_url": "https://www.themoviedb.org/tv/293142?language=zh-CN"
-    },
-    {
-     "title": "The Story Untold",
-     "cn": "",
-     "douban": "",
-     "imdb": null,
-     "tmdb_id": "292044",
-     "year": 2026,
-     "date": "2026-11-26",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/us/tv-show/the-story-untold",
-     "cn_url": ""
     }
    ]
   },
@@ -2677,7 +2677,7 @@
      "title": "심기 : 더블 셔플",
      "cn": "",
      "douban": "",
-     "imdb": 7,
+     "imdb": 7.1,
      "tmdb_id": "325519",
      "year": 2026,
      "date": "2026-11-25",
@@ -2727,6 +2727,18 @@
    "name": "Wavve",
    "items": [
     {
+     "title": "너의 그라운드",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "tmdb_id": "302986",
+     "year": 2026,
+     "date": "2026-12-25",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/kr/TV-프로그램/neoyi-geuraundeu",
+     "cn_url": ""
+    },
+    {
      "title": "로드맨",
      "cn": "",
      "douban": "",
@@ -2766,24 +2778,12 @@
      "title": "동절기",
      "cn": "",
      "douban": "",
-     "imdb": 7.4,
+     "imdb": 7.5,
      "tmdb_id": "322052",
      "year": 2026,
      "date": "2026-11-27",
      "kind": "剧",
      "url": "https://www.justwatch.com/kr/TV-프로그램/dongjeolgi",
-     "cn_url": ""
-    },
-    {
-     "title": "심기 : 더블 셔플",
-     "cn": "",
-     "douban": "",
-     "imdb": 7,
-     "tmdb_id": "325519",
-     "year": 2026,
-     "date": "2026-11-25",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/kr/TV-프로그램/simgi-deobeul-syeopeul",
      "cn_url": ""
     }
    ]
@@ -2795,12 +2795,24 @@
      "title": "심기 : 더블 셔플",
      "cn": "",
      "douban": "",
-     "imdb": 7,
+     "imdb": 7.1,
      "tmdb_id": "325519",
      "year": 2026,
      "date": "2026-11-25",
      "kind": "剧",
      "url": "https://www.justwatch.com/kr/TV-프로그램/simgi-deobeul-syeopeul",
+     "cn_url": ""
+    },
+    {
+     "title": "스피드퀸",
+     "cn": "",
+     "douban": "",
+     "imdb": null,
+     "tmdb_id": "343694",
+     "year": 2026,
+     "date": "2026-11-25",
+     "kind": "剧",
+     "url": "https://www.justwatch.com/kr/TV-프로그램/seupideukwin",
      "cn_url": ""
     },
     {
@@ -2838,18 +2850,6 @@
      "kind": "剧",
      "url": "https://www.justwatch.com/kr/TV-프로그램/nae-anaeyi-sogsajeong",
      "cn_url": ""
-    },
-    {
-     "title": "상공주",
-     "cn": "",
-     "douban": "",
-     "imdb": 7.3,
-     "tmdb_id": "286171",
-     "year": 2026,
-     "date": "2026-10-23",
-     "kind": "剧",
-     "url": "https://www.justwatch.com/kr/TV-프로그램/tigers-sniff-the-rose",
-     "cn_url": ""
     }
    ]
   }
@@ -2879,6 +2879,18 @@
      ]
     },
     {
+     "title": "罗摩衍那：传奇崛起 रामायणम्",
+     "rate": "8.5",
+     "url": "https://movie.douban.com/subject/36899714/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "动作",
+      "奇幻",
+      "冒险"
+     ]
+    },
+    {
      "title": "以他人之名 En nombre de otro",
      "rate": "8.4",
      "url": "https://movie.douban.com/subject/37854570/",
@@ -2888,18 +2900,6 @@
       "犯罪",
       "悬疑",
       "惊悚"
-     ]
-    },
-    {
-     "title": "罗摩衍那：传奇崛起 रामायणम्",
-     "rate": "8.4",
-     "url": "https://movie.douban.com/subject/36899714/",
-     "year": "2026",
-     "types": [
-      "剧情",
-      "动作",
-      "奇幻",
-      "冒险"
      ]
     },
     {
@@ -2932,18 +2932,8 @@
      ]
     },
     {
-     "title": "我演洛奇 I Play Rocky",
-     "rate": "7.8",
-     "url": "https://movie.douban.com/subject/36885904/",
-     "year": "2026",
-     "types": [
-      "剧情",
-      "传记"
-     ]
-    },
-    {
      "title": "克里夫·布斯的惊险再冒险 The Further Mis-Adventures of Cliff Booth",
-     "rate": "7.8",
+     "rate": "7.9",
      "url": "https://movie.douban.com/subject/37296243/",
      "year": "2026",
      "types": [
@@ -2951,6 +2941,16 @@
       "喜剧",
       "犯罪",
       "惊悚"
+     ]
+    },
+    {
+     "title": "我演洛奇 I Play Rocky",
+     "rate": "7.8",
+     "url": "https://movie.douban.com/subject/36885904/",
+     "year": "2026",
+     "types": [
+      "剧情",
+      "传记"
      ]
     },
     {
@@ -3010,6 +3010,20 @@
      "types": []
     },
     {
+     "title": "哈利·波特与魔法石",
+     "rate": "8.9",
+     "url": "https://movie.douban.com/subject/36343738/",
+     "year": "",
+     "types": []
+    },
+    {
+     "title": "一支叫西班牙的球队：世界冠军",
+     "rate": "8.8",
+     "url": "https://movie.douban.com/subject/39110075/",
+     "year": "",
+     "types": []
+    },
+    {
      "title": "伟大的长征",
      "rate": "8.8",
      "url": "https://movie.douban.com/subject/36155236/",
@@ -3020,20 +3034,6 @@
      "title": "太平年",
      "rate": "8.8",
      "url": "https://movie.douban.com/subject/36317421/",
-     "year": "",
-     "types": []
-    },
-    {
-     "title": "铁拳教育",
-     "rate": "8.7",
-     "url": "https://movie.douban.com/subject/37071123/",
-     "year": "",
-     "types": []
-    },
-    {
-     "title": "现在不是出轨的问题",
-     "rate": "8.7",
-     "url": "https://movie.douban.com/subject/37501131/",
      "year": "",
      "types": []
     }
