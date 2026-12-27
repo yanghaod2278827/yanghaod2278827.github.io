@@ -8,6 +8,39 @@
   ],
   "items": [
     {
+      "title": "发布：Wi-Fi 总掉线：从 Netwtw14 事件风暴到 AX211 驱动升级",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/ax211-wifi-drop/",
+      "date": "2026-12-27 15:14",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "发布：批量静默卸载 27 个软件：卸载器开关、锁屏点击与残留清理",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/silent-uninstall-windows/",
+      "date": "2026-12-27 15:12",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "发布：切走终端窗口，仿真就慢了：Windows Terminal 的前台状态与 EcoQoS",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/terminal-foreground-ecoqos/",
+      "date": "2026-12-27 15:10",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
       "title": "Argus",
       "film": "",
       "text": "",
@@ -17,6 +50,61 @@
       "source": "github",
       "source_label": "GitHub",
       "count": 2
+    },
+    {
+      "title": "更新：AI 模型进展怎么读：七家厂商 2025–2026 前沿能力与版本轨迹（持续更新）",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/ai-model-progress-tracker/",
+      "date": "2026-12-27",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：磁盘清理不是删大文件：一套可复用的分析管线",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/disk-cleanup-pipeline/",
+      "date": "2026-12-27",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：用手机远程控制自己的电脑",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/11/remote-control-my-desktop/",
+      "date": "2026-12-27",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：计划任务为什么总在登录后弹窗",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/11/scheduled-task-popup-windows/",
+      "date": "2026-12-27",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
+    },
+    {
+      "title": "更新：Word 与 PowerPoint COM 卡死？先查加载项，再查兼容模式与版式",
+      "film": "",
+      "text": "博客",
+      "link": "/posts/2026/12/word-com-hang-diagnosis/",
+      "date": "2026-12-27",
+      "image": "",
+      "source": "site",
+      "source_label": "本站",
+      "count": 1
     },
     {
       "title": "agent-wechat",
@@ -166,94 +254,6 @@
       "film": "",
       "text": "博客",
       "link": "/posts/2026/11/claude-worklog-dida/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：磁盘清理不是删大文件：一套可复用的分析管线",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/disk-cleanup-pipeline/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：改了十年前的豆瓣短评，网站是怎么发现的",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/douban-edit-detection/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：gallery-dl 的两种静默失败：全空与挂死",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/gallery-dl-silent-failures/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：/init 到底在哪个目录跑？",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/init-and-cwd-tracking/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：豆瓣 10 分、IMDb 10 分、Letterboxd 5 分：三套评分怎么放进一张表",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/media-rating-scales/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：长任务不要只等完成通知",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/12/monitor-long-running-tasks/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：用手机远程控制自己的电脑",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/11/remote-control-my-desktop/",
-      "date": "2026-12-18",
-      "image": "",
-      "source": "site",
-      "source_label": "本站",
-      "count": 1
-    },
-    {
-      "title": "更新：计划任务为什么总在登录后弹窗",
-      "film": "",
-      "text": "博客",
-      "link": "/posts/2026/11/scheduled-task-popup-windows/",
       "date": "2026-12-18",
       "image": "",
       "source": "site",
