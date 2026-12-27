@@ -131,6 +131,7 @@ C: recovered 347 GB from four kinds of items, none of them a "data directory". E
 <figcaption>Figure 1　Space reclaimed by item on C: (executed 2026-12-07, GB)
 <p>Games (134 GB) covers League of Legends plus five Steam titles (detail in Table 6); the 48 GB pending from the page file takes effect after reboot and is excluded. Paths and criteria are in Table 5.</p>
 </figcaption>
+<!-- fig-values: 56.8,27.5,92.7,14.8,5.6,6.9,134.0 -->
 </figure>
 
 ### 5.1 Caches: the largest and safest block

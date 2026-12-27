@@ -44,6 +44,7 @@ summary: 2026-12-26 在一台 Windows 11 机器上批量静默卸载 27 个软�
 <figcaption>图 1　27 项软件的卸载前占用（GB，前五项与其余 22 项）
 <p>合计 19,798.3 MB（19.33 GB）。Visual Studio Community 2022 一项占 6.90 GB，Copilot 3.99 GB，其余 25 项合计 8.44 GB。数据来自卸载前的目录登记。</p>
 </figcaption>
+<!-- fig-values: 6.9,3.99,1.49,1.23,0.64,5.09 -->
 </figure>
 
 体量高度集中：Visual Studio Community 2022 一项 6.90 GB，Copilot 3.99 GB，两者加上三款游戏与加速器就占了 14.25 GB，其余 22 项共 5.09 GB。卸载耗时则相反：小的程序几秒到几分钟，Visual Studio Community 2022 跑了约 1 小时 52 分钟（其中 5 个 Windows SDK 各占 10–20 分钟），到午夜才完成。

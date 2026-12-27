@@ -44,6 +44,7 @@ The swing tracked window switching: bring another terminal window to the foregro
 <figcaption>Figure 1　System CPU load while the foreground window switches (sampled every 0.5 s)
 <p>With the launching session's terminal focused, all 20 threads are fully loaded. Switching to the other terminal window drops the figure to 54%, and switching back restores it at once.</p>
 </figcaption>
+<!-- fig-values: 100,54 -->
 </figure>
 
 **Table 2　Foreground comparison of the two terminal windows (early 2026-12-27)**
@@ -96,6 +97,7 @@ set_throttling(12345, True)   # ControlMask=1, StateMask=0
 <figcaption>Figure 2　Single-process CPU before and after disabling execution-speed throttling (same standard.exe)
 <p>Throttled by default to the efficiency cores, the process reads 10.5% CPU; with ControlMask=0x1 and StateMask=0 it rises to 19%, and returning ControlMask to 0 brings it back to 10.5%.</p>
 </figcaption>
+<!-- fig-values: 10.5,19.0 -->
 </figure>
 
 **Table 3　Three ways to keep long jobs at full speed**

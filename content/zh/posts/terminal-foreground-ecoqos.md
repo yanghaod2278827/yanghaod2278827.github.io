@@ -44,6 +44,7 @@ summary: 同一台笔记本上，后台运行的仿真进程会随前台窗口�
 <figcaption>图 1　前台窗口切换时系统 CPU 占用（每 0.5 s 采样）
 <p>发起仿真的会话所在终端在前台时，20 个线程全部满载；切到另一扇终端窗口后，占用回落到 54%，再切回去立即恢复。</p>
 </figcaption>
+<!-- fig-values: 100,54 -->
 </figure>
 
 **表 2　两扇终端窗口的前台对照（2026-12-27 凌晨）**
@@ -96,6 +97,7 @@ set_throttling(12345, True)   # ControlMask=1, StateMask=0
 <figcaption>图 2　关闭执行速度节流前后的单进程 CPU（同一个 standard.exe）
 <p>默认状态下进程被压在能效核上，CPU 10.5%；ControlMask=0x1、StateMask=0 后升到 19%，改回 ControlMask=0 后回到 10.5%。</p>
 </figcaption>
+<!-- fig-values: 10.5,19.0 -->
 </figure>
 
 **表 3　让长任务满速的三种做法**

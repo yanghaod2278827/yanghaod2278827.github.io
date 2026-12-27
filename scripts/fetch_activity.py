@@ -422,8 +422,10 @@ def main():
         'items': merged,
     }
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
+    tmp = a.out + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, a.out)   # 原子替换：写一半崩了不留半个 JSON
     print('wrote %s (%d items)' % (a.out, len(merged)))
 
 

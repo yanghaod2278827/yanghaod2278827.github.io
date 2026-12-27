@@ -132,6 +132,7 @@ Segment-head trimming has a median of 14 frames (about 0.7 s).
 <figcaption>Figure 1　Segments flagged by failure mode (309 videos)
 <p>Confidence scale anomaly was 7–9 segments, plotted as 8; segment-head settling (244) is trimmed after per-frame validation, not a rejected bad segment. Detectors are in Table 3.</p>
 </figcaption>
+<!-- fig-values: 1,7,13,3,244,2,8 -->
 </figure>
 
 Baseline offset is a sensitive lever: **2 px is worth about 2.7°**. This is not a few bad frames; **every frame is offset**. Neither the fit residual nor the per-frame anomaly screen can catch it, so it needs a separate column in the aggregation layer.

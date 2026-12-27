@@ -79,6 +79,7 @@ Then the driver. From Intel's download page came `WiFi-24.90.0-Driver64-Win10-Wi
 <figcaption>Figure 1　Mean gateway ping before and after the driver upgrade (same access point)
 <p>Before, 20:06–20:10 (36 packets): mean about 260 ms, 3 timeouts, maximum 1350 ms. After, 20:43–20:55 (100 packets): mean about 75 ms, 0 timeouts, maximum 379 ms.</p>
 </figcaption>
+<!-- fig-values: 260,75 -->
 </figure>
 
 The effect has two layers. Events: in the 17.5 minutes after the upgrade there were zero Netwtw14 events and zero WLAN events; before, there were 89–776 Netwtw14 events per day and periodic 802.1X re-authentication 1–11 times an hour, all of which disappeared. Latency: on the same access point, 36 packets before the upgrade had 3 timeouts, mean about 260 ms and maximum 1350 ms; 100 packets after it had 0 timeouts, mean about 75 ms and maximum 379 ms. The driver upgrade removed the event storm and the re-authentication; the remaining 75 ms is congestion on 2.4 GHz channel 1 at this spot, which no driver change can fix.

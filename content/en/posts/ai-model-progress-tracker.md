@@ -55,6 +55,7 @@ Figure 1 presents the frontier as of 2026-12-27. OpenAI, Anthropic and Google oc
 <figcaption>Figure 1　Latest frontier-model score per lab (AA Progress Index v1, as of 2026-12-27)
 <p>Definition: the highest indexed `progressIndex` per lab; values are third-party measurements rather than vendor claims.</p>
 </figcaption>
+<!-- fig-values: 368.9,366.8,358.9,337.9,336.8,332.9,328.8 -->
 </figure>
 
 **How to read Figure 1.** Bar height is frontier score: OpenAI (368.9), Anthropic (366.8) and Google (358.9) sit close together; a step of 21.0 points separates third from fourth, after which four labs occupy the 328.8–337.9 band. Because the bars start at zero, visual differences are compressed; Table 2 carries exact values.

@@ -41,7 +41,10 @@ def log(*a):
 
 def write(obj):
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(obj, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    tmp = OUT + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, OUT)   # 原子替换：写一半崩了不留半个 JSON
 
 
 def keep_old(reason):

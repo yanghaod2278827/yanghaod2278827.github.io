@@ -56,6 +56,7 @@ Four biases must be stated. One user, one Windows machine, one model (`deepseek-
 <figcaption>Figure 1　Share of tool calls that pass through the classifier (34 days)
 <p>Calls / classified calls: Bash 31,197 / 28,271; Edit 6,053 / 3,026; Write 3,590 / 1,845; other tools 13,045 / 427. Definitions as in Section 2.2.</p>
 </figcaption>
+<!-- fig-values: 90.6,50.0,51.4,3.3 -->
 </figure>
 
 The classifier made **33,569 decisions**, **62.6%** of all permission decisions, across **226 sessions on all 34 days**, averaging about 987 per day. The tool mix is concentrated: Bash accounts for 28,271 (84.2%), Edit and Write for 4,871 together (14.5%), and Monitor, web search and fetch, the ticketing tools and everything else for 427 (1.3%). The 90.6% classification rate on Bash shows that, in this workflow, the classifier is not an occasional safety prompt but the routine doorway for the command line.
@@ -91,6 +92,7 @@ The damage goes beyond interactive sessions. From 2.1.337, a `claude -p` or SDK 
 <figcaption>Figure 2　Classifier decisions by hour of day (UTC+8, n = 33,569)
 <p>08:00–22:00 accounts for 27,876 decisions (83.0%); 22:00–08:00 for 5,693 (17.0%), of which 00:00–08:00 accounts for 2,587 (7.7%).</p>
 </figcaption>
+<!-- fig-values: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,720,1026,272,135,101,62,57,214,878,1220,2672,3240,2482,1802,1656,2732,2701,1833,1142,1652,2143,1723,1525,1581 -->
 </figure>
 
 If those 5,693 night-time decisions required someone at the keyboard, long-running tasks would stop wherever a prompt appeared. Approval fatigue is one of the stated reasons auto mode exists (Anthropic, 2026b), and human-factors research has long treated excessive routine confirmation as a source of automation breakdown (Parasuraman & Riley, 1997). In efficiency terms, one human confirmation costs far more than the classifier's 1.7–4.3 s; in continuity terms, work cannot proceed while nobody is there.

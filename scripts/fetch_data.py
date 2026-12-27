@@ -58,9 +58,11 @@ def api(url):
 def write(name, obj):
     os.makedirs(DATA, exist_ok=True)
     path = os.path.join(DATA, name)
-    with open(path, 'w', encoding='utf-8') as f:
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
         f.write('\n')
+    os.replace(tmp, path)   # 原子替换：写一半崩了不留半个 JSON
     print('wrote %s' % path)
 
 

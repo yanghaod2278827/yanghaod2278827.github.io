@@ -99,6 +99,7 @@ Sections 4–7 keep the original 90-day window to 12-04. Sections 8–10 use the
 <figcaption>Figure 1　Latency against context size (90 days to 2026-12-04)
 <p>The x-axis uses the midpoint of each range in Table 3 (50K for below 100K, 800K for 700K and above); for the 100–200K row, median and P90 are taken as the midpoints 3.5 s and 14 s.</p>
 </figcaption>
+<!-- fig-values: 50,150,250,350,450,600,800,2.3,3.5,5.7,7.0,8.6,10.1,14.8,11.8,14.0,22.3,28.0,38.9,46.5,66.1 -->
 </figure>
 
 The median **doubles at 200K**. By 500–700K the P90 is 46 seconds and throughput is a third of what it was.
@@ -166,6 +167,7 @@ Writing and editing still has 3,203 turns at ≥500K (median 19.2s), against 8.4
 <figcaption>Figure 2　Median latency against context size for four task types (2026-11-12 to 12-16)
 <p>The x-axis uses the midpoints of the three ranges in Table 5 (75K, 225K, 400K). Writing and job-search lines rise visibly faster; filing and coding stay below 7 seconds even at 300–500K.</p>
 </figcaption>
+<!-- fig-values: 75,225,400,3.9,8.0,13.1,3.0,5.3,10.5,2.8,3.8,6.5,3.1,4.8,5.9 -->
 </figure>
 
 **Table 6　Within-session pairing, output control, and task structure**
@@ -185,6 +187,7 @@ Note: the within-session ratio is the median across sessions of the 300–500K m
 <figcaption>Figure 3　Median latency increase per additional 100K tokens, by task type (s)
 <p>From a linear fit to the median latency at the three range midpoints in Table 5. Scheduled automation uses only the first two ranges and gives 0.59 s/100K.</p>
 </figcaption>
+<!-- fig-values: 2.83,2.32,1.14,0.86,0.59 -->
 </figure>
 
 What the tables say:
@@ -244,6 +247,7 @@ Bucketing the day's 396 turns by the number of screenshots in context (Figure 4)
 <figcaption>Figure 4　Screenshots in context and median throughput (12-16, literature-review session, 396 turns before compaction)
 <p>Bucketed by the number of screenshots in context; turns in parentheses: 0 images 4 turns, 1–20 86, 21–60 210, 61–100 96. The 21–60 bucket mixes fast morning turns, so the buckets are not a clean dose–response relation.</p>
 </figcaption>
+<!-- fig-values: 75.2,43.1,29.3,3.4 -->
 </figure>
 
 The manual compaction at 16:11 (292K → 14K, 198.6s, clearing 90 images) pulled the speed back part of the way: over the 45 turns to 16:35 the median latency was 13.2s (P90 39.7s). The first 4 turns after compaction, with no new image yet, took 3.5s at 53.2 tok/s; then, checking the submission result, 1–20 more screenshots came in (median 15) and the median went back to 14.6s at 12.3 tok/s.
@@ -308,6 +312,7 @@ The rule: take the median latency of the last 5 valid turns (100–1,000 output 
 <figcaption>Figure 5　Median context at first speed-triggered compaction, by task type (35-day round replay)
 <p>Rule: median latency of the last 5 valid turns (100–1,000 output tokens) above 20 seconds for two consecutive windows, with context ≥180K; sessions with peak ≥250K only. Without classifying the task, the speed signal puts writing and job search at 230–260K and filing and coding at 350–365K.</p>
 </figcaption>
+<!-- fig-values: 233,261,365,357 -->
 </figure>
 
 No session classification is needed: the speed signal puts writing and job search at 230–260K and leaves filing and coding at 350–365K, almost exactly the manual tiers in Section 13. About half of the filing and coding sessions whose peak passed 250K never triggered (11/20 and 12/19): they stayed fast and never needed an early compaction. Parameter sensitivity supports this: moving the slow line from 18 to 22 seconds shifts the writing median only between 230K and 235K, job search between 261K and 284K, filing between 319K and 409K, coding between 320K and 360K; raising the floor from 150K to 200K drops one job-search and one filing session, leaving writing unchanged.

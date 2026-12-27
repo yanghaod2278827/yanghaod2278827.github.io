@@ -143,6 +143,7 @@ WebNavigator reports 72.9% success on multi-site WebArena tasks and decomposes f
 <figcaption>Figure 1　Decomposition of failed WebNavigator tasks (X. Zhang et al., 2026)
 <p>Execution failures account for 58.7%, retrieval/navigation for 12.4%, annotation/environment errors for 19.8% (outside the agent's control), and step-budget exhaustion for 9.1%. Metrics in Table 3.</p>
 </figcaption>
+<!-- fig-values: 12.4,58.7,9.1,19.8 -->
 </figure>
 
 Two readings matter. First, **navigation is no longer the main problem**: retrieval failure is only 12.4%, and graph construction turns navigation into a deterministic problem. Second, **execution failure is close to 60%**, and it agrees with independent process-level evaluations (Aghzal et al., 2026; Chung et al., 2026) — this is not one team's incidental observation.

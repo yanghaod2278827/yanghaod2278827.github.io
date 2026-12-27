@@ -91,6 +91,7 @@ Bash, Read, Edit and Write together account for **90.9%**. That is both a streng
 <figcaption>Figure 1　Share of tool calls (top 6 of 50,042)
 <p>Bash and Read account for 73.4%, and the top four tools for 90.9%. Other common tools: ToolSearch 879 (1.8%), TickTick batch add 344 (0.7%), ask user 214 (0.4%), Monitor 154 (0.3%). Full list in Table 3.</p>
 </figcaption>
+<!-- fig-values: 57.9,15.5,11.0,6.5,2.6,2.4 -->
 </figure>
 
 **3.1 Project attribution: only one session in five lands in a project.** Of 828 sessions, **168 (20.3%)** touched a `~/Projects/<project>` path through tool input; **54** touched two or more projects, with a maximum of 12 in one session. **38 of 55 projects** were touched. The top ten:

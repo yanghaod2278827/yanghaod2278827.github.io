@@ -44,6 +44,7 @@ All 27 passed verification in the end, freeing 19.33 GB. The slow part was not t
 <figcaption>Figure 1　Size of the 27 programs before removal (GB, top five plus the other 22)
 <p>Total 19,798.3 MB (19.33 GB). Visual Studio Community 2022 alone takes 6.90 GB, Copilot 3.99 GB, and the remaining 25 programs 8.44 GB. Sizes come from the folder record taken before removal.</p>
 </figcaption>
+<!-- fig-values: 6.9,3.99,1.49,1.23,0.64,5.09 -->
 </figure>
 
 Size is concentrated: Visual Studio Community 2022 takes 6.90 GB and Copilot 3.99 GB, and together with three games and accelerators they account for 14.25 GB, while the other 22 programs share 5.09 GB. Time is the other way round: small programs finish in seconds to minutes, whereas Visual Studio Community 2022 ran for about 1 hour 52 minutes (five Windows SDKs at 10–20 minutes each) and finished at midnight.
