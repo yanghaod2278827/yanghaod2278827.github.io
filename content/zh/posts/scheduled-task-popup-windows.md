@@ -2,7 +2,7 @@
 title: 计划任务为什么总在登录后弹窗
 slug: scheduled-task-popup-windows
 date: 2026-11-25
-lastmod: 2026-12-18
+lastmod: 2026-12-27
 tags: ["Windows"]
 categories: ["Windows"]
 cover:
@@ -61,7 +61,7 @@ Get-WinEvent -LogName $log -MaxEvents 800 |
 
 110 是「任务被触发」，129 是「创建了任务进程」，`Properties[0]` 就是任务名。实测样本里排第一的是 `\NahimicTask32/64`——声卡驱动的动态任务，属正常噪声，不弹窗。所以分组后要**把自己建的任务和厂商任务分开看**，否则自己的任务会被高频噪声淹掉（Microsoft, 2026b）。
 
-另外确认一下默认终端是谁：读 `HKCU:\Console\%%Startup`，如果 `DelegationConsole` / `DelegationTerminal` 两个值都不存在（本机如此），说明跟随系统默认——Win11 上系统默认就是 Windows Terminal。
+另外确认一下默认终端是谁：读 `HKCU:\Console\%%Startup`，如果 `DelegationConsole` / `DelegationTerminal` 两个值都不存在（本机如此），说明跟随系统默认——Win11 上系统默认就是 Windows Terminal。Windows Terminal 还有另一层影响在进程调度：前台窗口决定 console 子进程的 QoS 分档，失焦窗口里的进程会被压到能效核，见[切走终端窗口，仿真就慢了](/posts/2026/12/terminal-foreground-ecoqos/)。
 
 ## 5 三种修法
 

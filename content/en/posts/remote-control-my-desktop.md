@@ -2,7 +2,7 @@
 title: Remote-controlling my own desktop from a phone
 slug: remote-control-my-desktop
 date: 2026-11-20
-lastmod: 2026-12-18
+lastmod: 2026-12-27
 tags: ["Tools"]
 categories: ["Tools"]
 cover:
@@ -59,7 +59,7 @@ The easy mistake here is treating *process existence* as *activity*. A machine w
 
 ## 5 The physical problem
 
-Closing the lid puts the Wi-Fi antenna behind the chassis. Signal drops from full to two or three bars, and packet loss and latency to the router go up. No software fixes that — you either relocate the laptop or accept that the remote session gets choppy when the lid is shut.
+Closing the lid puts the Wi-Fi antenna behind the chassis. Signal drops from full to two or three bars, and packet loss and latency to the router go up. No software fixes that — you either relocate the laptop or accept that the remote session gets choppy when the lid is shut. If the drops are not caused by the lid and the event log shows a Netwtw14 event storm, the diagnosis is in [When Wi-Fi keeps dropping](/en/posts/2026/12/ax211-wifi-drop/).
 
 Which is exactly why the second channel exists: when ToDesk drops, the lightweight SSH tunnel is often still alive.
 

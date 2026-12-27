@@ -2,7 +2,7 @@
 title: 磁盘清理不是删大文件：一套可复用的分析管线
 slug: disk-cleanup-pipeline
 date: 2026-12-08T16:30:00+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-27
 tags: ["自动化", "媒体处理"]
 categories: ["工具"]
 cover:
@@ -235,7 +235,7 @@ Steam 游戏删安装目录加 `appmanifest`，效果等同官方卸载；非 St
 
 Steam 游戏删安装目录加 `appmanifest`，效果等同官方卸载。非 Steam 软件优先用自带卸载器：英雄联盟的 NSIS 卸载器支持 `/S` 静默，45 GB 约 4 分钟卸完。
 
-但删完不等于干净。Wallpaper Engine 卸完后，服务仍指向已删除的程序，还留下 `SysWOW64` 下的二进制与卸载注册项，三处都要手动清：`Get-Service` 查服务、`HKLM\...\Uninstall` 查注册项、系统目录查残留 exe。**判据是"三处都查过"，不是"目录没了"**。
+但删完不等于干净。Wallpaper Engine 卸完后，服务仍指向已删除的程序，还留下 `SysWOW64` 下的二进制与卸载注册项，三处都要手动清：`Get-Service` 查服务、`HKLM\...\Uninstall` 查注册项、系统目录查残留 exe。**判据是"三处都查过"，不是"目录没了"**。批量卸载 27 个软件时用到的静默开关、例外处理与三项核验流程，见[批量静默卸载 27 个软件](/posts/2026/12/silent-uninstall-windows/)。
 
 ## 9 六个工程坑：现象、原因、修法
 

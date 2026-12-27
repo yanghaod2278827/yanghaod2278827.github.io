@@ -2,7 +2,7 @@
 title: Disk cleanup is not about deleting the biggest files
 slug: disk-cleanup-pipeline
 date: 2026-12-08T16:30:00+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-27
 tags: ["Automation", "Media"]
 categories: ["Tools"]
 cover:
@@ -231,7 +231,7 @@ Of 176 candidates, 171 succeeded, recovering 195.3 GiB. Two `.ts` files with PTS
 
 For non-Steam software, use the vendor uninstaller — the League of Legends NSIS uninstaller accepts `/S` and removed 45 GB in about four minutes.
 
-But removal is not the same as clean. Wallpaper Engine left a service pointing at a deleted executable, a binary under `SysWOW64`, and an uninstall registry entry; all three had to be removed manually. The criterion is "all three checked" — service, `HKLM\...\Uninstall`, and leftover executables — not "the folder is gone".
+But removal is not the same as clean. Wallpaper Engine left a service pointing at a deleted executable, a binary under `SysWOW64`, and an uninstall registry entry; all three had to be removed manually. The criterion is "all three checked" — service, `HKLM\...\Uninstall`, and leftover executables — not "the folder is gone". The silent switches, exception handling and three-point verification used for a 27-program batch are in [Silently uninstalling 27 apps](/en/posts/2026/12/silent-uninstall-windows/).
 
 ## 9 Six engineering pitfalls: symptom, cause, fix
 

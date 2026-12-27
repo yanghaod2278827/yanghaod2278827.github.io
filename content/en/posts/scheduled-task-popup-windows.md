@@ -2,7 +2,7 @@
 title: Why scheduled tasks pop up terminals at logon
 slug: scheduled-task-popup-windows
 date: 2026-11-25
-lastmod: 2026-12-18
+lastmod: 2026-12-27
 tags: ["Windows"]
 categories: ["Windows"]
 cover:
@@ -73,6 +73,8 @@ sh.Run "powershell.exe -NoProfile -File C:\path\to\task.ps1", 0, False
 `0` hides the window, `False` means don't wait. Point the task action at `wscript.exe` running this file.
 
 **Tasks with no desktop dependency: use an S4U principal.** S4U needs no stored password and does not load the user profile, so the task runs in a non-interactive session and has no window at all. The cost is no access to user-mapped drives or DPAPI-protected secrets — anything that needs browser cookies cannot be moved this way.
+
+Windows Terminal has a second effect, on scheduling: the foreground window decides the QoS class of console child processes, and processes in unfocused windows are pinned to efficiency cores; see [When the terminal loses focus, simulations slow down](/en/posts/2026/12/terminal-foreground-ecoqos/).
 
 ## 6 Rule
 
