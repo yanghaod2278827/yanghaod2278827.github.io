@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sources": [
     "douban",
     "github",
@@ -49,7 +49,7 @@
       "image": "https://avatars.githubusercontent.com/u/67933201?s=30&v=4",
       "source": "github",
       "source_label": "GitHub",
-      "count": 1
+      "count": 2
     },
     {
       "title": "更新：AI 模型进展怎么读：七家厂商 2025–2026 前沿能力与版本轨迹（持续更新）",
