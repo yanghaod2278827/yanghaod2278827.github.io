@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": [
     "douban",
     "github",
@@ -7,6 +7,39 @@
     "site"
   ],
   "items": [
+    {
+      "title": "数学（第三卷）",
+      "film": "数学（第三卷）",
+      "text": "",
+      "link": "https://www.douban.com/people/122411510/status/10329568607/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-29 01:02",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "数学（第二卷）",
+      "film": "数学（第二卷）",
+      "text": "",
+      "link": "https://www.douban.com/people/122411510/status/10329567744/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-29 01:02",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
+    {
+      "title": "数学（第一卷）",
+      "film": "数学（第一卷）",
+      "text": "",
+      "link": "https://www.douban.com/people/122411510/status/10329565076/?_spm_id=MTIyNDExNTEw",
+      "date": "2026-12-29 01:01",
+      "image": "",
+      "source": "douban",
+      "source_label": "豆瓣",
+      "count": 1
+    },
     {
       "title": "Arke",
       "film": "",
@@ -409,39 +442,6 @@
       "text": "2026 风格万相影展重看，更新了短评，现评 5 星",
       "link": "https://movie.douban.com/subject/1302542/",
       "date": "2026-11-21 10:02",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "重新评价：碧海蓝天",
-      "film": "",
-      "text": "20260719 艺术影展重看，更新了短评，现评 5 星",
-      "link": "https://movie.douban.com/subject/1300960/",
-      "date": "2026-11-21 10:02",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "重新评价：钢的琴",
-      "film": "",
-      "text": "2026.7.12 影展重看，更新了短评，现评 4 星",
-      "link": "https://movie.douban.com/subject/4876722/",
-      "date": "2026-11-21 10:02",
-      "image": "",
-      "source": "douban",
-      "source_label": "豆瓣",
-      "count": 1
-    },
-    {
-      "title": "牺牲 Offret‎ (1986)",
-      "film": "牺牲 Offret‎ (1986)",
-      "text": "前半段昏昏欲睡，后半段直呼牛逼。大师就是大师，把人生哲学、化繁为简、被物质禁锢的思想、新生与毁灭、阶级与人性、不破...",
-      "link": "https://www.douban.com/people/122411510/status/10085466088/?_spm_id=MTIyNDExNTEw",
-      "date": "2026-11-19 22:30",
       "image": "",
       "source": "douban",
       "source_label": "豆瓣",
