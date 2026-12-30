@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 09:10",
+ "updated": "2026-12-30 09:08",
  "weeks": [
   {
    "key": "prev",
@@ -53,7 +53,7 @@
         "Wavve",
         "tvN"
        ],
-       "ep_name": "第 6 集",
+       "ep_name": "消失的她",
        "url": "https://www.themoviedb.org/tv/64840?language=zh-CN",
        "date": "2026-12-21",
        "kind": "tv"
@@ -163,7 +163,7 @@
         "Wavve",
         "tvN"
        ],
-       "ep_name": "第 7 集",
+       "ep_name": "消失的他",
        "url": "https://www.themoviedb.org/tv/64840?language=zh-CN",
        "date": "2026-12-22",
        "kind": "tv"
@@ -818,7 +818,7 @@
         "Wavve",
         "tvN"
        ],
-       "ep_name": "第 8 集",
+       "ep_name": "三人的聚餐",
        "url": "https://www.themoviedb.org/tv/64840?language=zh-CN",
        "date": "2026-12-28",
        "kind": "tv"
@@ -844,7 +844,7 @@
      "date": "2026-12-29",
      "weekday": "周二",
      "weekday_en": "Tue",
-     "is_today": true,
+     "is_today": false,
      "items": [
       {
        "cn": "Dil Ki Bewafaiyaan",
@@ -938,7 +938,7 @@
      "date": "2026-12-30",
      "weekday": "周三",
      "weekday_en": "Wed",
-     "is_today": false,
+     "is_today": true,
      "items": [
       {
        "cn": "Dil Ki Bewafaiyaan",
@@ -1699,6 +1699,7 @@
   "The Story Untold",
   "Vida",
   "My Sibling's Romance",
+  "닥터 후",
   "GROTESQQQUE",
   "Sacred Jewel",
   "Dhai Chaal",
@@ -1716,7 +1717,6 @@
   "어른왕자",
   "재벌가 액막이 신부",
   "미스틱: 내일의 스타를 조각하다",
-  "내 아내의 속사정",
   "상공주"
  ]
 }
