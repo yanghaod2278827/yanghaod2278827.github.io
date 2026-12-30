@@ -2,6 +2,7 @@
 title: 批量静默卸载 27 个软件：卸载器开关、锁屏点击与残留清理
 slug: silent-uninstall-windows
 date: 2026-12-27T15:12:00+08:00
+lastmod: 2026-12-30
 tags: ["Windows", "自动化"]
 categories: ["工具"]
 cover:
@@ -9,7 +10,7 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: 2026-12-26 在一台 Windows 11 机器上批量静默卸载 27 个软件：按安装器家族（MSI、Inno Setup、NSIS、electron-builder、Steam、便携版）找静默开关，27 项全部核验通过、共释放 19.33 GB。三个开关无效的例外靠不带参数的卸载器或 PostMessage 点自绘窗口解决；会话锁屏时用 PrintWindow 截窗；迅游留下 boot-start 内核驱动要手动删；WPS 的 11 个 UserChoice 关联受哈希保护，只能交给用户在设置里改。
+summary: 2026-12-26 在一台 Windows 11 机器上批量静默卸载 27 个软件：按安装器家族（MSI、Inno Setup、NSIS、electron-builder、Steam、便携版）找静默开关，27 项全部核验通过、共释放 19.33 GB。三个开关无效的例外靠不带参数的卸载器或 PostMessage 点自绘窗口解决；会话锁屏时用 PrintWindow 截窗；游戏加速器留下 boot-start 内核驱动要手动删；WPS 的 11 个 UserChoice 关联受哈希保护，只能交给用户在设置里改。
 ---
 
 > **摘要**：批量卸载 Windows 软件没有统一入口，每个卸载器都要自己试开关。2026-12-26 在一台 Windows 11 机器上卸载 27 个不再使用的程序：MSI、Inno Setup、NSIS、electron-builder、Steam 与自绘卸载器各有各的静默参数，27 项全部核验通过、共释放 19.33 GB。过程里遇到三个开关无效的例外、一个卸载后仍会加载的内核驱动服务，以及 WPS 卸载器留下的 11 个受 UserChoice 哈希保护的关联。会话锁屏时，卸载向导照常创建窗口，用 PrintWindow 截图、PostMessage 点击即可走完。
@@ -56,8 +57,8 @@ summary: 2026-12-26 在一台 Windows 11 机器上批量静默卸载 27 个软�
 | 安装器家族 | 静默开关 / 做法 | 本次例子 |
 |:--|:--|:--|
 | MSI | `msiexec /x {GUID} /qn /norestart` | XDM |
-| Inno Setup | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` | GOG Galaxy、REDlauncher、屏幕录像专家、AoxVPN |
-| NSIS | `/S` | 多数 NSIS 卸载器（QQ 音乐例外，见第 5 节） |
+| Inno Setup | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` | 游戏平台客户端 A、游戏平台客户端 B、屏幕录像专家、某 VPN 客户端 |
+| NSIS | `/S` | 多数 NSIS 卸载器（某音乐播放器例外，见第 5 节） |
 | electron-builder NSIS | `/allusers /S` 或 `/currentuser /S` | Chatbox、GPT AI Flow、Recordly |
 | Steam 游戏 / 原声 | 删 `steamapps` 目录、`appmanifest_*.acf` 与 `Uninstall\Steam App <id>` | 三款游戏与原声 |
 | 便携版（winget） | 删 `%LOCALAPPDATA%\Microsoft\WinGet\Packages\aria2.*`、HKCU 卸载键与 `Links\aria2c.exe` | aria2 |
@@ -70,13 +71,13 @@ summary: 2026-12-26 在一台 Windows 11 机器上批量静默卸载 27 个软�
 
 | 程序 | 现象 | 处置 |
 |:--|:--|:--|
-| 雷神加速器 | `unins000 /SILENT` 退出码 1 | 不带参数运行；手工删残留 |
-| WeChat 视频下载器 | `/S` 空转；向导死循环 | 手工删目录、注册表与 lnk |
-| Watt Toolkit | `/S` 空转；自绘窗口 | PostMessage 点「确定」「完成」 |
-| 迅游加速器 | 自绘窗，30 秒；留驱动 | `sc stop`、`sc delete`、删 sys |
+| 游戏加速器 A | `unins000 /SILENT` 退出码 1 | 不带参数运行；手工删残留 |
+| 某视频号下载器 | `/S` 空转；向导死循环 | 手工删目录、注册表与 lnk |
+| Steam 辅助工具 | `/S` 空转；自绘窗口 | PostMessage 点「确定」「完成」 |
+| 游戏加速器 B | 自绘窗，30 秒；留驱动 | `sc stop`、`sc delete`、删 sys |
 | aria2（管理员） | `winget uninstall` 报 0x8A15002D | 手工删包目录、注册表与软链接 |
 
-几个细节值得单独说。QQ 音乐真正的静默开关是 `QQMusicUninst.exe /uninstall`：它会启动 `QQMusicService` 并清空安装目录与注册表，约 30 秒；`/s` 或 `/uninstall /s` 都无效。迅游留下的是内核驱动服务而不是普通文件，只删目录的话下次开机它还会加载。还有一类「假失败」：小黑盒语音、小黑盒加速器、MusicBee、酷狗、屏幕录像专家 V2016 在卸载器返回的那一刻核验是 CHECK，几秒到几分钟后目录自己消失或只剩 log/单文件之类的小尾巴，所以短间隔的核验要复查一次再下结论。
+几个细节值得单独说。某音乐播放器真正的静默开关是 `Uninst.exe /uninstall`：它会启动后台服务并清空安装目录与注册表，约 30 秒；`/s` 或 `/uninstall /s` 都无效。游戏加速器 B 留下的是内核驱动服务而不是普通文件，只删目录的话下次开机它还会加载。还有一类「假失败」：几款语音/音乐/加速器类软件在卸载器返回的那一刻核验是 CHECK，几秒到几分钟后目录自己消失或只剩 log/单文件之类的小尾巴，所以短间隔的核验要复查一次再下结论。
 
 ## 6 锁屏下的 GUI 卸载自动化
 
@@ -105,8 +106,8 @@ WPS Office 12.1.0.30321 是用户级安装，位于 `%LOCALAPPDATA%\Kingsoft\WPS
 ## 8 判据
 
 1. **先看安装器家族，再试静默开关。** MSI 用 `msiexec /x /qn`，Inno 用 `/VERYSILENT`，NSIS / electron-builder 用 `/S` 或 `/allusers /S`；自我解包的卸载器要等真正的子进程结束。
-2. **判完成看目录、注册表与服务三项，不看退出码。** Copilot 退出码 20 也卸干净了，WPS 退出码 0 时还没开始卸；卸载后要查服务与驱动，迅游的 `XunYouFilter` 不查就会在下次开机加载。
-3. **静默无效先试「不带参数」。** 雷神加速器不带参数直接跑完；若弹出自绘窗口，PrintWindow 截图加 PostMessage 点击可以绕过锁屏。
+2. **判完成看目录、注册表与服务三项，不看退出码。** Copilot 退出码 20 也卸干净了，WPS 退出码 0 时还没开始卸；卸载后要查服务与驱动，游戏加速器 B 的内核驱动不查就会在下次开机加载。
+3. **静默无效先试「不带参数」。** 游戏加速器 A 不带参数直接跑完；若弹出自绘窗口，PrintWindow 截图加 PostMessage 点击可以绕过锁屏。
 4. **UserChoice 哈希保护下的关联改不了，交给用户。** 不要手改注册表，提示用户在「设置 → 默认应用」里改回。
 
 ## 9 边界与未解

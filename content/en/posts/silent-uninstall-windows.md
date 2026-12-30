@@ -2,6 +2,7 @@
 title: "Silently uninstalling 27 apps: installer switches, locked-screen clicks and leftover cleanup"
 slug: silent-uninstall-windows
 date: 2026-12-27T15:12:00+08:00
+lastmod: 2026-12-30
 tags: ["Windows", "Automation"]
 categories: ["Tools"]
 cover:
@@ -9,7 +10,7 @@ cover:
   hidden: true
   alt: ""
   caption: ""
-summary: "On 2026-12-26 I silently removed 27 programs from one Windows 11 machine by installer family (MSI, Inno Setup, NSIS, electron-builder, Steam, portable). All 27 passed verification and freed 19.33 GB. Three exceptions whose silent switches failed were handled with no-argument uninstallers or PostMessage clicks on custom windows; with the session locked, PrintWindow captured the wizard; XunYou left a boot-start kernel driver to delete by hand; WPS left 11 UserChoice associations protected by a hash and changeable only in Settings."
+summary: "On 2026-12-26 I silently removed 27 programs from one Windows 11 machine by installer family (MSI, Inno Setup, NSIS, electron-builder, Steam, portable). All 27 passed verification and freed 19.33 GB. Three exceptions whose silent switches failed were handled with no-argument uninstallers or PostMessage clicks on custom windows; with the session locked, PrintWindow captured the wizard; a game accelerator left a boot-start kernel driver to delete by hand; WPS left 11 UserChoice associations protected by a hash and changeable only in Settings."
 ---
 
 > **Abstract**: Windows offers no single entry point for batch uninstalling; every uninstaller has to be probed for its own switch. On 2026-12-26 this Windows 11 machine removed 27 unused programs. MSI, Inno Setup, NSIS, electron-builder, Steam and custom uninstallers each have their own silent arguments; all 27 passed verification and freed 19.33 GB in total. The run hit three exceptions whose switches did nothing, a kernel driver service that survived its uninstaller, and 11 UserChoice associations left behind by WPS and protected by a hash. With the session locked, uninstaller wizards still created their windows, and PrintWindow plus PostMessage drove them to completion.
@@ -56,8 +57,8 @@ Size is concentrated: Visual Studio Community 2022 takes 6.90 GB and Copilot 3.9
 | Installer family | Silent switch / method | Examples in this run |
 |:--|:--|:--|
 | MSI | `msiexec /x {GUID} /qn /norestart` | XDM |
-| Inno Setup | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` | GOG Galaxy, REDlauncher, screen recorders, AoxVPN |
-| NSIS | `/S` | most NSIS uninstallers (QQ Music is the exception; see Section 5) |
+| Inno Setup | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` | game platform clients A and B, screen recorders, a VPN client |
+| NSIS | `/S` | most NSIS uninstallers (a music player is the exception; see Section 5) |
 | electron-builder NSIS | `/allusers /S` or `/currentuser /S` | Chatbox, GPT AI Flow, Recordly |
 | Steam games / soundtracks | delete the `steamapps` folder, `appmanifest_*.acf` and `Uninstall\Steam App <id>` | three games and soundtracks |
 | Portable (winget) | delete `%LOCALAPPDATA%\Microsoft\WinGet\Packages\aria2.*`, the HKCU uninstall key and `Links\aria2c.exe` | aria2 |
@@ -70,13 +71,13 @@ Exit codes are only a hint: Copilot's uninstaller returned 20 while folder and r
 
 | Program | Symptom | Handling |
 |:--|:--|:--|
-| LeiGod accelerator | registered `unins000.exe /SILENT` exits 1; Inno log says `Could not call proc` | run `unins000.exe` with no arguments; it finishes on its own; delete leftover `resources/` (744 MB) by hand |
-| WeChatVideoDownloader | `/S` and `/allusers /S` are no-ops (exit 0/2); the wizard loops on a false "still running" check | delete the folder, HKLM32 uninstall key, `%APPDATA%` config and Start menu link by hand |
-| Watt Toolkit (Steam++) | `uninst.exe /S` is a no-op; the non-silent path shows a custom `NiuniuInstallClass` window | PostMessage-click "OK" and then "Finish" |
-| XunYou accelerator | custom `SOUIHOST` window, about 30 s; leaves the boot-start kernel driver `XunYouFilter` | `sc stop`, `sc delete`, then remove `system32\drivers\XunYouFilter.sys` |
+| Game accelerator A | registered `unins000.exe /SILENT` exits 1; Inno log says `Could not call proc` | run `unins000.exe` with no arguments; it finishes on its own; delete leftover `resources/` (744 MB) by hand |
+| A video downloader | `/S` and `/allusers /S` are no-ops (exit 0/2); the wizard loops on a false "still running" check | delete the folder, HKLM32 uninstall key, `%APPDATA%` config and Start menu link by hand |
+| Steam utility | `uninst.exe /S` is a no-op; the non-silent path shows a custom `NiuniuInstallClass` window | PostMessage-click "OK" and then "Finish" |
+| Game accelerator B | custom `SOUIHOST` window, about 30 s; leaves a boot-start kernel driver `XxFilter` | `sc stop`, `sc delete`, then remove `system32\drivers\XxFilter.sys` |
 | aria2 (admin session) | `winget uninstall` returns 0x8A15002D: a user-scope install cannot be removed from an admin session | delete the WinGet package folder, HKCU uninstall key and the `Links\aria2c.exe` symlink by hand |
 
-A few details deserve their own note. QQ Music's real silent switch is `QQMusicUninst.exe /uninstall`: it starts `QQMusicService` and clears the install folder and registry in about 30 s; `/s` and `/uninstall /s` do nothing. XunYou leaves a kernel driver service, not ordinary files, so deleting the folder alone lets it load again on the next boot. There is also a class of false failures: HeyboxChat, HeyboxAcc, MusicBee, Kugou and Screen Recorder V2016 read CHECK at the moment the uninstaller returns, then their folders vanish by themselves seconds or minutes later or leave only a small tail such as a log or a single executable; a quick verification should be repeated before drawing conclusions.
+A few details deserve their own note. one music player's real silent switch is `Uninst.exe /uninstall`: it starts a background service and clears the install folder and registry in about 30 s; `/s` and `/uninstall /s` do nothing. Game accelerator B leaves a kernel driver service, not ordinary files, so deleting the folder alone lets it load again on the next boot. There is also a class of false failures: several voice, music and accelerator programs read CHECK at the moment the uninstaller returns, then their folders vanish by themselves seconds or minutes later or leave only a small tail such as a log or a single executable; a quick verification should be repeated before drawing conclusions.
 
 ## 6 GUI uninstall automation with the session locked
 
@@ -105,8 +106,8 @@ What cannot be changed is the `UserChoice` association of 11 extensions: `.docm`
 ## 8 Tests
 
 1. **Identify the installer family first, then try its switch.** MSI takes `msiexec /x /qn`, Inno takes `/VERYSILENT`, NSIS and electron-builder take `/S` or `/allusers /S`; a self-extracting uninstaller requires waiting for the real child process.
-2. **Judge completion by folder, registry and services, not by exit code.** Copilot returned 20 and was clean; WPS returned 0 before it had started. Check services and drivers afterwards: `XunYouFilter` comes back on the next boot if missed.
-3. **When a silent switch fails, first try no arguments.** LeiGod finishes when run bare; if a custom window appears, PrintWindow plus PostMessage gets through the lock screen.
+2. **Judge completion by folder, registry and services, not by exit code.** Copilot returned 20 and was clean; WPS returned 0 before it had started. Check services and drivers afterwards: the kernel driver comes back on the next boot if missed.
+3. **When a silent switch fails, first try no arguments.** Game accelerator A finishes when run bare; if a custom window appears, PrintWindow plus PostMessage gets through the lock screen.
 4. **Associations under the UserChoice hash cannot be changed programmatically; leave them to the user.** Do not edit the registry by hand; point the user to Settings → Default apps.
 
 ## 9 Limits and open questions

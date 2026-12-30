@@ -2,6 +2,7 @@
 title: "Why Auto Mode Needs a Local Classifier: 33,569 Decisions over 34 Days"
 slug: local-classifier-necessity
 date: 2026-12-15T13:30:00+08:00
+lastmod: 2026-12-30
 tags: ["Claude Code", "Automation"]
 categories: ["Tools"]
 cover:
@@ -43,7 +44,7 @@ This article answers the question with 34 days of local Claude Code transcripts:
 
 The three criteria are defined by what can be observed. **Efficiency** is the extra wait per action plus the number of times a human must step in. **Continuity** is whether work spanning hours or night-time hours proceeds without interruption. **Autonomy** is the share of actions that need no attendant, and whether non-interactive runs can finish.
 
-**2.2 Data and sample.** The data are **865 transcript files** under `~/.claude/projects/C--Users-yanghao/`, covering **2026-11-12 through 2026-12-15 (34 days)**, with **53,885 tool calls** and **53,599 permission decisions**. The read-only script `个人网站维护/scripts/analyze_classifier_decisions.py` produced them; the outputs live in `data/classifier_decisions_stats.{json,md}` in the same workspace. The snapshot was taken at 13:49 on 2026-12-15 and can be regenerated under the same definitions.
+**2.2 Data and sample.** The data are **865 transcript files** under `~/.claude/projects/C--Users-<user>/`, covering **2026-11-12 through 2026-12-15 (34 days)**, with **53,885 tool calls** and **53,599 permission decisions**. The read-only script `个人网站维护/scripts/analyze_classifier_decisions.py` produced them; the outputs live in `data/classifier_decisions_stats.{json,md}` in the same workspace. The snapshot was taken at 13:49 on 2026-12-15 and can be regenerated under the same definitions.
 
 Four biases must be stated. One user, one Windows machine, one model (`deepseek-flash[1m]`) and one gateway; observational counts rather than a controlled with/without comparison; transcripts start only on 11-12; and workload is counted in decisions, which is not the same as risk weight.
 

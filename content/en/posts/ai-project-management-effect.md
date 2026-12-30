@@ -2,7 +2,7 @@
 title: "What AI project management does to AI tasks: evidence from 828 local sessions"
 slug: ai-project-management-effect
 date: 2026-12-13T21:10:00+08:00
-lastmod: 2026-12-17
+lastmod: 2026-12-30
 tags: ["Knowledge Management", "Automation"]
 categories: ["Tools"]
 cover:
@@ -42,7 +42,7 @@ The article proposes no new tool and does not evaluate model capability. It answ
 
 **Project management** means four layers of executable configuration: rules (global and per-project `CLAUDE.md`), memory (cross-session entries), verification (self-check and delivery-audit scripts), and automation (scheduled jobs). **Effect** is measured by six indicators: scale and depth, project attribution, script reuse, rework signals, failure visibility, and performance/cost.
 
-**2.2 Sample and biases.** The sample is **828 transcript files** under `~/.claude/projects/C--Users-yanghao/*.jsonl`, spanning **2026-11-12 to 2026-12-13 (32 days)**, from one user, one machine and one model (`deepseek-flash[1m]`). Five biases must be stated up front:
+**2.2 Sample and biases.** The sample is **828 transcript files** under `~/.claude/projects/C--Users-<user>/*.jsonl`, spanning **2026-11-12 to 2026-12-13 (32 days)**, from one user, one machine and one model (`deepseek-flash[1m]`). Five biases must be stated up front:
 
 1. **Observational, not controlled.** Every contrast is a within-sample grouping; better-managed projects are also the more important ones, so selection bias is present.
 2. **The window is not the full history.** Transcripts start on 11-12; earlier sessions were rotated out. The 32 days are not "all AI usage".

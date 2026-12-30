@@ -15,29 +15,13 @@ The site is open source as well and has its own card on the [Projects](/en/proje
 
 Older posts can be browsed through the [Archive](/en/archives/) (by year), [Tags](/en/tags/) or [Search](/en/search/) (client-side; the index is built at deploy time).
 
-The "Recent updates" timeline on the home page lists new content by date. The [Browse](/en/browse/) page reports visit statistics, and every post and note shows its own view count at the bottom. Analytics run on [GoatCounter](https://www.goatcounter.com/): no cookies, no personal data collected.
+Every post and note shows its own view count at the bottom. Analytics run on [GoatCounter](https://www.goatcounter.com/): no cookies, no personal data collected.
 
 Posts and notes are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); code is MIT.
-
-## Activity
-
-{{< activity-stats >}}
 
 ## Papers
 
 {{< pub-link >}}
-
-## Movies
-
-{{< douban-stats >}}
-
-## Media Charts
-
-{{< charts-stats >}}
-
-## Schedule
-
-[This week](/en/schedule/) lists the next episode of every show on the charts, by US air date (`SxxEyy` plus premiere markers). Data come from TMDB.
 
 ## Contact
 

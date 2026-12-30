@@ -2,7 +2,7 @@
 title: Why AI web agents fail on the last mile
 slug: web-automation-interaction-graph
 date: 2026-11-30T11:40:00+08:00
-lastmod: 2026-12-11
+lastmod: 2026-12-30
 tags: ["Web Scraping", "Data Verification"]
 categories: ["Tools"]
 cover:
@@ -80,7 +80,7 @@ This is a **structured scan, not a systematic review**: arXiv only, no ACM DL, I
 
 ### 4.2 Local cases
 
-The case window is October–November 2026 and covers six recruitment portal families: Goertek hotjob, Changchuan Redsea, BYD, Beisen zhiye (multiple tenants), 51job, and Liepin. Evidence includes on-site screenshots, full field-inventory audits, API read-back records, platform-specific pitfall notes, and the `site_graph` template (nodes = page states with readiness predicates; edges = actions with scope, precondition, and verification).
+The case window is October–November 2026 and covers six family types of corporate recruitment portals (consumer electronics, manufacturing, an EV maker, a multi-tenant portal, and two general job boards; all portal names are anonymised). Evidence includes on-site screenshots, full field-inventory audits, API read-back records, platform-specific pitfall notes, and the `site_graph` template (nodes = page states with readiness predicates; edges = actions with scope, precondition, and verification).
 
 Coding procedure: record the symptom, attribute it to a mechanism (visibility, scope, observation timing, element identity, frame boundary, state pollution, irreversibility, semantic ambiguity), then map it to a literature construct. **No failure rate is computed**: platforms were not uniformly instrumented and session lengths and task counts are not comparable. The article reports which failure types occurred and why, not their proportions.
 
@@ -162,7 +162,7 @@ Coding events from six portal families by mechanism yields eight failure modes. 
 | 4 | Adding a row breaks every "nth element" locator | Element identity drift | BID invalidation / XPath structural fingerprint (X. Zhang et al., 2026) | Recompute the structural key before each action; ban `.first` |
 | 5 | Element is inside an iframe and not found in the main document | State space partitioned by frames | Incomplete node coverage (X. Zhang et al., 2026) | Node id includes the frame path; enumerate frames first |
 | 6 | A leftover dialog silently blocks the save | Unknown-state pollution | Actions require a known state (X. Zhang et al., 2026) | Precondition invariant: no visible modal before saving |
-| 7 | After submission the snapshot freezes; editing the résumé changes nothing | Irreversibility and transaction boundary | Block list + human-in-the-loop (X. Zhang et al., 2026; Y. Zhang et al., 2026a) | Finalise before submission; require human confirmation |
+| 7 | After submission the snapshot freezes; editing saved information changes nothing | Irreversibility and transaction boundary | Block list + human-in-the-loop (X. Zhang et al., 2026; Y. Zhang et al., 2026a) | Finalise before submission; require human confirmation |
 | 8 | "Direction" may mean a programme or a research topic | Semantic grounding, not localisation | Form slot alignment is hard (Li et al., 2025; Gu et al., 2026) | Enumerate candidates and ask a human; do not free-generate |
 
 Three cases carry the argument:

@@ -2,7 +2,7 @@
 title: When should you compact? I analyzed my own transcripts
 slug: when-to-compact
 date: 2026-12-04T16:30:00+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-30
 tags: ["Claude Code", "Data Verification"]
 categories: ["Tools"]
 cover:
@@ -13,7 +13,7 @@ cover:
 summary: "798 sessions, 44,402 turns, 90 days. Latency doubles at 200K — and 16 of my 17 compactions happened above 545K. A longer window first split the slowdown rate by task; then showed that was a disguise: six in ten turns carried images in context, and image-carrying turns are twice as slow at the same token count. A third update made the trigger adaptive too: replaying a speed rule — median latency of the last five valid turns above 20s with context ≥180K — puts writing sessions at a median trigger of 233K and filing/coding at 357–365K without classifying the task, and is now deployed as a status-line hint and hook."
 ---
 
-> **Abstract**: This article tests the feeling that a long session should be compacted at half the window, using local transcripts. The original analysis covered 90 days to 2026-12-04 — 798 sessions and 44,402 turns. Latency does not jump at one point; it climbs continuously, doubling at 200K. Turns above 300K are 41% of the total but consume 65% of all waiting time. Compaction itself works, yet 16 of my 17 events happened above 545K. Extending the window to 2026-12-16 (the 35 days still on disk: 856 sessions, 53,759 turns) showed that the slowdown rate is also task-dependent. Writing and editing tasks add 2.83 s of median latency per 100K tokens; coding and operations tasks add 0.86 s. Within the same writing session, the median at 300–500K is 2.97× the median below 150K. Under the new threshold, all 32 automatic compactions fell between 466K and 475K, while all 11 manual compactions occurred in writing sessions, at a median of 368K. The rule is therefore now tiered by task type rather than fixed at 300K. A same-day addendum narrowed the variable once more: over 35 days, 60.0% of turns had at least one image in context, and within the same context range those turns had twice the median latency of image-free ones. Writing sessions carried images in 88.7% of their turns; among their image-free turns the slowdown slope was only 0.79 s per 100K tokens, practically the same as coding and operations. The 12-17 update replaces the predicted tier with an observed signal: when the median latency of the last five valid turns (100–1,000 output tokens) exceeds 20 seconds for two consecutive windows and context is at least 180K, the speed trigger fires. First-trigger medians are 233K for writing and editing, 261K for job search and admin, 365K for filing and monitoring, and 357K for coding and operations — the tiered rule emerges without classifying the task. The rule is deployed as a status-line segment and a `UserPromptSubmit` hook.
+> **Abstract**: This article tests the feeling that a long session should be compacted at half the window, using local transcripts. The original analysis covered 90 days to 2026-12-04 — 798 sessions and 44,402 turns. Latency does not jump at one point; it climbs continuously, doubling at 200K. Turns above 300K are 41% of the total but consume 65% of all waiting time. Compaction itself works, yet 16 of my 17 events happened above 545K. Extending the window to 2026-12-16 (the 35 days still on disk: 856 sessions, 53,759 turns) showed that the slowdown rate is also task-dependent. Writing and editing tasks add 2.83 s of median latency per 100K tokens; coding and operations tasks add 0.86 s. Within the same writing session, the median at 300–500K is 2.97× the median below 150K. Under the new threshold, all 32 automatic compactions fell between 466K and 475K, while all 11 manual compactions occurred in writing sessions, at a median of 368K. The rule is therefore now tiered by task type rather than fixed at 300K. A same-day addendum narrowed the variable once more: over 35 days, 60.0% of turns had at least one image in context, and within the same context range those turns had twice the median latency of image-free ones. Writing sessions carried images in 88.7% of their turns; among their image-free turns the slowdown slope was only 0.79 s per 100K tokens, practically the same as coding and operations. The 12-17 update replaces the predicted tier with an observed signal: when the median latency of the last five valid turns (100–1,000 output tokens) exceeds 20 seconds for two consecutive windows and context is at least 180K, the speed trigger fires. First-trigger medians are 233K for writing and editing, 261K for admin and records, 365K for filing and monitoring, and 357K for coding and operations — the tiered rule emerges without classifying the task. The rule is deployed as a status-line segment and a `UserPromptSubmit` hook.
 >
 > **Keywords**: context window; compaction; latency; screenshots; adaptive triggering; Claude Code; measurement
 
@@ -64,7 +64,7 @@ The first three ask whether the slowdown is real, whether context causes it, and
 - **Latency**: round-trip time for one turn, from sending the message to receiving the complete reply, including queueing and generation. Not time to first token.
 - **Compaction**: handing the history to the model to summarize, then continuing in the same session. Lossy.
 - **New session**: `/clear` or a fresh session. You carry forward only what you have written to a file. Lossless relative to the history.
-- **Task type**: each session is assigned as a whole from its opening instruction and main object of work to one of five classes — writing and editing, filing and monitoring, coding and operations, job search and administration, and scheduled automation (template sessions launched by scheduled tasks). Where a long session mixes kinds of work, it is labelled by the dominant one.
+- **Task type**: each session is assigned as a whole from its opening instruction and main object of work to one of five classes — writing and editing, filing and monitoring, coding and operations, admin and records, and scheduled automation (template sessions launched by scheduled tasks). Where a long session mixes kinds of work, it is labelled by the dominant one.
 - **Image-carrying turn**: a turn whose context holds at least one image (a PNG/JPG read by the Read tool, or an image pasted directly). The count accumulates images that entered the context since the last compaction and resets at compaction — old images are discarded together with the old history.
 
 Every number below uses these definitions. Context occupancy takes one snippet:
@@ -148,14 +148,14 @@ There is a subtler cost too: **compaction happens when the model is at its least
 
 The original analysis treated context as the only variable and pooled every turn into one curve. After 12-04 a pattern kept recurring: at roughly 300K of context, paper revision was already taking tens of seconds per turn, while a script or file-organising session in the very same hour finished in seconds to low tens of seconds.
 
-Splitting the 856 sessions and 53,759 turns of 11-12 to 12-16 by task type makes the gap plain. Writing and editing accounts for 28 sessions (18,989 turns), filing and monitoring 34 (11,222), coding and operations 34 (11,728), job search and administration 13 (4,737), and scheduled automation 736 (6,797). Eleven short sessions (286 turns) could not be classified and are left out.
+Splitting the 856 sessions and 53,759 turns of 11-12 to 12-16 by task type makes the gap plain. Writing and editing accounts for 28 sessions (18,989 turns), filing and monitoring 34 (11,222), coding and operations 34 (11,728), admin and records 13 (4,737), and scheduled automation 736 (6,797). Eleven short sessions (286 turns) could not be classified and are left out.
 
 **Table 5　Median latency by task type and context range**
 
 | Task type | Turns | <150K | 150–300K | 300–500K | Slope (s/100K) |
 |:--|---:|---:|---:|---:|---:|
 | Writing & editing | 18,989 | 3.9s | 8.0s | 13.1s | 2.83 |
-| Job search & admin | 4,737 | 3.0s | 5.3s | 10.5s | 2.32 |
+| Admin & records | 4,737 | 3.0s | 5.3s | 10.5s | 2.32 |
 | Filing & monitoring | 11,222 | 2.8s | 3.8s | 6.5s | 1.14 |
 | Coding & ops | 11,728 | 3.1s | 4.8s | 5.9s | 0.86 |
 | Scheduled automation | 6,797 | 2.1s | 3.0s | — | 0.59 |
@@ -165,7 +165,7 @@ Writing and editing still has 3,203 turns at ≥500K (median 19.2s), against 8.4
 <figure>
 <img src="/images/posts/when-to-compact/en/fig2-task-type-latency.png" alt="Median latency against context size for four task types">
 <figcaption>Figure 2　Median latency against context size for four task types (2026-11-12 to 12-16)
-<p>The x-axis uses the midpoints of the three ranges in Table 5 (75K, 225K, 400K). Writing and job-search lines rise visibly faster; filing and coding stay below 7 seconds even at 300–500K.</p>
+<p>The x-axis uses the midpoints of the three ranges in Table 5 (75K, 225K, 400K). Writing and admin lines rise visibly faster; filing and coding stay below 7 seconds even at 300–500K.</p>
 </figcaption>
 <!-- fig-values: 75,225,400,3.9,8.0,13.1,3.0,5.3,10.5,2.8,3.8,6.5,3.1,4.8,5.9 -->
 </figure>
@@ -175,7 +175,7 @@ Writing and editing still has 3,203 turns at ≥500K (median 19.2s), against 8.4
 | Task type | Within-session ratio (sessions) | Ratio with output held to 100–1,000 tokens | Median output per turn | Turns per prompt |
 |:--|---:|---:|---:|---:|
 | Writing & editing | 2.97× (21) | 3.64× | 378 | 28 |
-| Job search & admin | 4.02× (6) | 3.94× | 436 | 21 |
+| Admin & records | 4.02× (6) | 3.94× | 436 | 21 |
 | Filing & monitoring | 2.18× (12) | 2.28× | 355 | 18 |
 | Coding & ops | 1.90× (12) | 2.00× | 411 | 21 |
 | Scheduled automation | — | — | 236 | 10 |
@@ -192,7 +192,7 @@ Note: the within-session ratio is the median across sessions of the 300–500K m
 
 What the tables say:
 
-- **Writing and editing is the steepest.** Median latency rises from 3.9s below 150K to 13.1s at 300–500K, an increase of 2.83s per +100K. Across the 21 pair-able writing sessions the within-session ratio has a median of 2.97× (IQR 2.09–5.26×), the worst being 9.59× (2.25s → 21.56s). Job search and administration is also document-heavy (résumés, ledgers, qualification dossiers) and sits in the same band at 4.02×. This is a grouping by task type; Section 10 breaks it into a more specific variable — 88.7% of writing turns carry images in context.
+- **Writing and editing is the steepest.** Median latency rises from 3.9s below 150K to 13.1s at 300–500K, an increase of 2.83s per +100K. Across the 21 pair-able writing sessions the within-session ratio has a median of 2.97× (IQR 2.09–5.26×), the worst being 9.59× (2.25s → 21.56s). Admin and records work is also document-heavy (forms, ledgers, filing) and sits in the same band at 4.02×. This is a grouping by task type; Section 10 breaks it into a more specific variable — 88.7% of writing turns carry images in context.
 - **Execution tasks age far more gently.** Coding and operations adds 0.86s per +100K and 1.90× within sessions; filing and monitoring adds 1.14s and 2.18×; scheduled automation moves only from 2.1s to 3.0s between its two populated ranges.
 - **Longer outputs do not explain it.** Median output per turn is 355–436 tokens and median thinking tokens 98–128 across the four main types. Restricting to turns with 100–1,000 output tokens leaves writing at 3.64× and the ordering intact (Table 6). Cache-hit rates are above 99.8% in all four.
 - **Peak-hour scheduling does not explain it either.** Pairing turns by date, hour and the 250–450K context band yields 66 pairs in which writing is slower in 44 (67%), with a median ratio of 1.63× and 25 pairs above 2×. The extremes are stark: at 14:00 on 12-16 a literature-review session had a median latency of 114.8s against 7.7s for a coding session in the same hour (15.0×) — but on later inspection that session had 69 screenshots in its context at the time (Section 10), so this pair can no longer serve as evidence for task type. Dropping the session and re-pairing leaves 40 of 59 pairs with writing slower (68%), median ratio 1.65×, 22 pairs above 2×. The next extreme is 16:00 on 12-07: a writing session at 91.4s against 7.6s for filing (12.1×).
@@ -212,7 +212,7 @@ On 12-04 I lowered the auto-compact window from 900000 to 500000. Between then a
 | After 12-04 | Auto | 32 | 468K (466–475K) | 10.4s |
 | After 12-04 | Manual | 11 | 368K (282–529K) | 30.4s |
 
-- **The automatic net is pinned at 468K.** All 32 automatic events fall between 466K and 475K and cover every type: writing and editing 14, filing and monitoring 10, job search and administration 7, coding and operations 1. It fires at the threshold regardless of speed.
+- **The automatic net is pinned at 468K.** All 32 automatic events fall between 466K and 475K and cover every type: writing and editing 14, filing and monitoring 10, admin and records 7, coding and operations 1. It fires at the threshold regardless of speed.
 - **Manual compaction happens only in writing, and far below the threshold.** All 11 manual events after 12-04 occurred in writing and editing sessions (10 in paper-revision sessions and 1 in a literature review), at a median context of 368K — about 100K below the automatic net, range 282–529K. Their median latency over the preceding 15 turns was 30.4s, close to three times the 10.4s seen before automatic events. What drives manual compaction is "already too slow to work", not a percentage.
 - **The 12-16 example.** A literature-review session was compacted manually at 292K (with 90 screenshots in its context; see Section 10); the 15 turns before it had a median latency of 66.1s, and the 14:00 hour for that session ran at 114.8s against 7.7s for a coding session in the same hour. The context was nowhere near the 466K automatic line, yet the session was too slow to use; after compaction it dropped to about 14K. The example still shows that "too slow to work" is what drives a manual compaction; why it was that slow requires the screenshot layer — Section 10.
 
@@ -273,21 +273,21 @@ At the same context range, 150K–500K tokens, having images inside doubles the 
 
 ### 10.2 Most of the task-type gap is "who reads images"
 
-Once "is there an image" is pulled out, most of the task-type gap in Section 8 disappears — because the share of image-carrying turns varies by type: writing and editing 88.7% (median 22 images on those turns), job search and administration 81.9% (8), coding and operations 61.9% (5), filing and monitoring 38.2% (7), scheduled automation 0.0%.
+Once "is there an image" is pulled out, most of the task-type gap in Section 8 disappears — because the share of image-carrying turns varies by type: writing and editing 88.7% (median 22 images on those turns), admin and records 81.9% (8), coding and operations 61.9% (5), filing and monitoring 38.2% (7), scheduled automation 0.0%.
 
 **Table 10　Latency slope by task type, image-free vs image-carrying turns (s/100K)**
 
 | Task type | Share of turns with images | Slope, no image | Slope, with image |
 |:--|--:|--:|--:|
 | Writing & editing | 88.7% | 0.79 | 2.65 |
-| Job search & admin | 81.9% | 1.08 | 2.21 |
+| Admin & records | 81.9% | 1.08 | 2.21 |
 | Filing & monitoring | 38.2% | 0.66 | 1.24 |
 | Coding & ops | 61.9% | 0.78 | 0.67 |
 | Scheduled automation | 0.0% | 0.59 | — |
 
 Note: each slope is fitted to the median latency of that group's three context ranges (<150K / 150–300K / 300–500K) at the range midpoints, as in Table 5; scheduled automation has only two populated ranges and uses the value from Table 5.
 
-Among image-free turns the slope for writing and editing is only 0.79 s/100K, practically the same as coding and operations (0.78) and filing and monitoring (0.66); only among image-carrying turns does it rise to 2.65. Within ranges: writing at 150–300K has a median of 2.9s without images (617 turns) and 8.9s with them (5,896 turns); at 300–500K, 5.3s (209 turns) against 13.6s (5,826 turns). Job search behaves the same way (3.5 / 5.7s without images; 5.7 / 11.3s with). In other words, the "writing and editing is the steepest" pattern in Section 8 is mostly "writing sessions read the most images" — revision looks at renders, layout and figures, so reading images is part of the workflow and shows up in the guise of a task type.
+Among image-free turns the slope for writing and editing is only 0.79 s/100K, practically the same as coding and operations (0.78) and filing and monitoring (0.66); only among image-carrying turns does it rise to 2.65. Within ranges: writing at 150–300K has a median of 2.9s without images (617 turns) and 8.9s with them (5,896 turns); at 300–500K, 5.3s (209 turns) against 13.6s (5,826 turns). Admin work behaves the same way (3.5 / 5.7s without images; 5.7 / 11.3s with). In other words, the "writing and editing is the steepest" pattern in Section 8 is mostly "writing sessions read the most images" — revision looks at renders, layout and figures, so reading images is part of the workflow and shows up in the guise of a task type.
 
 This does not make the tiered rule useless: the tiers were set from the surface pattern, and they still catch the slow sessions (writing really should be compacted first); what needs revising is the reason. Dropping the 12-16 session entirely and recomputing gives a writing slope of 2.94 s/100K and 40 of 59 same-hour pairs with writing slower (68%) — Section 8's numbers do not rest on that one session; but once split by images, the task-type line is essentially flat.
 
@@ -302,7 +302,7 @@ The rule: take the median latency of the last 5 valid turns (100–1,000 output 
 | Task type | Sessions with peak ≥250K | Triggered | Median trigger ctx | P25–P75 | Triggered before 300K |
 |:--|--:|--:|--:|:--|--:|
 | Writing & editing | 22 | 21 | 233K | 207–306K | 16 |
-| Job search & admin | 8 | 6 | 261K | 190–323K | 4 |
+| Admin & records | 8 | 6 | 261K | 190–323K | 4 |
 | Filing & monitoring | 20 | 9 | 365K | 286–429K | 2 |
 | Coding & ops | 19 | 7 | 357K | 298–431K | 2 |
 | Scheduled automation | 1 | 0 | — | — | 0 |
@@ -310,12 +310,12 @@ The rule: take the median latency of the last 5 valid turns (100–1,000 output 
 <figure>
 <img src="/images/posts/when-to-compact/en/fig5-speed-trigger-ctx.png" alt="Median context at first speed-triggered compaction by task type">
 <figcaption>Figure 5　Median context at first speed-triggered compaction, by task type (35-day round replay)
-<p>Rule: median latency of the last 5 valid turns (100–1,000 output tokens) above 20 seconds for two consecutive windows, with context ≥180K; sessions with peak ≥250K only. Without classifying the task, the speed signal puts writing and job search at 230–260K and filing and coding at 350–365K.</p>
+<p>Rule: median latency of the last 5 valid turns (100–1,000 output tokens) above 20 seconds for two consecutive windows, with context ≥180K; sessions with peak ≥250K only. Without classifying the task, the speed signal puts writing and admin at 230–260K and filing and coding at 350–365K.</p>
 </figcaption>
 <!-- fig-values: 233,261,365,357 -->
 </figure>
 
-No session classification is needed: the speed signal puts writing and job search at 230–260K and leaves filing and coding at 350–365K, almost exactly the manual tiers in Section 13. About half of the filing and coding sessions whose peak passed 250K never triggered (11/20 and 12/19): they stayed fast and never needed an early compaction. Parameter sensitivity supports this: moving the slow line from 18 to 22 seconds shifts the writing median only between 230K and 235K, job search between 261K and 284K, filing between 319K and 409K, coding between 320K and 360K; raising the floor from 150K to 200K drops one job-search and one filing session, leaving writing unchanged.
+No session classification is needed: the speed signal puts writing and admin at 230–260K and leaves filing and coding at 350–365K, almost exactly the manual tiers in Section 13. About half of the filing and coding sessions whose peak passed 250K never triggered (11/20 and 12/19): they stayed fast and never needed an early compaction. Parameter sensitivity supports this: moving the slow line from 18 to 22 seconds shifts the writing median only between 230K and 235K, admin work between 261K and 284K, filing between 319K and 409K, coding between 320K and 360K; raising the floor from 150K to 200K drops one admin and one filing session, leaving writing unchanged.
 
 Two simpler rules were tried and rejected on the replay. "Drop to 0.5× this session's first-10-turn baseline" fires in almost every long session as soon as it crosses the floor (160–210K), with no separation between types — the early baseline is too noisy. A pure throughput threshold (<40 or <50 tok/s) separates the types less well than the latency threshold. Output tokens also have to be limited to 100–1,000: without that, a long answer alone pushes latency past 20 seconds and produces false alarms.
 
@@ -344,7 +344,7 @@ The original version set a single manual line at 300K. The 12-16 update splits i
 
 | Task type | Start wrapping up | Compact manually | Automatic net |
 |:--|:--|:--|:--|
-| Writing & editing, job search & admin | 200–250K | **250–300K** | 500K (observed 468K) |
+| Writing & editing, admin and records | 200–250K | **250–300K** | 500K (observed 468K) |
 | Filing & monitoring, coding & ops | 300K | 350–400K | 500K (observed 468K) |
 | Scheduled automation | Not needed | Not needed | 500K (observed 468K) |
 
@@ -377,7 +377,7 @@ These conclusions have a clear scope. Using them outside it will mislead you:
 4. **The correction-phrase sample is 27 events.** It is directional evidence only, not enough to support a strong claim that long context makes people easier to mislead.
 5. **API calls and other clients are not covered.** The results hold for Claude Code sessions and should not be generalized to every LLM workflow.
 6. **Task type is a session-level manual label.** Each session is classified as a whole from its opening instruction and main object; a few long sessions mix work (a paper-revision session also runs scripts). Scheduled-automation sessions are numerous (736) but 99% of their turns sit below 150K, so their slope rests on two buckets and is a baseline only.
-7. **The updated window is only 35 days.** Local transcripts go back to 2026-11-12, so the original 90-day absolute numbers cannot be compared with the update; within the new window only 21 writing sessions and 6 job-search sessions are pair-able, so the type-level ratios carry wide confidence intervals.
+7. **The updated window is only 35 days.** Local transcripts go back to 2026-11-12, so the original 90-day absolute numbers cannot be compared with the update; within the new window only 21 writing sessions and 6 admin sessions are pair-able, so the type-level ratios carry wide confidence intervals.
 8. **The mechanism is still unidentified, but Section 10 offers a candidate.** Writing remains slower under the same date, hour and output length, which rules out peak-hour load and longer outputs; Section 10 then finds that 88.7% of its turns carry images in context, and among image-free turns its slope is nearly the same as other types — most of the task-type gap in Section 8 can be absorbed by the more specific variable "images". Why images slow requests down — multimodal encoding, cache lookup, server routing — is equally invisible in the transcripts; no conclusion yet.
 9. **The image effect is observational too.** Nothing in the historical part is an experiment. Turns and sessions "with images" were not randomly assigned: sessions that read images also tend to be the more complex, longer-context ones (image-carrying turns have a median context of 226K–652K, image-free ones mostly 100–200K). Table 9 compares within a context range to hold that confound down, but selection within a range cannot be ruled out. And the 12-16 session was still fast with 17–49 images in the morning, only turning slow at 11:51 (21–37 images at 11:40–11:49 were still 1.5–8.8s), so image count is not a simple threshold switch; server-side load by time of day very likely plays a part. "Screenshots slow it down" is the reading that fits the data best, not a proven cause.
 10. **The speed-trigger rule was chosen on the same data it was evaluated on.** There is no holdout and no online A/B; the smaller classes have only 6–9 triggered sessions (writing's 21 are the strongest); a day when the server degrades globally raises every session's latency, and the 180K floor only blocks false alarms in short sessions, not early reminders above 200K; and the speed signal lags the slowdown, so it is a reminder only and does not replace the tier table in Section 13 or the 500K automatic net.

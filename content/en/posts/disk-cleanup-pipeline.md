@@ -2,7 +2,7 @@
 title: Disk cleanup is not about deleting the biggest files
 slug: disk-cleanup-pipeline
 date: 2026-12-08T16:30:00+08:00
-lastmod: 2026-12-27
+lastmod: 2026-12-30
 tags: ["Automation", "Media"]
 categories: ["Tools"]
 cover:
@@ -77,7 +77,7 @@ The two drives therefore need two treatments: D: has "too much content", handled
 
 The directory scan answers "which tree is large"; the extension profile answers "which class has a uniform treatment". A full-drive profile produces five tables: extensions, file age, same-size duplicate candidates, largest files, and directory distribution.
 
-The first candidates were 47,362 uncompressed BMP files (87 GB), 610 WAV files (42.7 GB), 32.6 GB of DJI `.LRF` proxies, and a set of high-bitrate lecture recordings. Each is "one class, one treatment" and therefore batchable. The thesis data directories had no uniform shape at all — the answer there was to leave them alone.
+The first candidates were 47,362 uncompressed BMP files (87 GB), 610 WAV files (42.7 GB), 32.6 GB of drone `.LRF` proxies, and a set of high-bitrate lecture recordings. Each is "one class, one treatment" and therefore batchable. The thesis data directories had no uniform shape at all — the answer there was to leave them alone.
 
 ## 4 Classify: definitions first, then tools
 
@@ -117,26 +117,26 @@ C: recovered 347 GB from four kinds of items, none of them a "data directory". E
 
 | Item | Path | Reclaimed | Criterion |
 |:--|:--|--:|:--|
-| Jianying cache | `AppData\Local\JianyingPro\User Data\Cache` | 56.8 GB | Cache only; draft projects untouched |
-| NetEase CloudMusic cache | `AppData\Local\Netease\CloudMusic\Cache` | 27.5 GB | Rebuildable; playlists and downloads excluded |
+| Video editor cache | `AppData\Local\<video editor>\User Data\Cache` | 56.8 GB | Cache only; draft projects untouched |
+| Music app cache | `AppData\Local\<music app>\Cache` | 27.5 GB | Rebuildable; playlists and downloads excluded |
 | Installer archive | `C:\_归档_安装介质_20261124` | 92.7 GB | Every package corresponds to installed software |
 | Kernel reports | `C:\Windows\LiveKernelReports` | 14.8 GB | No open BSOD/driver investigation |
 | Upgrade leftovers | `C:\$GetCurrent` | 5.6 GB | Upgrade complete, rollback window passed |
 | Temp files | User Temp + Windows Temp | 6.9 GB | Locked files skipped and logged |
-| Games | League of Legends + five Steam titles | 134 GB | No longer played; official uninstallers |
+| Games | a MOBA title + five Steam titles | 134 GB | No longer played; official uninstallers |
 | Page file | `C:\pagefile.sys` | 48 GB pending | Fixed 16 GB, shrinks on reboot |
 
 <figure>
-<img src="/images/posts/disk-cleanup-pipeline/en/fig1-c-reclaim.png" alt="Space reclaimed by item on C: Jianying, NetEase, installers, kernel dumps, upgrade residue, temp files and games">
+<img src="/images/posts/disk-cleanup-pipeline/en/fig1-c-reclaim.png" alt="Space reclaimed by item on C: video editor, music app, installers, kernel dumps, upgrade residue, temp files and games">
 <figcaption>Figure 1　Space reclaimed by item on C: (executed 2026-12-07, GB)
-<p>Games (134 GB) covers League of Legends plus five Steam titles (detail in Table 6); the 48 GB pending from the page file takes effect after reboot and is excluded. Paths and criteria are in Table 5.</p>
+<p>Games (134 GB) covers the MOBA title plus five Steam titles (detail in Table 6); the 48 GB pending from the page file takes effect after reboot and is excluded. Paths and criteria are in Table 5.</p>
 </figcaption>
 <!-- fig-values: 56.8,27.5,92.7,14.8,5.6,6.9,134.0 -->
 </figure>
 
 ### 5.1 Caches: the largest and safest block
 
-Jianying's `Cache` directory alone held 56.8 GB (83 entries); NetEase CloudMusic 27.5 GB. Together 84.3 GB — the largest single class on C:.
+The video editor's `Cache` directory alone held 56.8 GB (83 entries); the music app 27.5 GB. Together 84.3 GB — the largest single class on C:.
 
 Safety comes from the path: only the `Cache` subdirectory is removed. `Drafts` (editing projects), downloaded songs and user configuration are untouched. The cost is a slower first launch while caches rebuild. **The criterion is not "the whole app folder is disposable" but "can the program rebuild this subdirectory itself"** — that is what makes it a cache.
 
@@ -160,19 +160,19 @@ The policy was **no process killing and no forced deletion**: failures are skipp
 
 ### 5.5 Games: 134 GB, uninstalled rather than deleted
 
-League of Legends took 45 GB; WeGame's bundled NSIS uninstaller ran silently with `/S` and finished in about four minutes with exit code 0. Steam accounted for 89.2 GB:
+The MOBA title took 45 GB; the platform's bundled NSIS uninstaller ran silently with `/S` and finished in about four minutes with exit code 0. Steam accounted for 89.2 GB:
 
 **Table 6　Steam uninstall detail**
 
 | Item | Size | Note |
 |:--|--:|:--|
-| Overwatch | 73.7 GB | Install directory + appmanifest |
-| Black Myth benchmark | 7.8 GB | Benchmark tool, not the full game |
-| Wallpaper Engine | 5.5 GB | Main library + workshop + second library |
-| Leftover folders | 2.2 GB | Detroit, ArtOfWar, an empty Wukong shell |
+| An FPS title | 73.7 GB | Install directory + appmanifest |
+| An action-game benchmark | 7.8 GB | Benchmark tool, not the full game |
+| A wallpaper app | 5.5 GB | Main library + workshop + second library |
+| Leftover folders | 2.2 GB | three empty game shells |
 | Total | 89.2 GB | Three-place leftover check afterwards |
 
-Deleting a Steam game's directory plus `appmanifest` matches the official uninstall. But removal is not the same as clean — Wallpaper Engine kept a service pointing at the deleted executable, and all three places must be checked (Section 8).
+Deleting a Steam game's directory plus `appmanifest` matches the official uninstall. But removal is not the same as clean — a wallpaper app kept a service pointing at the deleted executable, and all three places must be checked (Section 8).
 
 ### 5.6 Page file: 64 GB to 16 GB, effective on reboot
 
@@ -230,9 +230,9 @@ Of 176 candidates, 171 succeeded, recovering 195.3 GiB. Two `.ts` files with PTS
 
 ## 8 Uninstalling is not deleting the folder
 
-For non-Steam software, use the vendor uninstaller — the League of Legends NSIS uninstaller accepts `/S` and removed 45 GB in about four minutes.
+For non-Steam software, use the vendor uninstaller — the MOBA title's NSIS uninstaller accepts `/S` and removed 45 GB in about four minutes.
 
-But removal is not the same as clean. Wallpaper Engine left a service pointing at a deleted executable, a binary under `SysWOW64`, and an uninstall registry entry; all three had to be removed manually. The criterion is "all three checked" — service, `HKLM\...\Uninstall`, and leftover executables — not "the folder is gone". The silent switches, exception handling and three-point verification used for a 27-program batch are in [Silently uninstalling 27 apps](/en/posts/2026/12/silent-uninstall-windows/).
+But removal is not the same as clean. the wallpaper app left a service pointing at a deleted executable, a binary under `SysWOW64`, and an uninstall registry entry; all three had to be removed manually. The criterion is "all three checked" — service, `HKLM\...\Uninstall`, and leftover executables — not "the folder is gone". The silent switches, exception handling and three-point verification used for a 27-program batch are in [Silently uninstalling 27 apps](/en/posts/2026/12/silent-uninstall-windows/).
 
 ## 9 Six engineering pitfalls: symptom, cause, fix
 

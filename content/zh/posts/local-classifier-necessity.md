@@ -2,6 +2,7 @@
 title: 本地分类器的必要性：34 天、33,569 次 auto mode 裁决的实测
 slug: local-classifier-necessity
 date: 2026-12-15T13:30:00+08:00
+lastmod: 2026-12-30
 tags: ["Claude Code", "自动化"]
 categories: ["工具"]
 cover:
@@ -43,7 +44,7 @@ summary: 本机走 DeepSeek 网关，auto mode 靠 CLAUDE_CODE_AUTO_MODE_SERVER=
 
 三项指标按可观测的东西定义。**高效**看单次动作的额外等待和需要人介入的次数；**连续性**看跨小时、夜间时段的任务能否不中断地推进；**自动化性**看无需人值守的动作占比，以及非交互路径能否跑完。
 
-**2.2 数据与样本。** 数据来自 `~/.claude/projects/C--Users-yanghao/` 下的 **865 个转录文件**，时间跨度 **2026-11-12 至 2026-12-15（34 天）**，共 **53,885 次工具调用**、**53,599 条权限裁决**。统计脚本为 `个人网站维护/scripts/analyze_classifier_decisions.py`（只读），结果落在同工作区 `data/classifier_decisions_stats.{json,md}`，统计时点为 2026-12-15 13:49，可按同口径重跑。
+**2.2 数据与样本。** 数据来自 `~/.claude/projects/C--Users-<user>/` 下的 **865 个转录文件**，时间跨度 **2026-11-12 至 2026-12-15（34 天）**，共 **53,885 次工具调用**、**53,599 条权限裁决**。统计脚本为 `个人网站维护/scripts/analyze_classifier_decisions.py`（只读），结果落在同工作区 `data/classifier_decisions_stats.{json,md}`，统计时点为 2026-12-15 13:49，可按同口径重跑。
 
 样本有四个必须说明的偏差：单一用户、单台 Windows 机器、单一模型（`deepseek-flash[1m]`）与单一网关；观察性统计，不是「有/无分类器」的对照实验；转录只覆盖 11-12 之后，更早的使用不在窗口内；分类器的工作量以「裁决次数」计，不等价于风险权重。
 

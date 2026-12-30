@@ -64,19 +64,8 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
         name = "github"
         url = "https://github.com/yanghaod2278827"
       [[languages.zh.params.socialIcons]]
-        name = "bilibili"
-        url = "https://space.bilibili.com/357798787"
-      # 抖音：抖音号 d2278827；主页 URL 由分享短链 v.douyin.com/B7vVqFKo4l8 解析出的 sec_uid 拼成
-      [[languages.zh.params.socialIcons]]
-        name = "tiktok"
-        title = "抖音"
-        url = "https://www.douyin.com/user/MS4wLjABAAAA23-trcRF6O0CgMplB8ae7Ryt2utjgKi1xcubyDvLir0"
-      [[languages.zh.params.socialIcons]]
         name = "email"
         url = "mailto:1936693568@qq.com"
-      [[languages.zh.params.socialIcons]]
-        name = "douban"
-        url = "https://www.douban.com/people/d2278827/"
       [[languages.zh.params.socialIcons]]
         name = "orcid"
         url = "https://orcid.org/0009-0001-7869-3957"
@@ -94,10 +83,6 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
       url = "/posts/"
       weight = 1
     [[languages.zh.menu.main]]
-      name = "动态"
-      url = "/activity/"
-      weight = 2
-    [[languages.zh.menu.main]]
       name = "笔记"
       url = "/notebook/"
       weight = 4
@@ -106,14 +91,6 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
       url = "/projects/"
       weight = 3
     [[languages.zh.menu.main]]
-      name = "观影"
-      url = "/movies/"
-      weight = 5
-    [[languages.zh.menu.main]]
-      name = "影视榜单"
-      url = "/charts/"
-      weight = 6
-    [[languages.zh.menu.main]]
       name = "论文"
       url = "/publications/"
       weight = 8
@@ -121,14 +98,6 @@ claude-worklog-dida — 从会话和文件时间戳还原每天做过的事
       name = "归档"
       url = "/archives/"
       weight = 9
-    [[languages.zh.menu.main]]
-      name = "浏览"
-      url = "/browse/"
-      weight = 10
-    [[languages.zh.menu.main]]
-      name = "播出"
-      url = "/schedule/"
-      weight = 7
     [[languages.zh.menu.main]]
       name = "关于"
       url = "/about/"
@@ -154,20 +123,8 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
         name = "github"
         url = "https://github.com/yanghaod2278827"
       [[languages.en.params.socialIcons]]
-        name = "bilibili"
-        url = "https://space.bilibili.com/357798787"
-      # 抖音：只有抖音号 d2278827，没有公开主页 URL（抖音主页要 sec_uid），
-      # 先用「按用户搜索」的地址兜底；拿到主页链接后把 url 换掉即可
-      [[languages.en.params.socialIcons]]
-        name = "tiktok"
-        title = "Douyin"
-        url = "https://www.douyin.com/user/MS4wLjABAAAA23-trcRF6O0CgMplB8ae7Ryt2utjgKi1xcubyDvLir0"
-      [[languages.en.params.socialIcons]]
         name = "email"
         url = "mailto:1936693568@qq.com"
-      [[languages.en.params.socialIcons]]
-        name = "douban"
-        url = "https://www.douban.com/people/d2278827/"
       [[languages.en.params.socialIcons]]
         name = "orcid"
         url = "https://orcid.org/0009-0001-7869-3957"
@@ -185,10 +142,6 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
       url = "/posts/"
       weight = 1
     [[languages.en.menu.main]]
-      name = "Activity"
-      url = "/activity/"
-      weight = 2
-    [[languages.en.menu.main]]
       name = "Notes"
       url = "/notebook/"
       weight = 4
@@ -197,14 +150,6 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
       url = "/projects/"
       weight = 3
     [[languages.en.menu.main]]
-      name = "Movies"
-      url = "/movies/"
-      weight = 5
-    [[languages.en.menu.main]]
-      name = "Charts"
-      url = "/charts/"
-      weight = 6
-    [[languages.en.menu.main]]
       name = "Publications"
       url = "/publications/"
       weight = 8
@@ -212,14 +157,6 @@ This site is open source too: Hugo + GitHub Actions, every number script-generat
       name = "Archive"
       url = "/archives/"
       weight = 9
-    [[languages.en.menu.main]]
-      name = "Browse"
-      url = "/browse/"
-      weight = 10
-    [[languages.en.menu.main]]
-      name = "Schedule"
-      url = "/schedule/"
-      weight = 7
     [[languages.en.menu.main]]
       name = "About"
       url = "/about/"
