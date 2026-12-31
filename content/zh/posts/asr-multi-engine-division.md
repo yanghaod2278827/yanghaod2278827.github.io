@@ -2,7 +2,7 @@
 title: ASR 没有"最好"的引擎：把快、准、术语和时戳拆给四个模型
 slug: asr-multi-engine-division
 date: 2026-12-11T10:30:00+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-31
 aliases: ["/notebook/asr-hotwords-skew-numbers/"]
 tags: ["媒体处理", "数据核验"]
 categories: ["工具"]
@@ -248,6 +248,16 @@ python transcribe.py clip.wav --no-hotwords
 - 多语言备选 Whisper（Radford et al., 2023）未纳入本机同口径实测，本文不对它做比较。
 - 引擎版本会漂。表 3、表 4 的数字对应 2026-10 的模型与脚本版本；复测用 `asr_model_bench.py "<音频>" --start 600 --dur 300 --engines sensevoice,paraformer`。
 - 这套分工目前靠脚本按阶段手动串，不是全自动编排器。AutoMode-ASR 与 SIMA 已经证明"自动判断该调用哪个系统"可行（Gündüz et al., 2024；Xue et al., 2025）；本文的判据是人工的，二者可以叠加——自动选择器决定哪段值得升级，本文的链路决定升级后怎么串。
+
+## 13 更新记录
+
+**表 5　更新记录**
+
+| 日期 | 更新内容 |
+|:--|:--|
+| 2026-12-31 | 增加一条 9 分钟中文科普口播视频的复测（Rust、Python、JavaScript、Codex、Copilot 等英文术语密集）：Qwen3-ASR-1.7B 3,116 字，Rust 28 处全部拼对；SenseVoiceSmall 3,102 字，Rust 24 处无一拼对（rust / rat / rast / rustt / russt 等变体），Python 误作 pyython / pyon 3 处，正文夹带 50 个情感标签；Paraformer-large 用 `transcribe_one.py` 跑 10 分钟无输出（挂起终止），未显式传 VAD/punc 的默认配置输出 5,334 字复读乱码（§9.1）。结论与 §5 一致：术语密集的音频上 Qwen3 仍最准，快引擎的速度与交叉校验价值不变，§11 的分工判据不变 |
+
+这次复测不改变 §5 的结论，只把"Qwen3 术语领先"从 2026-10 的两段录音延伸到一段新的口播视频；速度差距与 Paraformer 的配置敏感性（§9.1、§9.2）同样没有变化，所以仍然按 §11 的判据分工，而不是退回单引擎。
 
 ## 参考文献
 

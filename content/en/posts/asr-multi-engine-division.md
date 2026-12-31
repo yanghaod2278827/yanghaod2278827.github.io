@@ -2,7 +2,7 @@
 title: "There is no best ASR engine: split speed, terms, and timestamps across four models"
 slug: asr-multi-engine-division
 date: 2026-12-11T10:30:00+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-31
 aliases: ["/notebook/asr-hotwords-skew-numbers/"]
 tags: ["Media", "Data Verification"]
 categories: ["Tools"]
@@ -248,6 +248,16 @@ Five rules follow:
 - Whisper (Radford et al., 2023), a common multilingual option, was not measured under this protocol; no comparison with it is claimed.
 - Engine versions drift. Tables 3 and 4 correspond to the models and scripts of October 2026; re-run with `asr_model_bench.py "<audio>" --start 600 --dur 300 --engines sensevoice,paraformer`.
 - The pipelines are chained manually by stage, not orchestrated end to end. AutoMode-ASR and SIMA have already shown that automatic system selection works (Gündüz et al., 2024; Xue et al., 2025); the criteria here are manual, and the two can be combined — an automatic selector decides which segments deserve an upgrade, while the pipeline decides how to chain them.
+
+## 13 Update log
+
+**Table 5　Update log**
+
+| Date | Update |
+|:--|:--|
+| 2026-12-31 | Added a re-test on a 9-minute Chinese popular-science video dense in English terms (Rust, Python, JavaScript, Codex, Copilot): Qwen3-ASR-1.7B produced 3,116 characters and spelled Rust correctly in all 28 occurrences; SenseVoiceSmall produced 3,102 characters with 0 correct spellings of Rust (24 variant forms such as rust / rat / rast / rustt / russt), misrecognised Python as pyython / pyon 3 times, and left 50 emotion tags in the text; Paraformer-large ran for 10 minutes with no output under `transcribe_one.py` (terminated) and produced 5,334 characters of repetition garbage under the default configuration without explicit VAD/punc (§9.1). The conclusion is unchanged: Qwen3 remains the most accurate on term-dense audio, while the fast engines keep their speed and cross-check value; the division criteria (§11) do not change |
+
+This re-test does not change the conclusion of §5; it extends "Qwen3 leads on terms" from the two recordings of October 2026 to a new oral-video setting. The speed gap and Paraformer's sensitivity to configuration (§9.1, §9.2) are also unchanged, so the division of labour in §11 still applies instead of falling back to a single engine.
 
 ## References
 
